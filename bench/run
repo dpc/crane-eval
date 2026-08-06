@@ -1,0 +1,289 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2016 # bash -c snippets intentionally expand in child shells.
+set -euo pipefail
+
+root=${BENCHMARK_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+repetitions=3
+profile=dev
+output="$root/benchmark-results/$(date -u +%Y%m%dT%H%M%SZ)"
+run_id=$(python3 -c 'import uuid; print(uuid.uuid4())')
+solution_filter=all
+
+while (($#)); do
+  case "$1" in
+    --repetitions|--profile|--output|--run-id|--solution)
+      (($# >= 2)) || { echo "$1 requires an argument" >&2; exit 2; }
+      case "$1" in
+        --repetitions) repetitions=$2 ;;
+        --profile) profile=$2 ;;
+        --output) output=$2 ;;
+        --run-id) run_id=$2 ;;
+        --solution) solution_filter=$2 ;;
+      esac
+      shift 2
+      ;;
+    *) echo "unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+
+[[ $repetitions =~ ^[1-9][0-9]*$ ]] ||
+  { echo "repetitions must be a positive integer" >&2; exit 2; }
+[[ $run_id =~ ^[A-Za-z0-9._-]+$ ]] ||
+  { echo "run-id contains unsupported characters" >&2; exit 2; }
+case "$solution_filter" in
+  all|crane|crate2nix|cargo-nix-plugin) ;;
+  *) echo "solution must be all, crane, crate2nix, or cargo-nix-plugin" >&2; exit 2 ;;
+esac
+
+case "$profile" in
+  dev) suffix= ;;
+  release) suffix=-release ;;
+  *) echo "profile must be dev or release" >&2; exit 2 ;;
+esac
+
+if [[ -e $output ]]; then
+  echo "output already exists: $output" >&2
+  exit 2
+fi
+mkdir -p "$output/logs"
+events="$output/events.jsonl"
+: > "$events"
+work_root=$(mktemp -d "${TMPDIR:-/tmp}/nix-rust-benchmark.XXXXXXXX")
+
+finalize() {
+  status=$?
+  trap - EXIT
+  if [[ -s $events ]]; then
+    python3 "$root/bench/summarize.py" "$events" --output "$output/summary.json" || true
+    python3 "$root/bench/analyze-store.py" "$output/logs" \
+      --output "$output/store.json" || true
+  fi
+  printf '{"complete":%s,"exit_status":%d}\n' \
+    "$([[ $status == 0 ]] && echo true || echo false)" "$status" > "$output/status.json"
+  chmod -R u+w "$work_root" 2>/dev/null || true
+  rm -rf "$work_root"
+  exit "$status"
+}
+trap finalize EXIT
+
+system=$(nix eval --raw --impure --expr builtins.currentSystem)
+plugin=$(nix build "$root#cargo-nix-plugin-loader" --no-link --print-out-paths)
+nix_for_plugin=$(nix build "$root#nix-for-cargo-nix-plugin" --no-link --print-out-paths |
+  grep -v -- '-man$' | head -n 1)
+nix_plugin=("$nix_for_plugin/bin/nix" --option plugin-files "$plugin/lib/nix/plugins")
+nix_plain=(nix)
+
+# Networked setup is outside every timed region. All measured plugin
+# evaluations use this immutable sparse-index snapshot.
+nix run "$root#cargo-nix-prefetch" -- \
+  --manifest-path "$root/Cargo.toml" --output "$output/cargo-home"
+cargo_home_hash=$(nix hash path "$output/cargo-home")
+
+PLUGIN_PATH=$plugin PLUGIN_NIX_PATH=$nix_for_plugin CARGO_HOME_HASH=$cargo_home_hash \
+RUN_ID=$run_id SOLUTION_FILTER=$solution_filter \
+python3 - "$root" "$output/environment.json" <<'PY'
+import json, os, platform, shutil, subprocess, sys
+root, output = sys.argv[1:]
+def command(*args):
+    return subprocess.run(args, text=True, stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL, check=False).stdout.strip()
+environment = {
+    "benchmark_source": command("git", "-C", root, "rev-parse", "HEAD"),
+    "flake_metadata": json.loads(command("nix", "flake", "metadata", "--json", root)),
+    "host_nix": {
+        "version": command("nix", "--version"),
+        "executable": os.path.realpath(shutil.which("nix") or "nix"),
+    },
+    "plugin_nix": {
+        "version": command(os.environ["PLUGIN_NIX_PATH"] + "/bin/nix", "--version"),
+        "store_path": os.environ["PLUGIN_NIX_PATH"],
+    },
+    "plugin_store_path": os.environ["PLUGIN_PATH"],
+    "run_id": os.environ["RUN_ID"],
+    "solution_filter": os.environ["SOLUTION_FILTER"],
+    "kernel": platform.platform(),
+    "machine": platform.machine(),
+    "cpu_count": os.cpu_count(),
+    "lscpu": command("lscpu"),
+    "memory": command("free", "-b"),
+    "store_filesystem": command("df", "-B1", "/nix/store"),
+    "nix_config": command("nix", "config", "show"),
+    "cargo_home_hash": os.environ["CARGO_HOME_HASH"],
+}
+with open(output, "w") as f:
+    json.dump(environment, f, indent=2, sort_keys=True)
+    f.write("\n")
+PY
+
+copy_tree() {
+  local destination=$1
+  mkdir -p "$destination"
+  tar -C "$root" \
+    --exclude=.git --exclude=.jj --exclude=benchmark-results \
+    --exclude=__pycache__ \
+    --exclude=result --exclude='result-*' -cf - . |
+    tar -C "$destination" -xf -
+  cp -a "$output/cargo-home" "$destination/bench/cargo-home"
+}
+
+measure() {
+  local solution=$1 workload=$2 phase=$3 repetition=$4
+  shift 4
+  python3 "$root/bench/measure.py" \
+    --events "$events" --logs "$output/logs" \
+    --solution "$solution" --workload "$workload" --phase "$phase" \
+    --profile "$profile" --repetition "$repetition" -- "$@"
+}
+
+drv_attr() {
+  local solution=$1
+  if [[ $solution == cargo-nix-plugin ]]; then
+    printf 'legacyPackages.%s.benchmark.%s.cargo-nix-plugin' "$system" "$profile"
+  else
+    printf '%s%s' "$solution" "$suffix"
+  fi
+}
+
+eval_drv() {
+  local solution=$1 tree=$2
+  local attr
+  attr=$(drv_attr "$solution")
+  if [[ $solution == cargo-nix-plugin ]]; then
+    "${nix_plugin[@]}" eval --raw "$tree#$attr.drvPath"
+  else
+    "${nix_plain[@]}" eval --raw "$tree#$attr.drvPath"
+  fi
+}
+
+realize_drv_from_file() {
+  local drv_file=$1
+  nix-store --option substitute false --realise "$(cat "$drv_file")"
+}
+
+solution_order() {
+  local workload=$1 repetition=$2
+  python3 - "$run_id" "$workload" "$repetition" <<'PY'
+import hashlib, random, sys
+run_id, workload, repetition = sys.argv[1], sys.argv[2], int(sys.argv[3])
+solutions = ["crane", "crate2nix", "cargo-nix-plugin"]
+seed = int.from_bytes(hashlib.sha256(f"{run_id}:{workload}".encode()).digest())
+random.Random(seed).shuffle(solutions)
+offset = (repetition - 1) % len(solutions)
+print("\n".join(solutions[offset:] + solutions[:offset]))
+PY
+}
+
+# Realize one common baseline before any mutation. This records the store state
+# from which every source-edit and dependency-change copy starts.
+baseline="$work_root/baseline"
+copy_tree "$baseline"
+if [[ $solution_filter == all ]]; then
+  baseline_solutions=(crane crate2nix cargo-nix-plugin)
+else
+  baseline_solutions=("$solution_filter")
+fi
+for solution in "${baseline_solutions[@]}"; do
+  attr=$(drv_attr "$solution")
+  drv_file="$output/logs/$solution-baseline-eval-0.stdout"
+  measure "$solution" baseline eval 0 bash -c \
+    'if [[ $1 == cargo-nix-plugin ]]; then "$2" eval --raw "$3#$4.drvPath"; else nix eval --raw "$3#$4.drvPath"; fi' \
+    _ "$solution" "$root/bench/nix-with-plugin" "$baseline" "$attr"
+  measure "$solution" baseline realize 0 \
+    bash -c 'nix-store --option substitute false --realise "$(cat "$1")"' _ "$drv_file"
+done
+
+for ((repetition = 1; repetition <= repetitions; repetition++)); do
+  # Each project-cold build gets a fresh rooted local store. Setup copies only
+  # derivation recipes, source inputs, and realized non-project inputs. The
+  # measured realization cannot see the host store and disables substitution.
+  if [[ $solution_filter == all ]]; then
+    mapfile -t solutions < <(solution_order project-cold "$repetition")
+  else
+    solutions=("$solution_filter")
+  fi
+  for solution in "${solutions[@]}"; do
+    cold="$work_root/project-cold-$solution-$repetition"
+    copy_tree "$cold"
+    "$root/bench/apply-workload.py" \
+      "$cold" clean-project "$((repetition * 2 + 1000000))" "$run_id"
+    attr=$(drv_attr "$solution")
+    drv_file="$output/logs/$solution-project-cold-eval-$repetition.stdout"
+    if [[ $solution == cargo-nix-plugin ]]; then
+      measure "$solution" project-cold eval "$repetition" \
+        "${nix_plugin[@]}" eval --raw "$cold#$attr.drvPath"
+    else
+      measure "$solution" project-cold eval "$repetition" \
+        nix eval --raw "$cold#$attr.drvPath"
+    fi
+
+    cold_store="$work_root/store-$solution-$repetition"
+    inventory="$output/project-cold/$solution-$repetition.json"
+    measure "$solution" project-cold setup "$repetition" \
+      python3 "$root/bench/prepare-project-cold.py" \
+      --drv "$(cat "$drv_file")" --root "$cold_store" --inventory "$inventory"
+    measure "$solution" project-cold realize "$repetition" \
+      nix-store --store "local?root=$cold_store" \
+      --option substitute false --realise "$(cat "$drv_file")"
+    python3 "$root/bench/capture-project-cold.py" \
+      --drv "$(cat "$drv_file")" --root "$cold_store" --inventory "$inventory" \
+      --output "$output/project-cold/$solution-$repetition-store.json"
+  done
+
+  for workload in clean-project source-edit dependency-change; do
+    if [[ $solution_filter == all ]]; then
+      mapfile -t solutions < <(solution_order "$workload" "$repetition")
+    else
+      solutions=("$solution_filter")
+    fi
+    for solution in "${solutions[@]}"; do
+      # End-to-end uses its own deterministic variant so the later phase lane
+      # cannot turn its realization into a cache hit.
+      e2e="$work_root/e2e-$solution-$workload-$repetition"
+      copy_tree "$e2e"
+      "$root/bench/apply-workload.py" \
+        "$e2e" "$workload" "$((repetition * 2))" "$run_id"
+      attr=$(drv_attr "$solution")
+      if [[ $solution == cargo-nix-plugin ]]; then
+        measure "$solution" "$workload" end-to-end "$repetition" bash -c \
+          'drv=$("$1" eval --raw "$2#$3.drvPath"); nix-store --option substitute false --realise "$drv"' \
+          _ "$root/bench/nix-with-plugin" "$e2e" "$attr"
+      elif [[ $solution == crate2nix && $workload == dependency-change ]]; then
+        measure "$solution" "$workload" end-to-end "$repetition" bash -c \
+          '"$1" "$2"; drv=$(nix eval --raw "$2#$3.drvPath"); nix-store --option substitute false --realise "$drv"' \
+          _ "$root/bench/regenerate-crate2nix" "$e2e" "$attr"
+      else
+        measure "$solution" "$workload" end-to-end "$repetition" bash -c \
+          'drv=$(nix eval --raw "$1#$2.drvPath"); nix-store --option substitute false --realise "$drv"' \
+          _ "$e2e" "$attr"
+      fi
+
+      phased="$work_root/phases-$solution-$workload-$repetition"
+      copy_tree "$phased"
+      "$root/bench/apply-workload.py" \
+        "$phased" "$workload" "$((repetition * 2 + 1))" "$run_id"
+
+      if [[ $solution == crate2nix && $workload == dependency-change ]]; then
+        measure "$solution" "$workload" generation "$repetition" \
+          "$root/bench/regenerate-crate2nix" "$phased"
+      elif [[ $solution == cargo-nix-plugin ]]; then
+        measure "$solution" "$workload" resolution-and-eval "$repetition" \
+          "${nix_plugin[@]}" eval --json \
+          "$phased#legacyPackages.$system.benchmark.$profile.cargo-nix-plugin-resolved"
+      fi
+
+      attr=$(drv_attr "$solution")
+      drv_file="$output/logs/$solution-$workload-eval-$repetition.stdout"
+      if [[ $solution == cargo-nix-plugin ]]; then
+        measure "$solution" "$workload" eval "$repetition" \
+          "${nix_plugin[@]}" eval --raw "$phased#$attr.drvPath"
+      else
+        measure "$solution" "$workload" eval "$repetition" \
+          nix eval --raw "$phased#$attr.drvPath"
+      fi
+      measure "$solution" "$workload" realize "$repetition" \
+        bash -c 'nix-store --option substitute false --realise "$(cat "$1")"' _ "$drv_file"
+    done
+  done
+done
+
+echo "$output"

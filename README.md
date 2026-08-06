@@ -2,6 +2,10 @@
 
 SelfCI is a minimalistic local-first Unix-philosophy-abiding CI.
 
+This checkout also contains a controlled comparison of three Nix Rust build
+approaches. See [BENCHMARK.md](./BENCHMARK.md) for the wrappers, protocol, and
+interpretation rules.
+
 ### Status
 
 It is fully working for my use cases of defining and running CI checks locally.

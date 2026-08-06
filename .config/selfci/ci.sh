@@ -1,61 +1,42 @@
 #!/usr/bin/env bash
-set -eou pipefail
+set -euo pipefail
 
-
-function job_lint() {
-  treefmt -q --fail-on-change
+job_lint() {
+  nix build -L .#checks."$(nix eval --raw --impure --expr builtins.currentSystem)".harness
 }
 
-# check the things involving cargo
-# We're using Nix + crane + flakebox,
-# this gives us caching between different
-# builds and decent isolation.
-function job_cargo() {
-    selfci step start "cargo.lock"
-    if ! cargo update --workspace --locked -q; then
-      selfci step fail
-    fi
+job_build() {
+  selfci step start "flake"
+  nix flake check
 
-    selfci step start "clippy"
-    if ! nix build -L .#ci.clippy ; then
-      selfci step fail
-    fi
+  selfci step start "crane"
+  nix build -L .#crane
 
-    # there's not point continuing if we can't build
-    selfci step start "build"
-    nix build -L .#ci.workspace
+  selfci step start "crate2nix"
+  nix build -L .#crate2nix
 
-    selfci step start "nextest"
-    if ! nix build -L .#ci.tests ; then
-      selfci step fail
-    fi
+  selfci step start "cargo-nix-plugin"
+  system=$(nix eval --raw --impure --expr builtins.currentSystem)
+  ./bench/nix-with-plugin build -L \
+    ".#legacyPackages.$system.benchmark.dev.cargo-nix-plugin"
+
 }
-
-if [ "${1-:}" = "job_lint" ]; then
-  job_lint
-  exit 0
-fi
 
 case "$SELFCI_JOB_NAME" in
   main)
     selfci job start "lint"
-    selfci job start "cargo"
-
-    # unnecessary, just showing off/dogfooding
+    selfci job start "build"
     selfci job wait "lint"
-    selfci job wait "cargo"
+    selfci job wait "build"
     ;;
-
-  cargo)
-    job_cargo
-    ;;
-
   lint)
-    # use develop shell to ensure all the tools are provided at pinned versions
-    nix develop -c $0 "job_lint"
+    job_lint
     ;;
-
+  build)
+    job_build
+    ;;
   *)
-    echo "Unknown job: $SELFCI_JOB_NAME"
+    echo "unknown job: $SELFCI_JOB_NAME" >&2
     exit 1
+    ;;
 esac

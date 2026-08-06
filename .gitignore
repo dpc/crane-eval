@@ -1,3 +1,5 @@
 /target
 /result
 /.direnv
+/benchmark-results
+__pycache__/

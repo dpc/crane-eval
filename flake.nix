@@ -1,147 +1,124 @@
 {
-  description = "SelfCI";
+  description = "Comparison of Nix Rust build strategies";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-    flakebox.url = "github:rustshop/flakebox?rev=62af969ab344229d2a0d585a482293b3f186b221";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    bundlers = {
-      url = "github:NixOS/bundlers";
+    cargo-nix-plugin = {
+      url = "github:anthropics/cargo-nix-plugin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    crate2nix = {
+      url = "github:nix-community/crate2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    crane.url = "github:ipetkov/crane";
   };
 
   outputs =
+    inputs:
+    let
+      systems = [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+      forAllSystems = inputs.nixpkgs.lib.genAttrs systems;
+    in
     {
-      self,
-      nixpkgs,
-      nixpkgs-unstable,
-      flake-utils,
-      flakebox,
-      bundlers,
-    }:
-    {
-      bundlers = bundlers.bundlers;
-    }
-    // flake-utils.lib.eachDefaultSystem (
-      system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        unstablePkgs = nixpkgs-unstable.legacyPackages.${system};
-        projectName = "selfci";
-
-        flakeboxLib = flakebox.lib.mkLib pkgs {
-          config = {
-            github.ci.buildOutputs = [
-              ".#ci.${projectName}"
-              ".#ci.tests"
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+          mkBuilders = profile: import ./nix/builders.nix { inherit inputs pkgs profile; };
+          dev = mkBuilders "dev";
+          release = mkBuilders "release";
+          benchmark = pkgs.writeShellApplication {
+            name = "benchmark-nix-rust-builders";
+            runtimeInputs = with pkgs; [
+              bash
+              coreutils
+              git
+              gnutar
+              jq
+              nix
+              procps
+              python3
+              util-linux
             ];
-            just.importPaths = [ "justfile.selfci.just" ];
-            toolchain.channel = "latest";
-            rust.rustfmt.enable = false;
-            linker.wild.enable = true;
+            text = ''
+              export BENCHMARK_ROOT="''${BENCHMARK_ROOT:-$PWD}"
+              exec ${./bench/run} "$@"
+            '';
           };
+        in
+        {
+          default = dev.crane;
+          inherit (dev) crane crate2nix crate2nix-auto-generated;
+          inherit benchmark;
+
+          crane-release = release.crane;
+          crate2nix-release = release.crate2nix;
+
+          # This must be loaded into a Nix 2.34 process before evaluating either
+          # cargo-nix-plugin package. See bench/nix-with-plugin.
+          cargo-nix-plugin-loader =
+            inputs.cargo-nix-plugin.packages.${system}.cargo-nix-plugin-nix_2_34;
+          cargo-nix-prefetch = inputs.cargo-nix-plugin.packages.${system}.cargo-nix-prefetch;
+          nix-for-cargo-nix-plugin = pkgs.nixVersions.nix_2_34;
+        }
+      );
+
+      legacyPackages = forAllSystems (
+        system:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+          mkBuilders = profile: import ./nix/builders.nix { inherit inputs pkgs profile; };
+        in
+        {
+          benchmark.dev = mkBuilders "dev";
+          benchmark.release = mkBuilders "release";
+        }
+      );
+
+      apps = forAllSystems (system: {
+        benchmark = {
+          type = "app";
+          program = "${inputs.self.packages.${system}.benchmark}/bin/benchmark-nix-rust-builders";
         };
+      });
 
-        toolchainArgs = {
-          extraRustFlags = "-Z threads=0";
-        };
+      checks = forAllSystems (
+        system:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+        in
+        {
+          harness = pkgs.runCommand "benchmark-harness-check" {
+            nativeBuildInputs = [
+              pkgs.python3
+              pkgs.shellcheck
+            ];
+          } ''
+            PYTHONPYCACHEPREFIX="$TMPDIR/pycache" python3 -m py_compile ${./bench}/*.py
+            shellcheck ${./bench/run} ${./bench/nix-with-plugin} ${./bench/regenerate-crate2nix}
+            touch "$out"
+          '';
 
-        stdToolchains = (flakeboxLib.mkStdToolchains (toolchainArgs // { }));
-
-        toolchainAll = (
-          flakeboxLib.mkFenixToolchain (
-            toolchainArgs
-            // {
-              targets = pkgs.lib.getAttrs [ "default" ] (flakeboxLib.mkStdTargets { });
-            }
-          )
-        );
-
-        buildPaths = [
-          "Cargo.toml"
-          "Cargo.lock"
-          "src"
-          "share"
-          "tests"
-          ".*\.rs"
-          "build.rs"
-        ];
-
-        buildSrc = flakeboxLib.filterSubPaths {
-          root = builtins.path {
-            name = projectName;
-            path = ./.;
-          };
-          paths = buildPaths;
-        };
-
-        multiBuild =
-          (flakeboxLib.craneMultiBuild {
-            toolchains = stdToolchains;
-          })
-            (
-              craneLib':
-              let
-                craneLib = (
-                  craneLib'.overrideArgs {
-                    pname = projectName;
-                    src = buildSrc;
-                  }
-                );
-              in
-              rec {
-                workspaceDeps = craneLib.buildWorkspaceDepsOnly { };
-
-                workspace = craneLib.buildWorkspace {
-                  cargoArtifacts = workspaceDeps;
-                };
-
-                selfci = craneLib.buildPackage {
-                  cargoArtifacts = workspace;
-                  meta.mainProgram = "selfci";
-                };
-
-                tests = craneLib.cargoNextest {
-                  cargoArtifacts = workspace;
-                  doInstallCargoArtifacts = false;
-                  nativeBuildInputs = with pkgs; [
-                    git
-                    unstablePkgs.jujutsu
-                  ];
-                  env = {
-                    NEXTEST_SHOW_PROGRESS = "none";
-                  };
-                };
-
-                clippy = craneLib.cargoClippy {
-                  # must be deps, otherwise it will not rebuild
-                  # anything and thus not detect anything
-                  cargoArtifacts = workspaceDeps;
-                  doInstallCargoArtifacts = false;
-                  cargoClippyExtraArgs = "--all-targets -- -D warnings";
-                };
-              }
-            );
-        selfci = multiBuild.selfci;
-        mq = pkgs.writeShellScriptBin "mq" ''
-          exec ${selfci}/bin/selfci mq add --wait "$@"
-        '';
-      in
-      {
-        packages = {
-          inherit selfci mq;
-          default = selfci;
-        };
-
-        legacyPackages = multiBuild;
-
-        devShells = flakeboxLib.mkShells {
-          toolchain = toolchainAll;
-          packages = [ ];
-        };
-      }
-    );
+          checked-cargo-nix = pkgs.runCommand "checked-cargo-nix" { } ''
+            # The generated command comment embeds a system-specific store
+            # path for crate-hashes.json. Compare the generator version and
+            # complete semantic body while ignoring only that provenance line.
+            grep -v '^#   "generate" ' ${./Cargo.nix} > checked
+            grep -v '^#   "generate" ' \
+              ${inputs.self.packages.${system}.crate2nix-auto-generated}/crate/Cargo-generated.nix \
+              > generated
+            cmp checked generated
+            touch "$out"
+          '';
+        }
+      );
+    };
 }

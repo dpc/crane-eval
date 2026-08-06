@@ -1,0 +1,26 @@
+{
+  "category_nar_bytes": {
+    "builder-tools": 1879776,
+    "derivation-recipes": 2955064,
+    "other-inputs": 535073928,
+    "project": 128617296,
+    "toolchain": 2362256528
+  },
+  "category_path_counts": {
+    "builder-tools": 2,
+    "derivation-recipes": 1051,
+    "other-inputs": 439,
+    "project": 4,
+    "toolchain": 587
+  },
+  "expected_but_unrealized_project_outputs": [],
+  "realized_project_output_count": 2,
+  "realized_project_outputs": [
+    "/nix/store/ai17y4wm7ks88zrivxa255cbkzxzps5v-selfci-crane-dev-0.5.0",
+    "/nix/store/g7w7cvyyryyxhqb85fpbpclgkd1ajml6-selfci-deps-0.5.0"
+  ],
+  "requisite_nar_bytes": 3030782592,
+  "requisite_path_count": 2083,
+  "root_derivation": "/nix/store/2l9dh3iw6kixdcywhac20s5373jnzih0-selfci-crane-dev-0.5.0.drv",
+  "store_uri": "local?root=/tmp/nix-rust-benchmark.e4arjkpc/store-crane-1"
+}

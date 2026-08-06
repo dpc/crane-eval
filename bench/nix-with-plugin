@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+plugin=$(nix build "$root#cargo-nix-plugin-loader" --no-link --print-out-paths)
+nix_for_plugin=$(nix build "$root#nix-for-cargo-nix-plugin" --no-link --print-out-paths |
+  grep -v -- '-man$' | head -n 1)
+
+exec "$nix_for_plugin/bin/nix" --option plugin-files "$plugin/lib/nix/plugins" "$@"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tree=$1
+generated=$(nix build "$tree#crate2nix-auto-generated" --no-link --print-out-paths)
+install -m 0644 "$generated/crate/Cargo-generated.nix" "$tree/Cargo.nix.new"
+mv -f "$tree/Cargo.nix.new" "$tree/Cargo.nix"
