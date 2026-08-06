@@ -1,9 +1,10 @@
 # Nix Rust builder benchmark
 
 This repository compares minimal wrappers around `cargo-nix-plugin`, crate2nix,
-and crane while holding the application, nixpkgs, Rust toolchain, target,
-features, and Cargo profile constant. The default output uses Cargo's `dev`
-profile. Each approach also exposes a release configuration.
+and Crane while holding the application, nixpkgs, Rust toolchain, target,
+features, and Cargo profile constant. Crane has explicit `use-zstd` and
+`use-symlink` artifact lanes. The default output uses Cargo's `dev` profile.
+Each approach also exposes a release configuration.
 
 The previous flake used flakebox to construct one production and CI setup. The
 new flake exposes the three underlying approaches directly. This removes
@@ -14,12 +15,14 @@ boundary visible.
 ## Build the packages
 
 ```console
-nix build .#crane
+nix build .#crane-use-zstd
+nix build .#crane-use-symlink
 nix build .#crate2nix
 ./bench/nix-with-plugin build \
   .#legacyPackages.x86_64-linux.benchmark.dev.cargo-nix-plugin
 
-nix build .#crane-release
+nix build .#crane-use-zstd-release
+nix build .#crane-use-symlink-release
 nix build .#crate2nix-release
 ./bench/nix-with-plugin build \
   .#legacyPackages.x86_64-linux.benchmark.release.cargo-nix-plugin
@@ -53,7 +56,11 @@ nix run .#benchmark -- --repetitions 1 --profile dev \
   --output "$PWD/benchmark-results/ci"
 ```
 
-Pass `--solution crate2nix` (or either other solution name) for a focused run.
+Accepted `--solution` values are `all`, `crane-modes`, `crane-use-zstd`,
+`crane-use-symlink`, `crate2nix`, and `cargo-nix-plugin`. `crane` is a
+compatibility alias for `crane-use-zstd`. Use `--suite warm` or
+`--suite project-cold` to run only that protocol. Run
+`nix run .#benchmark -- --help` for the complete option summary.
 
 The harness writes raw JSON Lines events, per-command logs, an environment and
 flake-pin snapshot, summary statistics, derivation/output paths, and store-size
@@ -67,7 +74,7 @@ store intentionally permits cache hits.
 ## Workloads and clocks
 
 Every mutation starts from a fresh copy of the same baseline tree. The harness
-realizes all three baseline packages first, then creates independent copies; it
+realizes every selected baseline lane first, then creates independent copies; it
 never applies the source edit after the dependency edit.
 
 * `clean-project` leaves the Cargo source unchanged and adds a
@@ -136,8 +143,11 @@ additive. Per-path `closure_bytes` overlaps and must not be summed.
 
 Expected mechanics, which results must confirm rather than assume:
 
-* Crane's dependency artifact derivation stays stable for an ordinary `.rs`
-  edit and changes for a manifest/lock edit.
+* Both Crane lanes set `installCargoArtifactsMode` consistently on
+  `buildDepsOnly` and `buildPackage`. Their dependency artifact derivations stay
+  stable for an ordinary `.rs` edit and change for a manifest/lock edit.
+  `use-zstd` stores `target.tar.zst`; `use-symlink` stores a target tree and
+  symlink-deduplicates unchanged files against the previous artifact.
 * Classic crate2nix generates separately cleaned local-crate sources. The
   checked graph is imported from a synthetic tree containing `Cargo.nix` plus
   exactly the common Cargo/build/source fileset, so its relative local-crate
@@ -185,7 +195,7 @@ Their indicative dev-profile end-to-end medians were:
 | Approach | Clean project | Source edit | Dependency change |
 | --- | ---: | ---: | ---: |
 | cargo-nix-plugin | 5.29 s | 4.91 s | 5.40 s |
-| crane | 7.23 s | 7.28 s | 7.08 s |
+| Crane `use-zstd` (original run) | 7.23 s | 7.28 s | 7.08 s |
 | crate2nix (checked graph) | 7.12 s | 7.23 s | 9.52 s |
 
 A separate functional `project-cold` run (`n=1`) measured fresh rooted-store
@@ -193,7 +203,7 @@ realization times:
 
 | Approach | Project-cold realization | Seed setup | Evaluation |
 | --- | ---: | ---: | ---: |
-| crane | 21.11 s | 72.46 s | 0.97 s |
+| Crane `use-zstd` (original run) | 21.11 s | 72.46 s | 0.97 s |
 | cargo-nix-plugin | 26.60 s | 314.66 s | 0.95 s |
 | crate2nix (checked graph) | 31.80 s | 315.42 s | 0.84 s |
 
@@ -203,12 +213,38 @@ single sample, not performance evidence. See the
 [project-cold report](./results/2026-08-05-project-cold-dev-n1/REPORT.md) for
 the exact seed counts, limitations, and retained path evidence.
 
+The original Crane wrapper omitted `installCargoArtifactsMode`. Pinned Crane
+defaulted it to `use-zstd`; the previously pinned flakebox revision also set
+`use-zstd` as its enhanced Crane default. The original rows therefore measured
+compressed incremental artifacts.
+
+A contemporaneous `n=5` Crane-mode run measured these end-to-end medians:
+
+| Mode | Clean project | Source edit | Dependency change |
+| --- | ---: | ---: | ---: |
+| `use-zstd` | 7.68 s | 7.13 s | 7.60 s |
+| `use-symlink` | 7.37 s | 7.42 s | 7.51 s |
+
+Their `n=1` project-cold realization and absolute added artifact NAR sizes were:
+
+| Mode | Realization | Final output | Dependencies | Compiled total | All added |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `use-zstd` | 21.49 s | 13.02 MiB | 109.63 MiB | 122.65 MiB | 122.65 MiB |
+| `use-symlink` | 25.48 s | 13.02 MiB | 474.65 MiB | 487.67 MiB | 487.67 MiB |
+
+These size columns contain additive NAR sizes for distinct path sets, not
+physical disk use or overlapping closure-size sums. “All added” is every
+post-build path absent from the explicit seed. The detailed
+[warm](./results/2026-08-06-crane-modes-warm-dev-n5/REPORT.md) and
+[project-cold](./results/2026-08-06-crane-modes-project-cold-dev-n1/REPORT.md)
+reports retain the evidence and limitations.
+
 The crate2nix row comes from a separate focused run. It is not a
 contemporaneous head-to-head sample. The dependency-change clock includes
 approximately 2.05 seconds of graph regeneration; clean and source-edit lanes
 do not regenerate.
 
-The path data confirmed that crane retained its dependency artifact for a
+The path data confirmed that Crane `use-zstd` retained its dependency artifact for a
 source edit (13.34 MiB added relative to baseline) and replaced it for the
 manifest/lock edit (122.95 MiB added). cargo-nix-plugin added about 84.5 MiB
 and checked crate2nix about 71.1 MiB in either edit lane. These are build-requisite NAR
@@ -219,9 +255,10 @@ so shared warming and thermal/background position systematically favor or
 penalize each approach. The corrected crate2nix row was measured later by
 itself. These data do not establish a performance winner.
 cargo-nix-plugin's lowest observed medians justify a randomized follow-up when
-exact Nix ABI and registry-prefetch management are acceptable. Crane is the
-conservative operational choice and has the narrowest source-edit artifact
-footprint. Checked crate2nix was close to crane on clean and source edits, but
+exact Nix ABI and registry-prefetch management are acceptable. Crane `use-zstd`
+is the conservative operational choice here and has the narrowest source-edit
+artifact footprint. `use-symlink` had similar warm timing but a much larger
+dependency artifact. Checked crate2nix was close to Crane on clean and source edits, but
 dependency updates additionally pay explicit generation. Current harness runs
 randomize an initial per-workload order from the run ID and rotate it across
 repetitions; use at least 20 such blocks for a durable comparison.

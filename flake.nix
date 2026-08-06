@@ -56,10 +56,18 @@
         in
         {
           default = dev.crane;
-          inherit (dev) crane crate2nix crate2nix-auto-generated;
+          inherit (dev)
+            crane
+            crane-use-symlink
+            crane-use-zstd
+            crate2nix
+            crate2nix-auto-generated
+            ;
           inherit benchmark;
 
           crane-release = release.crane;
+          crane-use-symlink-release = release.crane-use-symlink;
+          crane-use-zstd-release = release.crane-use-zstd;
           crate2nix-release = release.crate2nix;
 
           # This must be loaded into a Nix 2.34 process before evaluating either

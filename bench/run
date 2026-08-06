@@ -8,10 +8,30 @@ profile=dev
 output="$root/benchmark-results/$(date -u +%Y%m%dT%H%M%SZ)"
 run_id=$(python3 -c 'import uuid; print(uuid.uuid4())')
 solution_filter=all
+suite=all
+
+usage() {
+  cat <<'EOF'
+Usage: benchmark-nix-rust-builders [OPTIONS]
+
+  --repetitions N
+  --profile dev|release
+  --output PATH
+  --run-id ID
+  --suite all|warm|project-cold
+  --solution all|crane-modes|crane-use-zstd|crane-use-symlink|crate2nix|cargo-nix-plugin
+
+`crane` is accepted as a compatibility alias for `crane-use-zstd`.
+EOF
+}
 
 while (($#)); do
   case "$1" in
-    --repetitions|--profile|--output|--run-id|--solution)
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    --repetitions|--profile|--output|--run-id|--solution|--suite)
       (($# >= 2)) || { echo "$1 requires an argument" >&2; exit 2; }
       case "$1" in
         --repetitions) repetitions=$2 ;;
@@ -19,6 +39,7 @@ while (($#)); do
         --output) output=$2 ;;
         --run-id) run_id=$2 ;;
         --solution) solution_filter=$2 ;;
+        --suite) suite=$2 ;;
       esac
       shift 2
       ;;
@@ -31,8 +52,12 @@ done
 [[ $run_id =~ ^[A-Za-z0-9._-]+$ ]] ||
   { echo "run-id contains unsupported characters" >&2; exit 2; }
 case "$solution_filter" in
-  all|crane|crate2nix|cargo-nix-plugin) ;;
-  *) echo "solution must be all, crane, crate2nix, or cargo-nix-plugin" >&2; exit 2 ;;
+  all|crane|crane-modes|crane-use-zstd|crane-use-symlink|crate2nix|cargo-nix-plugin) ;;
+  *) echo "unsupported solution: $solution_filter" >&2; exit 2 ;;
+esac
+case "$suite" in
+  all|warm|project-cold) ;;
+  *) echo "suite must be all, warm, or project-cold" >&2; exit 2 ;;
 esac
 
 case "$profile" in
@@ -81,6 +106,7 @@ cargo_home_hash=$(nix hash path "$output/cargo-home")
 
 PLUGIN_PATH=$plugin PLUGIN_NIX_PATH=$nix_for_plugin CARGO_HOME_HASH=$cargo_home_hash \
 RUN_ID=$run_id SOLUTION_FILTER=$solution_filter \
+SUITE=$suite \
 python3 - "$root" "$output/environment.json" <<'PY'
 import json, os, platform, shutil, subprocess, sys
 root, output = sys.argv[1:]
@@ -101,6 +127,7 @@ environment = {
     "plugin_store_path": os.environ["PLUGIN_PATH"],
     "run_id": os.environ["RUN_ID"],
     "solution_filter": os.environ["SOLUTION_FILTER"],
+    "suite": os.environ["SUITE"],
     "kernel": platform.platform(),
     "machine": platform.machine(),
     "cpu_count": os.cpu_count(),
@@ -160,12 +187,22 @@ realize_drv_from_file() {
   nix-store --option substitute false --realise "$(cat "$drv_file")"
 }
 
-solution_order() {
+selected_solutions() {
+  case "$solution_filter" in
+    all) printf '%s\n' crane-use-zstd crane-use-symlink crate2nix cargo-nix-plugin ;;
+    crane|crane-use-zstd) printf '%s\n' crane-use-zstd ;;
+    crane-modes) printf '%s\n' crane-use-zstd crane-use-symlink ;;
+    *) printf '%s\n' "$solution_filter" ;;
+  esac
+}
+
+ordered_solutions() {
   local workload=$1 repetition=$2
-  python3 - "$run_id" "$workload" "$repetition" <<'PY'
+  mapfile -t selected < <(selected_solutions)
+  python3 - "$run_id" "$workload" "$repetition" "${selected[@]}" <<'PY'
 import hashlib, random, sys
 run_id, workload, repetition = sys.argv[1], sys.argv[2], int(sys.argv[3])
-solutions = ["crane", "crate2nix", "cargo-nix-plugin"]
+solutions = sys.argv[4:]
 seed = int.from_bytes(hashlib.sha256(f"{run_id}:{workload}".encode()).digest())
 random.Random(seed).shuffle(solutions)
 offset = (repetition - 1) % len(solutions)
@@ -177,11 +214,7 @@ PY
 # from which every source-edit and dependency-change copy starts.
 baseline="$work_root/baseline"
 copy_tree "$baseline"
-if [[ $solution_filter == all ]]; then
-  baseline_solutions=(crane crate2nix cargo-nix-plugin)
-else
-  baseline_solutions=("$solution_filter")
-fi
+mapfile -t baseline_solutions < <(selected_solutions)
 for solution in "${baseline_solutions[@]}"; do
   attr=$(drv_attr "$solution")
   drv_file="$output/logs/$solution-baseline-eval-0.stdout"
@@ -196,12 +229,9 @@ for ((repetition = 1; repetition <= repetitions; repetition++)); do
   # Each project-cold build gets a fresh rooted local store. Setup copies only
   # derivation recipes, source inputs, and realized non-project inputs. The
   # measured realization cannot see the host store and disables substitution.
-  if [[ $solution_filter == all ]]; then
-    mapfile -t solutions < <(solution_order project-cold "$repetition")
-  else
-    solutions=("$solution_filter")
-  fi
-  for solution in "${solutions[@]}"; do
+  if [[ $suite != warm ]]; then
+    mapfile -t solutions < <(ordered_solutions project-cold "$repetition")
+    for solution in "${solutions[@]}"; do
     cold="$work_root/project-cold-$solution-$repetition"
     copy_tree "$cold"
     "$root/bench/apply-workload.py" \
@@ -227,14 +257,12 @@ for ((repetition = 1; repetition <= repetitions; repetition++)); do
     python3 "$root/bench/capture-project-cold.py" \
       --drv "$(cat "$drv_file")" --root "$cold_store" --inventory "$inventory" \
       --output "$output/project-cold/$solution-$repetition-store.json"
-  done
+    done
+  fi
 
-  for workload in clean-project source-edit dependency-change; do
-    if [[ $solution_filter == all ]]; then
-      mapfile -t solutions < <(solution_order "$workload" "$repetition")
-    else
-      solutions=("$solution_filter")
-    fi
+  if [[ $suite != project-cold ]]; then
+    for workload in clean-project source-edit dependency-change; do
+      mapfile -t solutions < <(ordered_solutions "$workload" "$repetition")
     for solution in "${solutions[@]}"; do
       # End-to-end uses its own deterministic variant so the later phase lane
       # cannot turn its realization into a cache hit.
@@ -283,7 +311,8 @@ for ((repetition = 1; repetition <= repetitions; repetition++)); do
       measure "$solution" "$workload" realize "$repetition" \
         bash -c 'nix-store --option substitute false --realise "$(cat "$1")"' _ "$drv_file"
     done
-  done
+    done
+  fi
 done
 
 echo "$output"

@@ -43,10 +43,21 @@ let
   };
 
   craneLib = inputs.crane.mkLib pkgs;
-  cargoArtifacts = craneLib.buildDepsOnly {
-    inherit src;
-    CARGO_PROFILE = profile;
-  };
+  mkCrane =
+    installCargoArtifactsMode:
+    let
+      cargoArtifacts = craneLib.buildDepsOnly {
+        inherit src installCargoArtifactsMode;
+        CARGO_PROFILE = profile;
+      };
+    in
+    craneLib.buildPackage {
+      inherit cargoArtifacts installCargoArtifactsMode src;
+      pname = "selfci-crane-${installCargoArtifactsMode}-${profile}";
+      CARGO_PROFILE = profile;
+      doCheck = false;
+      BENCHMARK_SALT = benchmarkSalt;
+    };
 
   crate2nixGenerated = inputs.crate2nix.tools.${pkgs.system}.generatedCargoNix {
     name = "selfci";
@@ -69,13 +80,11 @@ let
   };
 in
 {
-  crane = craneLib.buildPackage {
-    inherit cargoArtifacts src;
-    pname = "selfci-crane-${profile}";
-    CARGO_PROFILE = profile;
-    doCheck = false;
-    BENCHMARK_SALT = benchmarkSalt;
-  };
+  crane-use-zstd = mkCrane "use-zstd";
+  crane-use-symlink = mkCrane "use-symlink";
+  # Preserve the original public attribute. Crane and the pinned flakebox both
+  # defaulted to use-zstd, so this alias retains the old wrapper's semantics.
+  crane = mkCrane "use-zstd";
 
   crate2nix = crate2nixCargo.rootCrate.build.overrideAttrs (_: {
     BENCHMARK_SALT = benchmarkSalt;

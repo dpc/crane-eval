@@ -57,6 +57,13 @@ def main() -> None:
     present = set(path_info)
     expected_project_outputs = set(inventory["project_outputs_absent_before_build"])
     realized_project_outputs = expected_project_outputs & present
+    root_outputs = set(inventory["root_outputs"]) & present
+    dependency_outputs = realized_project_outputs - root_outputs
+    pre_build_paths = set(inventory["pre_build_paths"])
+    added_paths = present - pre_build_paths
+
+    def nar_bytes(paths: set[str]) -> int:
+        return sum(path_info[path]["narSize"] for path in paths)
 
     category_counts = Counter(category(path) for path in present)
     category_nar_bytes = Counter()
@@ -74,6 +81,28 @@ def main() -> None:
                 "category_nar_bytes": category_nar_bytes,
                 "realized_project_output_count": len(realized_project_outputs),
                 "realized_project_outputs": sorted(realized_project_outputs),
+                "artifact_sizes": {
+                    "unit": "additive NAR bytes; these are not physical disk usage",
+                    "final_project_outputs": {
+                        "paths": sorted(root_outputs),
+                        "path_count": len(root_outputs),
+                        "nar_bytes": nar_bytes(root_outputs),
+                    },
+                    "compiled_project_and_dependency_outputs": {
+                        "paths": sorted(realized_project_outputs),
+                        "path_count": len(realized_project_outputs),
+                        "nar_bytes": nar_bytes(realized_project_outputs),
+                    },
+                    "compiled_dependency_outputs": {
+                        "paths": sorted(dependency_outputs),
+                        "path_count": len(dependency_outputs),
+                        "nar_bytes": nar_bytes(dependency_outputs),
+                    },
+                    "all_post_build_paths_added_beyond_seed": {
+                        "path_count": len(added_paths),
+                        "nar_bytes": nar_bytes(added_paths),
+                    },
+                },
                 "expected_but_unrealized_project_outputs": sorted(
                     expected_project_outputs - present
                 ),

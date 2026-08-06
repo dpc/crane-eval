@@ -1,0 +1,353 @@
+{
+  "benchmark_source": "8e07c3335bcfbd78aa3230784c39d37e9495b50d",
+  "cargo_home_hash": "sha256-yctgpPiBY/uU31h5mWTDNela4k7y7hXdZT94ge5fAhI=",
+  "cpu_count": 32,
+  "flake_metadata": {
+    "description": "Comparison of Nix Rust build strategies",
+    "dirtyRevision": "8e07c3335bcfbd78aa3230784c39d37e9495b50d-dirty",
+    "fingerprint": "a6e52e32a71ca4724a2b3343245103484994c8d72a9423ce8464d4fb5f9c7dfc",
+    "lastModified": 1785989285,
+    "locked": {
+      "__final": true,
+      "dirtyRev": "8e07c3335bcfbd78aa3230784c39d37e9495b50d-dirty",
+      "dirtyShortRev": "8e07c33-dirty",
+      "lastModified": 1785989285,
+      "narHash": "sha256-isTDShXb8STOb3EAUooAy4/bYZgCgGjm8JI10Mjcnz8=",
+      "type": "git",
+      "url": "file:///home/dpc/lab/crane-eval"
+    },
+    "locks": {
+      "nodes": {
+        "cachix": {
+          "inputs": {
+            "devenv": [
+              "crate2nix"
+            ],
+            "flake-compat": [
+              "crate2nix"
+            ],
+            "git-hooks": "git-hooks",
+            "nixpkgs": "nixpkgs"
+          },
+          "locked": {
+            "lastModified": 1767714506,
+            "narHash": "sha256-WaTs0t1CxhgxbIuvQ97OFhDTVUGd1HA+KzLZUZBhe0s=",
+            "owner": "cachix",
+            "repo": "cachix",
+            "rev": "894c649f0daaa38bbcfb21de64be47dfa7cd0ec9",
+            "type": "github"
+          },
+          "original": {
+            "owner": "cachix",
+            "ref": "latest",
+            "repo": "cachix",
+            "type": "github"
+          }
+        },
+        "cargo-nix-plugin": {
+          "inputs": {
+            "nixpkgs": [
+              "nixpkgs"
+            ]
+          },
+          "locked": {
+            "lastModified": 1785778958,
+            "narHash": "sha256-alb+mRcxb0SrWSUF250v2lvPiGLQY0mZGSXI9I5kIjE=",
+            "owner": "anthropics",
+            "repo": "cargo-nix-plugin",
+            "rev": "9884a4008b934f15a76fae2ed7479c465c2ed3dc",
+            "type": "github"
+          },
+          "original": {
+            "owner": "anthropics",
+            "repo": "cargo-nix-plugin",
+            "type": "github"
+          }
+        },
+        "crane": {
+          "locked": {
+            "lastModified": 1785782307,
+            "narHash": "sha256-MPaRdVkf6zZP5fCPxYCi8Dr4pZzgmXzg8T9nVEbp3Mw=",
+            "owner": "ipetkov",
+            "repo": "crane",
+            "rev": "2c71e194474d13de031d729b729c968ddbe3507f",
+            "type": "github"
+          },
+          "original": {
+            "owner": "ipetkov",
+            "repo": "crane",
+            "type": "github"
+          }
+        },
+        "crate2nix": {
+          "inputs": {
+            "cachix": "cachix",
+            "devshell": "devshell",
+            "flake-compat": "flake-compat",
+            "flake-parts": "flake-parts",
+            "nix-test-runner": "nix-test-runner",
+            "nixpkgs": [
+              "nixpkgs"
+            ],
+            "pre-commit-hooks": "pre-commit-hooks"
+          },
+          "locked": {
+            "lastModified": 1782759041,
+            "narHash": "sha256-2577vxyoBa8+ZRiXr3CuPtOuEtPRYsFPSZuEc/KI/80=",
+            "owner": "nix-community",
+            "repo": "crate2nix",
+            "rev": "5e1ecfd2d15b34ec90c2e51fdffbe8116595a767",
+            "type": "github"
+          },
+          "original": {
+            "owner": "nix-community",
+            "repo": "crate2nix",
+            "type": "github"
+          }
+        },
+        "devshell": {
+          "inputs": {
+            "nixpkgs": [
+              "crate2nix",
+              "nixpkgs"
+            ]
+          },
+          "locked": {
+            "lastModified": 1768818222,
+            "narHash": "sha256-460jc0+CZfyaO8+w8JNtlClB2n4ui1RbHfPTLkpwhU8=",
+            "owner": "numtide",
+            "repo": "devshell",
+            "rev": "255a2b1725a20d060f566e4755dbf571bbbb5f76",
+            "type": "github"
+          },
+          "original": {
+            "owner": "numtide",
+            "repo": "devshell",
+            "type": "github"
+          }
+        },
+        "flake-compat": {
+          "locked": {
+            "lastModified": 1733328505,
+            "narHash": "sha256-NeCCThCEP3eCl2l/+27kNNK7QrwZB1IJCrXfrbv5oqU=",
+            "rev": "ff81ac966bb2cae68946d5ed5fc4994f96d0ffec",
+            "revCount": 69,
+            "type": "tarball",
+            "url": "https://api.flakehub.com/f/pinned/edolstra/flake-compat/1.1.0/01948eb7-9cba-704f-bbf3-3fa956735b52/source.tar.gz"
+          },
+          "original": {
+            "type": "tarball",
+            "url": "https://flakehub.com/f/edolstra/flake-compat/1.tar.gz"
+          }
+        },
+        "flake-parts": {
+          "inputs": {
+            "nixpkgs-lib": [
+              "crate2nix",
+              "nixpkgs"
+            ]
+          },
+          "locked": {
+            "lastModified": 1768135262,
+            "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
+            "owner": "hercules-ci",
+            "repo": "flake-parts",
+            "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
+            "type": "github"
+          },
+          "original": {
+            "owner": "hercules-ci",
+            "repo": "flake-parts",
+            "type": "github"
+          }
+        },
+        "git-hooks": {
+          "inputs": {
+            "flake-compat": [
+              "crate2nix",
+              "cachix",
+              "flake-compat"
+            ],
+            "gitignore": "gitignore",
+            "nixpkgs": [
+              "crate2nix",
+              "cachix",
+              "nixpkgs"
+            ]
+          },
+          "locked": {
+            "lastModified": 1765404074,
+            "narHash": "sha256-+ZDU2d+vzWkEJiqprvV5PR26DVFN2vgddwG5SnPZcUM=",
+            "owner": "cachix",
+            "repo": "git-hooks.nix",
+            "rev": "2d6f58930fbcd82f6f9fd59fb6d13e37684ca529",
+            "type": "github"
+          },
+          "original": {
+            "owner": "cachix",
+            "repo": "git-hooks.nix",
+            "type": "github"
+          }
+        },
+        "gitignore": {
+          "inputs": {
+            "nixpkgs": [
+              "crate2nix",
+              "cachix",
+              "git-hooks",
+              "nixpkgs"
+            ]
+          },
+          "locked": {
+            "lastModified": 1709087332,
+            "narHash": "sha256-HG2cCnktfHsKV0s4XW83gU3F57gaTljL9KNSuG6bnQs=",
+            "owner": "hercules-ci",
+            "repo": "gitignore.nix",
+            "rev": "637db329424fd7e46cf4185293b9cc8c88c95394",
+            "type": "github"
+          },
+          "original": {
+            "owner": "hercules-ci",
+            "repo": "gitignore.nix",
+            "type": "github"
+          }
+        },
+        "gitignore_2": {
+          "inputs": {
+            "nixpkgs": [
+              "crate2nix",
+              "pre-commit-hooks",
+              "nixpkgs"
+            ]
+          },
+          "locked": {
+            "lastModified": 1709087332,
+            "narHash": "sha256-HG2cCnktfHsKV0s4XW83gU3F57gaTljL9KNSuG6bnQs=",
+            "owner": "hercules-ci",
+            "repo": "gitignore.nix",
+            "rev": "637db329424fd7e46cf4185293b9cc8c88c95394",
+            "type": "github"
+          },
+          "original": {
+            "owner": "hercules-ci",
+            "repo": "gitignore.nix",
+            "type": "github"
+          }
+        },
+        "nix-test-runner": {
+          "flake": false,
+          "locked": {
+            "lastModified": 1588761593,
+            "narHash": "sha256-FKJykltAN/g3eIceJl4SfDnnyuH2jHImhMrXS2KvGIs=",
+            "owner": "stoeffel",
+            "repo": "nix-test-runner",
+            "rev": "c45d45b11ecef3eb9d834c3b6304c05c49b06ca2",
+            "type": "github"
+          },
+          "original": {
+            "owner": "stoeffel",
+            "repo": "nix-test-runner",
+            "type": "github"
+          }
+        },
+        "nixpkgs": {
+          "locked": {
+            "lastModified": 1765186076,
+            "narHash": "sha256-hM20uyap1a0M9d344I692r+ik4gTMyj60cQWO+hAYP8=",
+            "owner": "NixOS",
+            "repo": "nixpkgs",
+            "rev": "addf7cf5f383a3101ecfba091b98d0a1263dc9b8",
+            "type": "github"
+          },
+          "original": {
+            "owner": "NixOS",
+            "ref": "nixos-unstable",
+            "repo": "nixpkgs",
+            "type": "github"
+          }
+        },
+        "nixpkgs_2": {
+          "locked": {
+            "lastModified": 1785828668,
+            "narHash": "sha256-8fsyqeO+mJqvIzeO4xIpgJe/f7MTbbVTEC6RT6WSXNs=",
+            "owner": "NixOS",
+            "repo": "nixpkgs",
+            "rev": "e72e4f299401a3689d4b3d5fc6496b11db7064eb",
+            "type": "github"
+          },
+          "original": {
+            "owner": "NixOS",
+            "ref": "nixos-unstable",
+            "repo": "nixpkgs",
+            "type": "github"
+          }
+        },
+        "pre-commit-hooks": {
+          "inputs": {
+            "flake-compat": [
+              "crate2nix",
+              "flake-compat"
+            ],
+            "gitignore": "gitignore_2",
+            "nixpkgs": [
+              "crate2nix",
+              "nixpkgs"
+            ]
+          },
+          "locked": {
+            "lastModified": 1769069492,
+            "narHash": "sha256-Efs3VUPelRduf3PpfPP2ovEB4CXT7vHf8W+xc49RL/U=",
+            "owner": "cachix",
+            "repo": "pre-commit-hooks.nix",
+            "rev": "a1ef738813b15cf8ec759bdff5761b027e3e1d23",
+            "type": "github"
+          },
+          "original": {
+            "owner": "cachix",
+            "repo": "pre-commit-hooks.nix",
+            "type": "github"
+          }
+        },
+        "root": {
+          "inputs": {
+            "cargo-nix-plugin": "cargo-nix-plugin",
+            "crane": "crane",
+            "crate2nix": "crate2nix",
+            "nixpkgs": "nixpkgs_2"
+          }
+        }
+      },
+      "root": "root",
+      "version": 7
+    },
+    "original": {
+      "type": "git",
+      "url": "file:///home/dpc/lab/crane-eval"
+    },
+    "originalUrl": "git+file:///home/dpc/lab/crane-eval",
+    "path": "/nix/store/3f6vwjszasqnsg2kglwxbrbahy1m50qb-source",
+    "resolved": {
+      "type": "git",
+      "url": "file:///home/dpc/lab/crane-eval"
+    },
+    "resolvedUrl": "git+file:///home/dpc/lab/crane-eval",
+    "url": "git+file:///home/dpc/lab/crane-eval"
+  },
+  "host_nix": {
+    "executable": "/nix/store/rbxglmgglqmq4l8xd0lc9ddbslv5gp32-nix-2.34.8/bin/nix",
+    "version": "nix (Nix) 2.34.8"
+  },
+  "kernel": "Linux-7.1.4-x86_64-with-glibc2.42",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 9 7950X3D 16-Core Processor\nCPU family:                              25\nModel:                                   97\nThread(s) per core:                      2\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                2\nMicrocode version:                       0xa60120c\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      87%\nCPU max MHz:                             5716.1152\nCPU min MHz:                             413.2140\nBogoMIPS:                                8383.86\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d amd_lbr_pmc_freeze\nVirtualization:                          AMD-V\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                128 MiB (2 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+  "machine": "x86_64",
+  "memory": "total        used        free      shared  buff/cache   available\nMem:     66523697152 34148282368 20963762176     4640768 12374507520 32375414784\nSwap:    33261350912 12946714624 20314636288",
+  "nix_config": "abort-on-warn = false\naccept-flake-config = false\naccess-tokens = \nallow-dirty = true\nallow-dirty-locks = false\nallow-import-from-derivation = true\nallow-new-privileges = false\nallow-symlinked-store = false\nallow-unsafe-native-code-during-evaluation = false\nallowed-impure-host-deps = \nallowed-uris = \nallowed-users = *\nalways-allow-substitutes = true\nauto-optimise-store = true\nbash-prompt = \nbash-prompt-prefix = (nix:$name)\\040\nbash-prompt-suffix = \nbuild-dir = \nbuild-hook = /nix/store/rbxglmgglqmq4l8xd0lc9ddbslv5gp32-nix-2.34.8/bin/nix __build-remote\nbuild-poll-interval = 5\nbuild-users-group = \nbuilders = \nbuilders-use-substitutes = false\ncommit-lock-file-summary = \ncompress-build-log = true\nconnect-timeout = 15\ncores = 0\ndebugger-on-trace = false\ndebugger-on-warn = false\ndiff-hook = \ndownload-attempts = 5\ndownload-buffer-size = 1048576\ndownload-speed = 0\neval-attrset-update-layer-rhs-threshold = 16\neval-cache = true\neval-profile-file = nix.profile\neval-profiler = disabled\neval-profiler-frequency = 99\neval-system = \nexperimental-features = fetch-tree flakes nix-command\nexternal-builders = []\nextra-platforms = i686-linux x86_64-v1-linux x86_64-v2-linux x86_64-v3-linux x86_64-v4-linux\nfallback = false\nfilter-syscalls = true\nflake-registry = https://channels.nixos.org/flake-registry.json\nfsync-metadata = true\nfsync-store-paths = false\ngc-reserved-space = 8388608\nhashed-mirrors = \nhttp-connections = 25\nhttp2 = true\nid-count = 8388608\nignore-try = false\nignored-acls = security.csm security.selinux system.nfs4_acl\nimpersonate-linux-26 = false\njson-log-path = \nkeep-build-log = true\nkeep-derivations = true\nkeep-env-derivations = false\nkeep-failed = false\nkeep-going = false\nkeep-outputs = true\nlint-absolute-path-literals = ignore\nlint-short-path-literals = ignore\nlint-url-literals = ignore\nlog-lines = 25\nmax-build-log-size = 0\nmax-call-depth = 10000\nmax-free = 9223372036854775807\nmax-jobs = 32\nmax-silent-time = 0\nmax-substitution-jobs = 16\nmin-free = 0\nmin-free-check-interval = 5\nnar-buffer-size = 33554432\nnarinfo-cache-meta-ttl = 604800\nnarinfo-cache-negative-ttl = 3600\nnarinfo-cache-positive-ttl = 2592000\nnetrc-file = /nix/var/determinate/netrc\nnix-path = /home/dpc/.nix-defexpr/channels nixpkgs=/nix/store/zkavzpdy4llbxymq0p8fpf9akccjjj4a-source\nnix-shell-always-looks-for-shell-nix = true\nnix-shell-shebang-arguments-relative-to-script = true\nplugin-files = \npost-build-hook = \npre-build-hook = \npreallocate-contents = false\nprint-missing = true\npure-eval = true\nrequire-drop-supplementary-groups = false\nrequire-sigs = true\nrestrict-eval = false\nrun-diff-hook = false\nsandbox = true\nsandbox-build-dir = /build\nsandbox-dev-shm-size = 50%\nsandbox-fallback = false\nsandbox-paths = /bin/sh=/nix/store/pvvyagyi8bdhz3vl3rs69lasn2xyhd81-busybox-1.37.0/bin/busybox\nsecret-key-files = \nshow-trace = false\nssl-cert-file = /etc/ssl/certs/ca-certificates.crt\nstalled-download-timeout = 300\nstart-id = 872415232\nstore = auto\nsubstitute = true\nsubstituters = https://cache.nixos.org/ https://cache.numtide.com https://cache.flakehub.com/ https://edge.cache.flakehub.com/\nsync-before-registering = false\nsystem = x86_64-linux\nsystem-features = benchmark big-parallel kvm nixos-test\ntarball-ttl = 3600\ntimeout = 0\ntrace-function-calls = false\ntrace-import-from-derivation = false\ntrace-verbose = false\ntrust-tarballs-from-git-forges = true\ntrusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM= cache.flakehub.com-4:Asi8qIv291s0aYLyH6IOnr5Kf6+OF14WVjkE6t3xMio= cache.flakehub.com-5:zB96CRlL7tiPtzA9/WKyPkp3A2vqxqgdgyTVNGShPDU= cache.flakehub.com-6:W4EGFwAGgBj3he7c5fNh9NkOXw0PUVaxygCVKeuvaqU= cache.flakehub.com-7:mvxJ2DZVHn/kRxlIaxYNMuDG1OvMckZu32um1TadOR8= cache.flakehub.com-8:moO+OVS0mnTjBTcOUh2kYLQEd59ExzyoW1QgQ8XAARQ= cache.flakehub.com-9:wChaSeTI6TeCuV/Sg2513ZIM9i0qJaYsF+lZCXg0J6o= cache.flakehub.com-10:2GqeNlIp6AKp4EF2MVbE1kBOp9iBSyo0UPR9KoR0o1Y=\ntrusted-substituters = https://cache.flakehub.com/ https://install.determinate.systems/\ntrusted-users = root dpc\nupgrade-nix-store-path-url = https://install.determinate.systems/determinate-nix/stable/fallback-paths.nix\nuse-case-hack = false\nuse-cgroups = false\nuse-registries = true\nuse-sqlite-wal = true\nuse-xdg-base-directories = false\nuser-agent-suffix = \nwarn-dirty = false\nwarn-large-path-threshold = 0\nwarn-short-path-literals = false",
+  "plugin_nix": {
+    "store_path": "/nix/store/g1k5iczz0l8i8d7kk5bk8rwv139g3l02-nix-2.34.8",
+    "version": "nix (Nix) 2.34.8"
+  },
+  "plugin_store_path": "/nix/store/falh8hvkyh675rl9ww0k3hkv84w9i84x-cargo-nix-plugin-0.1.0",
+  "run_id": "9f7795e9-d2ca-4384-95c5-3d1bf8536530",
+  "solution_filter": "crane-modes",
+  "store_filesystem": "Filesystem                        1B-blocks          Used     Available Use% Mounted on\n/dev/nvme1n1p2:/dev/nvme0n1p2 7519942601728 5202039161344 2282243387392  70% /nix/store"
+}

@@ -1,0 +1,3293 @@
+{
+  "note": "Requisites include derivations and outputs. Categories are exclusive filename heuristics; changed sets compare each lane with that solution's baseline. Relevant identities retain the project and Rust-dependency paths needed to audit invalidation.",
+  "records": [
+    {
+      "added_from_baseline": {},
+      "drv": "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/n0picmsyn6idjsinzxcf2py458p3mdn0-selfci-deps-0.5.0.drv"
+          ],
+          "rust-dependencies": [
+            "/nix/store/007a5kjrbdmsq99m8bd19yfajpb8knhs-cargo-package-icu_locale_core-2.1.1.drv",
+            "/nix/store/00frdisr9r03dwb61xmbd0f8j8rk2v5z-cargo-package-wasip2-1.0.1+wasi-0.2.4",
+            "/nix/store/02fwi7zq4rg6yfvbvkfmg2v5f8babrhh-cargo-package-vcpkg-0.2.15.drv",
+            "/nix/store/03nns0day4lfg274d2k6b93iw90czd9p-cargo-package-itoa-1.0.16.drv",
+            "/nix/store/08bryv2rrwg8vwrbawc27s8z87mfvs6r-cargo-package-redox_users-0.4.6.drv",
+            "/nix/store/0g2ipzda8dsp4jvmkqmmgmi4m1d3w573-cargo-package-scopeguard-1.2.0",
+            "/nix/store/0m3g01ml68bqiqk3l2wgbmkki1hcazr3-cargo-package-utf8parse-0.2.2",
+            "/nix/store/0nr2pj7pcslhidrddr3v0fqq92lcqdpp-cargo-package-unicode-segmentation-1.12.0.drv",
+            "/nix/store/0q6jpy6avibd0c3isv98mg791csald5c-cargo-package-ryu-1.0.21",
+            "/nix/store/0s4f6mqyi5i0brxchpayvnfqhnyxrpwn-cargo-package-windows-sys-0.61.2.drv",
+            "/nix/store/0sxl5f1azpw6qj24yr9cbrp3aia6iydi-cargo-package-thread_local-1.1.9",
+            "/nix/store/0wch6czs8f8za56p0spbbld2xdls5v8q-cargo-package-getrandom-0.3.4.drv",
+            "/nix/store/0zy0fwjxzgfzy6hh5ag2hvksp32pac6a-cargo-package-clap_derive-4.5.49",
+            "/nix/store/10n6858nybl1h22wggnqgs24ww11vrz0-cargo-package-tracing-test-0.2.6",
+            "/nix/store/14hr7bbqmkfglgj9b3dd8p3j0ppn5r1f-cargo-package-libgit2-sys-0.18.3+1.9.2",
+            "/nix/store/17gf8jhc85nkgv4zgsmj6yd6296g383x-cargo-package-nu-ansi-term-0.50.3",
+            "/nix/store/19digghv03k7cybvkmyij65kbj44mgxr-cargo-package-quote-1.0.42",
+            "/nix/store/1a1mzvd2qmwvcyzdpzwrwz8a8i3dz6bf-cargo-package-tracing-0.1.44.drv",
+            "/nix/store/1b173pfm666ynrya5f15s4kh69zn8wpc-cargo-package-sharded-slab-0.1.7.drv",
+            "/nix/store/1fyvpaa7air8775gbr6awmpc1lvdgjmk-cargo-package-windows_i686_msvc-0.48.5",
+            "/nix/store/1ip3lxdsfi4fwmjylx20p7ny44ghqzax-cargo-package-option-ext-0.2.0.drv",
+            "/nix/store/1jhxahzr6rrl7r04nmp863mfgpnx7hkg-cargo-package-comfy-table-7.2.2",
+            "/nix/store/1r8dgcm1wlaqj2m2qlcby026kg6h1lhx-cargo-package-serde_core-1.0.228.drv",
+            "/nix/store/1wnlfp3v8qn8435hv0wm2rqks4jyd8dp-cargo-package-tracing-log-0.2.0",
+            "/nix/store/1xcwzihsc091dr6hzh807ssb0jvl3mh2-cargo-package-humantime-2.3.0",
+            "/nix/store/1xwi3r8xvll9711s8bqk05nglbh0qi08-cargo-package-stable_deref_trait-1.2.1.drv",
+            "/nix/store/240hnp6x1vhfv0gsf4xw1k812a6pd5sn-cargo-package-icu_provider-2.1.1.drv",
+            "/nix/store/26vix3081lsr9qvck16xkb6cxs3hqzjn-cargo-package-windows-targets-0.53.5",
+            "/nix/store/296lj4flpmqi08ykdrq01kcsbrb6wfs3-cargo-package-regex-syntax-0.8.8",
+            "/nix/store/2bx45i2dn1snrf0zni9cqy9sgjrl896i-cargo-package-potential_utf-0.1.4",
+            "/nix/store/2iz6jiscblhq6nmgjlgs1k6ccniyrgc7-cargo-package-windows_aarch64_gnullvm-0.48.5",
+            "/nix/store/2k4j2wmfkq5v0fk2vd256z4igdagcpzm-cargo-package-thiserror-impl-1.0.69",
+            "/nix/store/2ny8diwf8naqc9bzc3y748vjzhqv4yk7-cargo-package-windows-targets-0.53.5.drv",
+            "/nix/store/2xrxzbjh42yrx2vr7rbpzday8j6crdhk-cargo-package-proc-macro2-1.0.103",
+            "/nix/store/3066i5si2i11x0jjpa0m67qnrz4y8kjz-cargo-package-percent-encoding-2.3.2.drv",
+            "/nix/store/3257qdf1i4ws9s7drwgi9vl63h9sa0qm-cargo-package-rand_chacha-0.3.1",
+            "/nix/store/36b1845768kjyp3p89snkfq5h7k7qxck-cargo-package-libc-0.2.178",
+            "/nix/store/3dahvslwa5ba74p4xb05x0aavsf3anbc-cargo-package-clap_lex-0.7.6",
+            "/nix/store/3dlnmbry1y5v654x90qqcyrhsy709w65-cargo-package-daemonize-0.5.0.drv",
+            "/nix/store/3lvzhh8ffaw3ym1v1s2v06aprqld8dca-cargo-package-wasi-0.11.1+wasi-snapshot-preview1.drv",
+            "/nix/store/3yqdiya3123gam29mm1ng04f361v10xj-cargo-package-windows-sys-0.60.2.drv",
+            "/nix/store/3z4a28s4k77p8kyixk07yv413m7xqy00-cargo-package-windows_x86_64_gnullvm-0.53.1.drv",
+            "/nix/store/41gmmkvxwxrc0r72ykpcs2pn19rvhjqx-cargo-package-unsafe-libyaml-0.2.11",
+            "/nix/store/41jardgbppnrh4cksnq3g9hhv0g0n50j-cargo-package-colorchoice-1.0.4.drv",
+            "/nix/store/438xkvas63jagdzii2k2y0jkv5bqwrni-cargo-package-nix-0.29.0.drv",
+            "/nix/store/4b6lgsm2rwl977sjj91hwcc8cc01401k-cargo-package-matchers-0.2.0",
+            "/nix/store/4c0bg5scg6p4zbfnyj8kxxr7rlh0yhy4-cargo-package-wasi-0.11.1+wasi-snapshot-preview1",
+            "/nix/store/4fkr3sw33wfn3znh021crlxyqr5z62jv-cargo-package-windows_i686_gnullvm-0.53.1",
+            "/nix/store/4s7dbncvj4gnwv7jk531dxsb5xjcycq3-cargo-package-find-msvc-tools-0.1.9.drv",
+            "/nix/store/4scjznn3fzf90xb62w31ijmac6rxkjjl-cargo-package-shlex-1.3.0.drv",
+            "/nix/store/4v1w5d54a3y9phbqhnkn814m8hzslzx2-cargo-package-dirs-5.0.1.drv",
+            "/nix/store/50aynfakmkf2cxlab6d51baaiid3z8b2-cargo-package-pin-project-lite-0.2.16",
+            "/nix/store/58jnv1m0ryxgri3rim9x2315lgnw2ggd-cargo-package-tracing-subscriber-0.3.22",
+            "/nix/store/5a9r9yx7gi8f8kksrk2rwhckgnmqpblc-cargo-package-git2-0.20.4.drv",
+            "/nix/store/5ayi7gzfd5xm56a40x04i74mig87bxzy-cargo-package-idna-1.1.0",
+            "/nix/store/5hjv8cjcykfpxv9n3x7i17427bvdg9ca-cargo-package-unicode-ident-1.0.22.drv",
+            "/nix/store/5l6by49044j5l9azilhiwjpggymava06-cargo-package-heck-0.5.0",
+            "/nix/store/5lg5pys6kvfajvg6h13qjf7l7zs34kfd-cargo-package-rand_chacha-0.3.1.drv",
+            "/nix/store/5s0pgwr7s4qsdjn5l4iqkixlsws2p4q0-cargo-package-cc-1.2.56",
+            "/nix/store/5vqp1gam2fzk2c6ipc0m1bh8gl7q0m5h-cargo-package-percent-encoding-2.3.2",
+            "/nix/store/5xgyh8fghblpz9by32rsam2ik1l5f92z-cargo-package-sigchld-0.2.4.drv",
+            "/nix/store/5xj0lzg2yhrc5ns1pqbgwib8c3ybnc8c-cargo-package-litemap-0.8.1.drv",
+            "/nix/store/624nb2ln8023khp6i66ihw08vimlyjkd-cargo-package-linux-raw-sys-0.11.0",
+            "/nix/store/63m2s50s1a4791rqagqffjzj3z1418nl-cargo-package-zerocopy-0.8.31.drv",
+            "/nix/store/65j2sawn75r190nx49ry4rvmsmn6mz4a-cargo-package-windows_x86_64_gnullvm-0.48.5",
+            "/nix/store/6b01jyb94fiya2h97167grb9qxhf2r6g-cargo-package-quote-1.0.42.drv",
+            "/nix/store/6khzis1rinqi55yfiag0qpvibzg9fr49-cargo-package-lock_api-0.4.14",
+            "/nix/store/6w25vkr9yq0j7113rszrxs7abvnbzjq9-cargo-package-proc-macro2-1.0.103.drv",
+            "/nix/store/6yn05ivg93qqvpglb0m9w6pz984s97s7-cargo-package-crunchy-0.2.4.drv",
+            "/nix/store/6z707zn39ym0jf5isly16v79x2fplvnj-cargo-package-built-0.7.7",
+            "/nix/store/70sc330zbaaffa0qy9fl11yglddy0qn8-cargo-package-stable_deref_trait-1.2.1",
+            "/nix/store/715f293fcziv645n0qhqlf3vkzc3ydqq-cargo-package-is_terminal_polyfill-1.70.2.drv",
+            "/nix/store/74s7xyya6b3fpz5p0957ddwa8pv2qcgr-cargo-package-tracing-log-0.2.0.drv",
+            "/nix/store/75mz39jdfyw6457iwv7dijq8kjnkpkw9-cargo-package-aho-corasick-1.1.4.drv",
+            "/nix/store/75qqqmy8xz4kzsf4jgzg2xi3asmgnbbw-cargo-package-parking_lot_core-0.9.12",
+            "/nix/store/76filn780n72g0xq8n07hqmqp8hmnbpi-cargo-package-errno-0.3.14",
+            "/nix/store/7cpnwczhjagjyf45vlbi1vssgmwxafkw-cargo-package-libz-sys-1.1.23",
+            "/nix/store/7d8b918bqbcafqm21dyjip97rmj16szv-cargo-package-pkg-config-0.3.32",
+            "/nix/store/7dfq79129hiiljp0c9p91fvzr4ahwn9y-cargo-package-nu-ansi-term-0.50.3.drv",
+            "/nix/store/7mii8p0k98ngbqxifxhz29rps20yhg2g-cargo-package-windows_x86_64_gnu-0.53.1",
+            "/nix/store/7pz6dd13rx7iqh9zhj9zwga5xzkrswm2-cargo-package-winapi-x86_64-pc-windows-gnu-0.4.0",
+            "/nix/store/7v8jfvxnaf0jsbsq9l0anjqijm1iwv7x-cargo-package-windows_i686_gnu-0.48.5",
+            "/nix/store/7wvgmfxm93smlrk78vgaw0i0a1g0b7kg-cargo-package-serde_derive-1.0.228",
+            "/nix/store/80hi307hqjd3ik091y1ra5nc4389wj0l-cargo-package-smallvec-1.15.1",
+            "/nix/store/81vy0zyi29bh5620cwpzbd1v3lx9x1v5-cargo-package-pkg-config-0.3.32.drv",
+            "/nix/store/83ymb4l4q19fh6z8lv4ysz042li55ap8-cargo-package-clap-4.5.53",
+            "/nix/store/86v41kx6kr5cxf6bhivyl47zgvhg8mq1-cargo-package-vcpkg-0.2.15",
+            "/nix/store/8761kyxkpmp1p57m4x2d2w8ffzqpridz-cargo-package-dirs-sys-0.4.1.drv",
+            "/nix/store/88h8nma599dfzf635kv9ybxbqawadnrx-cargo-package-bitflags-2.10.0.drv",
+            "/nix/store/8brxn157rbpmrrj7408yg4qrx5i351f2-cargo-package-sigchld-0.2.4",
+            "/nix/store/8h22r1q710qrk16g8j4j23lqj7j5ib9s-cargo-package-icu_collections-2.1.1.drv",
+            "/nix/store/8jd3cqg8y254bsrv1x44zn6d4a2b3c54-cargo-package-memchr-2.7.6.drv",
+            "/nix/store/8jd90hrx86h5dgdsdh5rzd8b04yp1zzx-cargo-package-regex-automata-0.4.13.drv",
+            "/nix/store/8lgqxx0qnla5pzb09ldv5mvcjwkbkx9j-cargo-package-windows_i686_gnullvm-0.53.1.drv",
+            "/nix/store/8mmpg5qr86g931spifkkcm6kbyd0b0yr-cargo-package-duct-0.13.7",
+            "/nix/store/8mmzfg011c38r8qpbp4aq12khxff77d3-cargo-package-anstyle-parse-0.2.7",
+            "/nix/store/8qvcr53qcq29mq73j5hdpb9n42vzx5zf-cargo-package-scopeguard-1.2.0.drv",
+            "/nix/store/8rai5kkr23f2vpnb99j8krjxl216a1bk-cargo-package-utf8_iter-1.0.4.drv",
+            "/nix/store/8v02lhw863arcxzamsapphm6y11bhmnf-cargo-package-yoke-0.8.1",
+            "/nix/store/91vpb5nhascv7nhx74i5kpsk82js8ik4-cargo-package-once_cell_polyfill-1.70.2.drv",
+            "/nix/store/95ldssw21cxdy4n65rx7ldkcdd73mky8-cargo-package-url-2.5.8.drv",
+            "/nix/store/9aqngcmzvq3s80j24gzsccs5l3ki3bc1-cargo-package-heck-0.5.0.drv",
+            "/nix/store/9awsn2pqg7fwzpzap3j4q8ikwf1mwcn9-cargo-package-signal-hook-registry-1.4.7.drv",
+            "/nix/store/9d421la4lmacf82nzl3gxzlkxrr3jx88-cargo-package-litrs-1.0.0",
+            "/nix/store/9ia0iv24cw1x04h8ar2zzilmkrgg21aa-cargo-package-potential_utf-0.1.4.drv",
+            "/nix/store/9ibc2rsms8b8xrag37pzf2crmffmck9h-cargo-package-anstyle-1.0.13",
+            "/nix/store/9kbdlkvir0za86sgxv4g4dp2a746abb5-cargo-package-serde-1.0.228",
+            "/nix/store/9nakmm5x9x0nf1mklmnpjy0ihcvmj60h-cargo-package-wit-bindgen-0.46.0",
+            "/nix/store/a2h3wazpfww9aidaiqkv7rmjf29bly0r-cargo-package-pin-project-lite-0.2.16.drv",
+            "/nix/store/a2r3ihj4v5lprarn2dqp26k99x367yy2-cargo-package-serde_json-1.0.145",
+            "/nix/store/a78xk0byn8lqmp727h488g9bf30xbr1f-cargo-package-colorchoice-1.0.4",
+            "/nix/store/acxqy5b06jlqmvbkcwnglkyvpv7c6f9h-cargo-package-anstyle-query-1.1.5",
+            "/nix/store/adnazmaf833sv85b6lgjd1dacfvhwbvs-cargo-package-tracing-0.1.44",
+            "/nix/store/agmcxc4zqdlqsf8rzarxxx85w8rv34zc-cargo-package-anstyle-1.0.13.drv",
+            "/nix/store/agnrspj1ylwdab9y02nibas36dn57n2x-cargo-package-tracing-test-macro-0.2.6",
+            "/nix/store/agv320s0p4mxhmlb1rgal5zzjmlq7ffy-cargo-package-litrs-1.0.0.drv",
+            "/nix/store/ak1vr3f8wch78vg98aswdqqzdik7mq3z-cargo-package-ryu-1.0.21.drv",
+            "/nix/store/alfkzkz7nm6cmg60rgvmawcb5hq55zrg-cargo-package-winapi-i686-pc-windows-gnu-0.4.0",
+            "/nix/store/aqhfz28m7gd0q1cgrfkdfwqy094favif-cargo-package-half-2.7.1.drv",
+            "/nix/store/ay4752cxin08nna7n5fv6nlzl3vs2ar7-cargo-package-document-features-0.2.12.drv",
+            "/nix/store/aypwa33hf0c90885d9s2lvm0wwy5j1b3-cargo-package-zerotrie-0.2.3.drv",
+            "/nix/store/b30v4v0y163x419qqw9zkkz71j1qn474-cargo-package-windows_aarch64_msvc-0.53.1",
+            "/nix/store/b6gzyjkgj9jymvqya4riqlwffw0s0y9a-cargo-package-zerocopy-derive-0.8.31",
+            "/nix/store/bg90hq4x29xafsg7sjzqgmz9nyipmgmm-cargo-package-windows_x86_64_gnullvm-0.48.5.drv",
+            "/nix/store/bh72svmb4pabnxllsr53qfcz17acz96z-cargo-package-r-efi-5.3.0",
+            "/nix/store/bhr3hqxkl69cczpjw6180s86l16702cw-cargo-package-winapi-0.3.9",
+            "/nix/store/bi6wpk004vmqcpg9wd36r3shsf5xr42s-cargo-package-clap_lex-0.7.6.drv",
+            "/nix/store/bpzppvbcnqnvnllabwzqi9ya0lxhskij-cargo-package-tracing-subscriber-0.3.22.drv",
+            "/nix/store/bq8xj6j3azmc0jnx6wigw96c4hmh2vv8-cargo-package-windows_x86_64_gnu-0.48.5.drv",
+            "/nix/store/c50xzjj9n7ki7hkvmy89hm6fkhxcixsy-cargo-package-rand_core-0.6.4",
+            "/nix/store/cbfkqcbqffy5sjw1zwd1v2s1k7pbv6b4-cargo-package-getrandom-0.2.16",
+            "/nix/store/cdm0ifcs3xhj0wcr445p2r7scfw593fm-cargo-package-syn-2.0.111.drv",
+            "/nix/store/cg203r6gwpqiqgpc4d7imy8mf3b0g4a7-cargo-package-windows_x86_64_msvc-0.48.5",
+            "/nix/store/chpvqvxhlchz22w429p369x9rv1zfpjq-cargo-package-icu_properties-2.1.2",
+            "/nix/store/cjl8mjc87hnq96zk135n9qdbk3z4xh2f-cargo-package-windows_aarch64_gnullvm-0.53.1",
+            "/nix/store/cqh887y3aqqg6s3bkp62lx6s9nq4xx35-cargo-package-lock_api-0.4.14.drv",
+            "/nix/store/crg6hjf4jlfi4rhca93ijd0ykyy09nh6-cargo-package-windows-targets-0.48.5.drv",
+            "/nix/store/cszkkcyvcw4fg876h6px2nyhvw9vqvlj-cargo-package-windows_i686_msvc-0.53.1",
+            "/nix/store/d4si1d3g3c4bcn194y56mdbyv11x7y3w-cargo-package-clap_builder-4.5.53",
+            "/nix/store/d6d45cz2yg2n34zpgb1jxhs7r5rj8h9a-cargo-package-libredox-0.1.11",
+            "/nix/store/dadbm1lpppf0cc8jzdcl7ncldsmwb178-cargo-package-option-ext-0.2.0",
+            "/nix/store/db91c1cjnqv0yy8mgmhzrxrkp7wc81yk-cargo-package-os_pipe-1.2.3.drv",
+            "/nix/store/divs3v48zjwmp3bja9f72nw6fwyrz107-cargo-package-equivalent-1.0.2.drv",
+            "/nix/store/dm96fkfw2mzlb4hk1zckjskm0qrafgb8-cargo-package-regex-syntax-0.8.8.drv",
+            "/nix/store/dmyzcpgxdfdm0vpd10kalazsqlj3fxwk-cargo-package-anstyle-wincon-3.0.11.drv",
+            "/nix/store/dpp795ykrqnshjkdsfblbqi747r9inri-cargo-package-error_set_impl-0.9.1",
+            "/nix/store/dqfljkjjf371wp8vb10nracqf6d6vf9k-cargo-package-shlex-1.3.0",
+            "/nix/store/drvr6w5haklsrbsas8s8vnawvrql3a3b-cargo-package-windows_x86_64_msvc-0.53.1.drv",
+            "/nix/store/dxir9s64bvk6zgm7b7jmpmik98wry928-cargo-package-synstructure-0.13.2.drv",
+            "/nix/store/f087k7v9g5r2r1yc989b2xvam1zkrbd4-cargo-package-windows_x86_64_msvc-0.53.1",
+            "/nix/store/f2fz9knn7iw90riy1sr49xlvvhpspbm4-cargo-package-thiserror-1.0.69.drv",
+            "/nix/store/f86ivdm7acisjp94glg0y31dpxlqahdv-cargo-package-utf8parse-0.2.2.drv",
+            "/nix/store/f8bbsilr1p08xvjzhj32d0wqq1b6f6rn-cargo-package-tracing-test-macro-0.2.6.drv",
+            "/nix/store/f9iwhln48l6pam95ws2x7w8mvgkd2x3b-cargo-package-os_pipe-1.2.3",
+            "/nix/store/f9pj5i60vw0pclh8nwgam88ci3bpnwj5-cargo-package-windows_x86_64_msvc-0.48.5.drv",
+            "/nix/store/fanqn2rikp9jl4hk5bnyg0n71na1a3lq-cargo-package-crossterm_winapi-0.9.1",
+            "/nix/store/fb2ps05wbgv1dzbkx1prnpswp1g43bsh-cargo-package-libz-sys-1.1.23.drv",
+            "/nix/store/fdm53d9wh972jwc8ip5j6h8y7fx08i5p-cargo-package-thread_local-1.1.9.drv",
+            "/nix/store/fiv6fnzjl8f98m5ndz1a9bdsbsy0x6bi-cargo-package-once_cell_polyfill-1.70.2",
+            "/nix/store/fk7viggkl09dvc1ckf8amzzv8bqa2dx5-cargo-package-tinystr-0.8.2",
+            "/nix/store/fnn1h51c72w4z4pqj7mm8issbwp6a2fd-cargo-package-indexmap-2.12.1.drv",
+            "/nix/store/fs62yr69bnqm6i63gnfzig47bb2q1rsr-cargo-package-indexmap-2.12.1",
+            "/nix/store/g85d0bk3zpdww406nx0wqppgp3aiiwpq-cargo-package-duct-0.13.7.drv",
+            "/nix/store/gagv6jwwjwnj9478bs1iyz3z5893c38p-cargo-package-idna_adapter-1.2.1.drv",
+            "/nix/store/gf71ivnas1a059clxnyla88zhrwik9k3-cargo-package-libc-0.2.178.drv",
+            "/nix/store/gh39iz1gjzng82vg0841apxs5rfharxm-cargo-package-tempfile-3.23.0",
+            "/nix/store/gkmwdhm7pkb2i1hwa5v7m2842g1vcp3f-cargo-package-nix-0.29.0",
+            "/nix/store/gkr9fh2wmaxz0iiv99n0inbqbw3bzsn8-cargo-package-icu_normalizer-2.1.1",
+            "/nix/store/gny7rbmm8na7va1p5i3a10j1rdlcp4cf-cargo-package-windows_i686_msvc-0.48.5.drv",
+            "/nix/store/gpgamz9y81jb3i8ipw6d11ln579n41yl-cargo-package-comfy-table-7.2.2.drv",
+            "/nix/store/grkn6cjwbgr8ji0ns6n19bh1xsh69n4z-cargo-package-dirs-5.0.1",
+            "/nix/store/grn00xmvr1yhz3bisbjyjmidnc0ycyf4-cargo-package-winapi-x86_64-pc-windows-gnu-0.4.0.drv",
+            "/nix/store/gs3xv7ww1wdwylr9nsvny01pawci29mn-cargo-package-regex-1.12.2",
+            "/nix/store/gvfr4slqz531zfbwqdfzcqghkpqqwv2d-cargo-package-displaydoc-0.2.5.drv",
+            "/nix/store/gxxlxw49xshbmanznrhknph17sa4k7s5-cargo-package-windows_i686_gnu-0.48.5.drv",
+            "/nix/store/gya2bzrhfhfgdvjiyfy2hvb757y6k1a5-cargo-package-windows_i686_gnu-0.53.1",
+            "/nix/store/h7c1da44br22w18as4ap5hafyp2zg5qi-cargo-package-crossterm-0.29.0",
+            "/nix/store/h8416q139pbj79riahrqh3wacqwkhy07-cargo-package-cfg_aliases-0.2.1",
+            "/nix/store/h9j99zq08iighw46k40r4a8kqhall0v9-cargo-package-windows_x86_64_gnu-0.53.1.drv",
+            "/nix/store/hdmgbs4jblafrs0b2klgwwpcaajwzc89-cargo-package-aho-corasick-1.1.4",
+            "/nix/store/hnrh3bz2f24mjcprzriz2v79yka565hi-cargo-package-crossterm_winapi-0.9.1.drv",
+            "/nix/store/hpp8v47ij8pkha12vyxgq5hw4dnbbzfz-cargo-package-ppv-lite86-0.2.21",
+            "/nix/store/hs7mkvb4pb0hsc5zyiwipsnmbxrx58gz-cargo-package-rand_core-0.6.4.drv",
+            "/nix/store/hvnpim9lgfh4qws6ch1lkjxiys1jg3pa-cargo-package-icu_locale_core-2.1.1",
+            "/nix/store/hxkq2132zh2gyrfmmhb4skxkazk3adw2-cargo-package-serde_yaml-0.9.34+deprecated.drv",
+            "/nix/store/hzqqnk0ary3r4s80l68xahl6r88kp55g-cargo-package-equivalent-1.0.2",
+            "/nix/store/i0gnbnx11y0x6jp4wpkdjavran0hh0ai-cargo-package-zerofrom-0.1.6.drv",
+            "/nix/store/i2z3sm3d15h7pkjra6bp1azvlyh9x36a-cargo-package-regex-1.12.2.drv",
+            "/nix/store/i8f1qnmr0nl4dzp07vnk6qwka27yjlif-cargo-package-icu_provider-2.1.1",
+            "/nix/store/ibj7q0alnx23yzc1wg89vr792sgcp9an-cargo-package-find-msvc-tools-0.1.9",
+            "/nix/store/idz52yvmhc2bzic0r0ygn86wimaab1bn-cargo-package-ppv-lite86-0.2.21.drv",
+            "/nix/store/if3r0y44liyvayaxx9g9ndly5k4iqrsz-cargo-package-windows_aarch64_msvc-0.53.1.drv",
+            "/nix/store/ijmy0vmaqwnylvxlziapi60ygipc05fz-cargo-package-hashbrown-0.16.1",
+            "/nix/store/ilvsd3rv16ryrfb52jvcmms0w137ifsl-cargo-package-crossterm-0.29.0.drv",
+            "/nix/store/ir43gdpif8d27azz6q74fi015b16zxvp-cargo-package-anstyle-parse-0.2.7.drv",
+            "/nix/store/isx3yv2hzr0z5lvhxhqmdh92i8qckvj2-cargo-package-rand-0.8.5",
+            "/nix/store/iwb9fsnfqkigz0n0vlqmlm7bxavknj4a-cargo-package-form_urlencoded-1.2.2",
+            "/nix/store/j0c470sshbjml4l29ddvf857yf2s4gpn-cargo-package-litemap-0.8.1",
+            "/nix/store/j0yrmgs6xxfvx7v1ach2h0c595hzbb81-cargo-package-signal-hook-0.3.18",
+            "/nix/store/j8gr6p2idg5qs34nzvfffkk7j419l0ld-cargo-package-libredox-0.1.11.drv",
+            "/nix/store/ja3x1ga63sswclbiybcc37sg4a29fxr9-cargo-package-redox_users-0.4.6",
+            "/nix/store/jbdhdlvicc8p7c84qichfjzyj7gjypsi-cargo-package-yoke-0.8.1.drv",
+            "/nix/store/jgbs3w8f1lbhb9cwpfc9zh06vq2cwl6a-cargo-package-smallvec-1.15.1.drv",
+            "/nix/store/jnsmnxxr4vrl6px6hcv6m14hdn9k7fss-cargo-package-idna_adapter-1.2.1",
+            "/nix/store/jw65cvnrp32n268bb4qw3f1zgl0gn50f-cargo-package-tracing-core-0.1.36",
+            "/nix/store/k0xndxrjnfifphcfkn5idv5ackjfmv7r-cargo-package-unsafe-libyaml-0.2.11.drv",
+            "/nix/store/k1znbxvjylwffgyz8yhsww8skmcm99jn-cargo-package-tracing-test-0.2.6.drv",
+            "/nix/store/k40vxw8p1ga2jd81swjyyvq3dq62x146-cargo-package-signal-hook-0.3.18.drv",
+            "/nix/store/k5sg763jcfmnz8bx6hlykxshywv71mjr-cargo-package-regex-automata-0.4.13",
+            "/nix/store/kawcyagx8d77wcxw9wnq9xg3riqfkgk2-cargo-package-dirs-sys-0.4.1",
+            "/nix/store/kij3i2p8wfqia71a2qh13xxdriqk7vnf-cargo-package-windows_x86_64_gnullvm-0.53.1",
+            "/nix/store/kn78b7wlxsf1b3hcih6ldnsxmgv35qmx-cargo-package-ciborium-io-0.2.2.drv",
+            "/nix/store/ks1spnr7zncijqk4vih7xq8mai7ihc2w-cargo-package-anstream-0.6.21.drv",
+            "/nix/store/ks2n2fq36sr7ibwg3yplz05favhdcbyy-cargo-package-serde_core-1.0.228",
+            "/nix/store/kx8mllk9219rrggx1sn8n979baaiph71-cargo-package-unicode-segmentation-1.12.0",
+            "/nix/store/l1m0wr7x1a4piw8vgq4cgg1k6s4x2l5w-cargo-package-zerovec-derive-0.11.2.drv",
+            "/nix/store/l3adzz479cbf0qljjj50gxfdc5zh261y-cargo-package-zerofrom-derive-0.1.6.drv",
+            "/nix/store/l3bhxrz32lgakdmmzc6m0ym8n333q1zp-cargo-package-zerovec-0.11.5",
+            "/nix/store/l3cn0zmim66mc0lji7j6ybavp7wdrx49-cargo-package-signal-hook-registry-1.4.7",
+            "/nix/store/l3d4jwrmnfg3knsfg69ry4chacy8iiz1-cargo-package-thiserror-1.0.69",
+            "/nix/store/l5pz31vr97w0j92l831c3rf625ffkr4y-cargo-package-zerovec-0.11.5.drv",
+            "/nix/store/l650apm753sccvp8py9nm5mbfhdrjk8n-cargo-package-winapi-0.3.9.drv",
+            "/nix/store/l6l5rfd1r7lkc9zm8fz07l8lr801swsj-cargo-package-icu_properties_data-2.1.2.drv",
+            "/nix/store/lar2wyfq84045bk9rfl89l9ar3vql0n5-cargo-package-redox_syscall-0.5.18",
+            "/nix/store/ldbvispbwl9p1znbkx7432kd7mlgdaac-cargo-package-bitflags-2.10.0",
+            "/nix/store/lihnk09fq6fhwxccip05g0jikcj2m80n-cargo-package-lazy_static-1.5.0",
+            "/nix/store/lk2r6gj6png16fk333918ap98iphxnbk-cargo-package-once_cell-1.21.3",
+            "/nix/store/lvf68i6b3pi2lnd63hc1wdhqdgcb2ab7-cargo-package-once_cell-1.21.3.drv",
+            "/nix/store/m4s5rzrshx4icdf03aqd1z5rc9mj4kkw-cargo-package-parking_lot_core-0.9.12.drv",
+            "/nix/store/m9493hz0bsm7rjb4yas1hsr06cyzbx7z-cargo-package-icu_properties_data-2.1.2",
+            "/nix/store/majgg9lp749hkr8nb01f0fnxp3ncyd0h-cargo-package-windows-sys-0.48.0",
+            "/nix/store/mbzc6cx304jggg7hkdna8466lrx7vhkf-cargo-package-unicode-ident-1.0.22",
+            "/nix/store/mdcw6jlfgdw0990zk04mcx6ypbkp64ff-cargo-package-itoa-1.0.16",
+            "/nix/store/mdzb921br7g4n93ykrckyh3lr62avhsd-cargo-package-windows_aarch64_msvc-0.48.5",
+            "/nix/store/mg172dj556iksmvjwk01piidnxr4s7m4-cargo-package-windows_aarch64_gnullvm-0.53.1.drv",
+            "/nix/store/mgs8qx45jfjc5a42dch0z8g7bvypmmf0-cargo-package-windows_aarch64_msvc-0.48.5.drv",
+            "/nix/store/mi6s52blfs20wx06g96y1a3l7cg2fzb0-cargo-package-getrandom-0.2.16.drv",
+            "/nix/store/mjabrqz920qg5mb484dpdc0g7xmjihab-cargo-package-rustix-1.1.2",
+            "/nix/store/mkgxvnxb5f0h800ag4lg51dhbaxbgijn-cargo-package-valuable-0.1.1",
+            "/nix/store/mmrbzyivziy1j9hc5h9ly6rjkxfkdvmj-cargo-package-serde_json-1.0.145.drv",
+            "/nix/store/n3vykd0hdpr1jxfrw3nkxq1gl3hx6rc5-cargo-package-r-efi-5.3.0.drv",
+            "/nix/store/n69m0gmn5mw7bz9d7x70l3cr3yrp4lps-cargo-package-cc-1.2.56.drv",
+            "/nix/store/n6x741damk2wj4xbgsjssvgvaw2mz692-cargo-package-zerovec-derive-0.11.2",
+            "/nix/store/nf2z1ccdmwikl695alyi5jqr2skyx1dh-cargo-package-tinystr-0.8.2.drv",
+            "/nix/store/nq4dwb7ks8lajmwj6xlw61zd47sr4chy-cargo-package-log-0.4.29",
+            "/nix/store/p933cvvlsxnvfl049c8y9fximqkl38zk-cargo-package-idna-1.1.0.drv",
+            "/nix/store/pkz8hchxbm2s4wkpns5agpz8jnh5lyah-cargo-package-strsim-0.11.1.drv",
+            "/nix/store/pm6snpnndsq7c8imlyf8bbggb8b1pfpi-cargo-package-utf8_iter-1.0.4",
+            "/nix/store/pm8kx4lj1ggsvsd40q7hd1p0kzi5hhqy-cargo-package-fastrand-2.3.0",
+            "/nix/store/pnb9c41wqn69drbcy2gpyi3vx74rmkxy-cargo-package-displaydoc-0.2.5",
+            "/nix/store/pp320cm27y99vsdiy7x7yw0f1ckw5s62-cargo-package-serde_derive-1.0.228.drv",
+            "/nix/store/pykwi3crvy5l6dlwch22cmqby5y9kj85-cargo-package-anstyle-query-1.1.5.drv",
+            "/nix/store/pz9yzwjaj072dp210l60ljnhfv835f4b-cargo-package-zerotrie-0.2.3",
+            "/nix/store/q422k90dmz1ydh0mp1qwf10ph4ppvmvg-cargo-package-ciborium-ll-0.2.2",
+            "/nix/store/q82n84jxim4npv7m57832crjf1qymh8f-cargo-package-synstructure-0.13.2",
+            "/nix/store/qbrm9y41q282zsgc7lcwm6z9w5v83dcg-cargo-package-rustix-1.1.2.drv",
+            "/nix/store/qdfwdrd9rhj0hcqyql5jqgpl24j9zxyw-cargo-package-anstream-0.6.21",
+            "/nix/store/qf02vjzpb1kiwggmrrbvx9wxh51j5bpf-cargo-package-icu_normalizer_data-2.1.1.drv",
+            "/nix/store/qg93fmh6w4himxr5z065gzg6ij0dwfmj-cargo-package-clap-4.5.53.drv",
+            "/nix/store/qgw05blgcr3g9v4nc93fj756svmb6z0i-cargo-package-yoke-derive-0.8.1.drv",
+            "/nix/store/qiafp1bm5xz29ss4bcdc4qazwxyd44lj-cargo-package-windows-sys-0.60.2",
+            "/nix/store/qnsb6pd03vs2hwn6ynxjbz6x2q52k2rb-cargo-package-cfg_aliases-0.2.1.drv",
+            "/nix/store/qpgpa3grsplscbznmwzvq3cwph6l7v63-cargo-package-fastrand-2.3.0.drv",
+            "/nix/store/qvi7r8hlqpv435hvhlk67gf7pdv54i41-cargo-package-icu_collections-2.1.1",
+            "/nix/store/qvjjkr3g0hfnlymi9yyi0piaky74l368-cargo-package-unicode-width-0.2.2.drv",
+            "/nix/store/r2wjqb8annq3lrllcjfk75xrk2yz83pl-cargo-package-errno-0.3.14.drv",
+            "/nix/store/r549k7gfhli3gg8dxld3b1abaz1xy3hp-cargo-package-zerocopy-derive-0.8.31.drv",
+            "/nix/store/r71gy1j2rzdhgkygphs09lplrfpbg4vs-cargo-package-writeable-0.6.2.drv",
+            "/nix/store/ra3qdwy9k299zjbkn4kv1kz80prdcrhh-cargo-package-shared_child-1.1.1.drv",
+            "/nix/store/rb7id7m5qidgpdri6i1kydny1n3123ld-cargo-package-error_set-0.9.1.drv",
+            "/nix/store/rbgqsdnk56knd2bp11mm0y7rns13xsbc-cargo-package-parking_lot-0.12.5.drv",
+            "/nix/store/rjk7hplywrw5h2ghfmk67ggvhgdvwdd6-cargo-package-rand-0.8.5.drv",
+            "/nix/store/rk9y9mxi39sh1hk0ii3828aw2fy4r8f8-cargo-package-crunchy-0.2.4",
+            "/nix/store/rl9pv9x357ha9ih06y59blvjgrrhj43x-cargo-package-valuable-0.1.1.drv",
+            "/nix/store/rlz08ipwa8sxzmibi3ybrg0d2pgjm9f1-cargo-package-ciborium-ll-0.2.2.drv",
+            "/nix/store/rmiiac9j8xgv3gj3zv03dbm7ssd7313l-cargo-package-windows_aarch64_gnullvm-0.48.5.drv",
+            "/nix/store/rmxsjlg1zx3726b5wbd4vj3pg6fjg0nz-cargo-package-windows_i686_gnu-0.53.1.drv",
+            "/nix/store/rpnbkg98a7vyfwxf594hy2wllrh4cq5x-cargo-package-tracing-core-0.1.36.drv",
+            "/nix/store/rz1k91kq4i2hv7bd8yn6giz5ji7jh3aa-cargo-package-daemonize-0.5.0",
+            "/nix/store/rzdq0qkkdqb5rkflmbpk9hs9pa0a0q20-cargo-package-zerofrom-derive-0.1.6",
+            "/nix/store/s1aabdsrrkxc16rbv6915l9jgv16dhvc-cargo-package-url-2.5.8",
+            "/nix/store/s283yamizfsq616rdz3gvwk45s2jpq5k-cargo-package-parking_lot-0.12.5",
+            "/nix/store/s2d6ijnvghwa3y7y8apiv4jwjx244nar-cargo-package-windows-sys-0.48.0.drv",
+            "/nix/store/s3304q1dxybk9ppxfycn72gysg18rmz1-cargo-package-tracing-attributes-0.1.31",
+            "/nix/store/s7l09f994mibnm6hwydsmb7z8ggk5j8m-cargo-package-wit-bindgen-0.46.0.drv",
+            "/nix/store/sa7xrzfl91vhyhjnfq60h10lf7ijvmdj-cargo-package-jobserver-0.1.34.drv",
+            "/nix/store/sdlw9szdgkgg6gq2g7n546pwsia87q91-cargo-package-yoke-derive-0.8.1",
+            "/nix/store/sfmz7dxx5izjkzz8ka180zadkq7c57y4-cargo-package-anstyle-wincon-3.0.11",
+            "/nix/store/skmka6s9fqq43dr30v2iw8v5j69vwdia-cargo-package-windows_i686_msvc-0.53.1.drv",
+            "/nix/store/sqyqg2sahbz0b2n2qg1bj6qxbg18san5-cargo-package-matchers-0.2.0.drv",
+            "/nix/store/svjm04lb2i1v4im5wyw1l4i1gfpq2vmp-cargo-package-humantime-2.3.0.drv",
+            "/nix/store/sw9agghswv7rjicissyqbw0bz1318g18-cargo-package-built-0.7.7.drv",
+            "/nix/store/sxa2hsg57y3pz72a1czahn1jcdx4bc1k-cargo-package-tempfile-3.23.0.drv",
+            "/nix/store/v520xd0aymyayx923b3zj7qkrzkqcjzj-cargo-package-form_urlencoded-1.2.2.drv",
+            "/nix/store/v725s9y67qsrjbjps0pzkrp5g3gk884m-cargo-package-zerofrom-0.1.6",
+            "/nix/store/v7xc0lnx7qwg1javmm3h8wka43ajmhk3-cargo-package-zerocopy-0.8.31",
+            "/nix/store/vbjs7l9f67xg8agl0wfjikrvsaiykdxp-cargo-package-icu_normalizer-2.1.1.drv",
+            "/nix/store/vhmxqmagkr3jiba4rcnfgckg8lgwr9fz-cargo-package-is_terminal_polyfill-1.70.2",
+            "/nix/store/vl0f0qx2c6mvvg4q32djkmvvszxpyfwb-cargo-package-winapi-i686-pc-windows-gnu-0.4.0.drv",
+            "/nix/store/vlvnqr427pp7y190k458zf0vngkdb9q2-cargo-package-ciborium-0.2.2",
+            "/nix/store/vqyq867incj26lgq9cpdmzgjpd500fi3-cargo-package-document-features-0.2.12",
+            "/nix/store/vsn2pw628hg4frj48adhg2ycjjkdz480-cargo-package-strsim-0.11.1",
+            "/nix/store/w39gaisp4wy1xcdqm4b7ljjnx35sa8zy-cargo-package-ciborium-io-0.2.2",
+            "/nix/store/w5bnmihfx0zi1201c16z2i8a4k5cy51d-cargo-package-cfg-if-1.0.4.drv",
+            "/nix/store/w640dhn6jyrkja9ms5b227k5l3yhbhkm-cargo-package-ciborium-0.2.2.drv",
+            "/nix/store/w9v8zd4864fddzflyqd3j9r8sq3dcvbi-cargo-package-libgit2-sys-0.18.3+1.9.2.drv",
+            "/nix/store/wdf2rcmc9nyzd8mbhmgx2icdf8x54av4-cargo-package-writeable-0.6.2",
+            "/nix/store/wf4nz7g0l0dzz0bfwq9wm8l3qpqnm5y0-cargo-package-linux-raw-sys-0.11.0.drv",
+            "/nix/store/wfc6a395s2x8jii7vibxxla11dq1x8xm-cargo-package-unicode-width-0.2.2",
+            "/nix/store/wnl2dakg0rqyl462ah67c1hmyzarsr82-cargo-package-windows-targets-0.48.5",
+            "/nix/store/wpj44jgjrdvwjmz3wd90xm57q23gk126-cargo-package-clap_builder-4.5.53.drv",
+            "/nix/store/wvp3v5q5g0kld2ra2vjm6l5h69rbq5bl-cargo-package-windows-sys-0.61.2",
+            "/nix/store/wysghi27yc4175vnslck7z325s595kni-cargo-package-clap_derive-4.5.49.drv",
+            "/nix/store/x7wcj6q2i81yjhx24qcajs88gvylyxfi-cargo-package-memchr-2.7.6",
+            "/nix/store/x7y55q7pw9izz0br4zrwsk3isk04ys2i-cargo-package-half-2.7.1",
+            "/nix/store/x8f58fa8xi5qknzyqlz89dbaxjnd07hs-cargo-package-git2-0.20.4",
+            "/nix/store/xb9f6rigmfah668cpr8mqw8aykxnc8dc-cargo-package-error_set-0.9.1",
+            "/nix/store/xflpnx7nqj1scwpfqbwqdyk7a5xpgqlv-cargo-package-icu_properties-2.1.2.drv",
+            "/nix/store/xfw74z4bff3dlxq8w3k97jg2wzamwi8d-cargo-package-wasip2-1.0.1+wasi-0.2.4.drv",
+            "/nix/store/xkkcarz9fv9l12rlabrzfv143yrxs2zz-cargo-package-icu_normalizer_data-2.1.1",
+            "/nix/store/xq6dx4bvacnfn7sdwvifc4sai8vx0i6a-cargo-package-sharded-slab-0.1.7",
+            "/nix/store/xrsygng9wbb7a3cipjwxkgkh6mfv0k1k-cargo-package-jobserver-0.1.34",
+            "/nix/store/xs10zi62163gn1fdnif7fj4sbl4jn387-cargo-package-error_set_impl-0.9.1.drv",
+            "/nix/store/y1531r4551ldfhq7xzvr7kz4j4hv36qb-cargo-package-hashbrown-0.16.1.drv",
+            "/nix/store/y345lznjsn0gx6bghpg0ysiwcvqv4li5-cargo-package-windows-link-0.2.1.drv",
+            "/nix/store/y3zvsmrab9b5l65hq4wcyzw8zqgs1x1j-cargo-package-tracing-attributes-0.1.31.drv",
+            "/nix/store/y9w6s8k5hri4dvz5b7pcsvgdjbn43j3f-cargo-package-getrandom-0.3.4",
+            "/nix/store/yd8rryikygb5yr1656lrvw4rxzcfv852-cargo-package-cfg-if-1.0.4",
+            "/nix/store/ysahrwqmaa3x5lmrcm503vsnhb680920-cargo-package-redox_syscall-0.5.18.drv",
+            "/nix/store/yww3k170md73nvk6kq2p8c8618sd8srz-cargo-package-windows-link-0.2.1",
+            "/nix/store/yzx9f3srli922w6x85imk9650i9hsary-cargo-package-syn-2.0.111",
+            "/nix/store/z53yncx792c5ryffis3b1l7f78dwivwp-cargo-package-lazy_static-1.5.0.drv",
+            "/nix/store/zc7q2kbp925vx5mjcahs1f42dfpi1d5a-cargo-package-log-0.4.29.drv",
+            "/nix/store/zd85rl1ndznm7ghqh7skbchgxg7h2ix5-cargo-package-windows_x86_64_gnu-0.48.5",
+            "/nix/store/zmzl2m1ny1bi7nwz9h44n7vkfjx964xg-cargo-package-serde_yaml-0.9.34+deprecated",
+            "/nix/store/znsgn4bm7kzamn9bf0hjchxjljybhdiy-cargo-package-shared_child-1.1.1",
+            "/nix/store/znzn9karc75mnv7ky3c27x9lab8fznk6-cargo-package-thiserror-impl-1.0.69.drv",
+            "/nix/store/zr9l976zy172xnmypr4szvnfcwm4r4gy-cargo-package-serde-1.0.228.drv"
+          ]
+        }
+      },
+      "removed_from_baseline": {},
+      "repetition": 0,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "baseline"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662744,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/xx8cl1m8ncykvbvym1ajjcgdrr21c3im-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/g0921hk2gnm7pjx6k7dra41nwlh5fbg1-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/g0921hk2gnm7pjx6k7dra41nwlh5fbg1-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/xx8cl1m8ncykvbvym1ajjcgdrr21c3im-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 1,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372440,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662744,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/r61vgx2y9mbf1204ch2s3n88w1di9avp-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/02vsk15mjsd4ig5jdzhpx8w2bfwmvbrk-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/02vsk15mjsd4ig5jdzhpx8w2bfwmvbrk-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/r61vgx2y9mbf1204ch2s3n88w1di9avp-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 2,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372440,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662744,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/i9rwylzx70s66alnqkwdfmckr1ymd6bb-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/af8vfd6lz53fnnr1balf89djvg8k8217-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/af8vfd6lz53fnnr1balf89djvg8k8217-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/i9rwylzx70s66alnqkwdfmckr1ymd6bb-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 3,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372440,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662744,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/1ylblhq6f5agq640fism0iq23cc5nk1m-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/0zx7hcx6rx69r1pxvw7jl8845kwv0skh-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/0zx7hcx6rx69r1pxvw7jl8845kwv0skh-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/1ylblhq6f5agq640fism0iq23cc5nk1m-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 4,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372440,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662744,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/3jqjzx3pd8p5n6j59srlwg3x8w5ma0d1-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/jgpav9s7q3shk8d7cdmyafz1d1ylw88y-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/3jqjzx3pd8p5n6j59srlwg3x8w5ma0d1-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/jgpav9s7q3shk8d7cdmyafz1d1ylw88y-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 5,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372440,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/jn0j8jzpdxhvhr26gap71b5gaknpd80r-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/i9jbacq1kz80mfz1cpll5rdd90inrfc1-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/b3g66blvwmnnr2ykfc3crvm96fcvj69i-selfci-deps-0.5.0",
+            "/nix/store/i9jbacq1kz80mfz1cpll5rdd90inrfc1-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/iy89dv8virdmzh1xmz4mh0gkm8n21fww-selfci-deps-0.5.0.drv",
+            "/nix/store/jn0j8jzpdxhvhr26gap71b5gaknpd80r-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/n0picmsyn6idjsinzxcf2py458p3mdn0-selfci-deps-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        }
+      },
+      "repetition": 1,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/fgpiyanyv67b01yrkg9ga5bp69cm2ph1-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/mfy5hm0qgckky51nsc191qlr4w36s2fn-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/b3g66blvwmnnr2ykfc3crvm96fcvj69i-selfci-deps-0.5.0",
+            "/nix/store/fgpiyanyv67b01yrkg9ga5bp69cm2ph1-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/iy89dv8virdmzh1xmz4mh0gkm8n21fww-selfci-deps-0.5.0.drv",
+            "/nix/store/mfy5hm0qgckky51nsc191qlr4w36s2fn-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/n0picmsyn6idjsinzxcf2py458p3mdn0-selfci-deps-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        }
+      },
+      "repetition": 2,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/06h8xfc0r5fsw9inla5ljmksvm71nhl3-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/ywx2qq2sp5vxa93hmpr5qn51hw1qvacb-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/06h8xfc0r5fsw9inla5ljmksvm71nhl3-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/b3g66blvwmnnr2ykfc3crvm96fcvj69i-selfci-deps-0.5.0",
+            "/nix/store/iy89dv8virdmzh1xmz4mh0gkm8n21fww-selfci-deps-0.5.0.drv",
+            "/nix/store/ywx2qq2sp5vxa93hmpr5qn51hw1qvacb-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/n0picmsyn6idjsinzxcf2py458p3mdn0-selfci-deps-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        }
+      },
+      "repetition": 3,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/qapc31ygk14mmf22hi05q7bwwr4hqqdm-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/a4hz87x89yrizlsr68jdjw3ga4xg8gjg-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/a4hz87x89yrizlsr68jdjw3ga4xg8gjg-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/b3g66blvwmnnr2ykfc3crvm96fcvj69i-selfci-deps-0.5.0",
+            "/nix/store/iy89dv8virdmzh1xmz4mh0gkm8n21fww-selfci-deps-0.5.0.drv",
+            "/nix/store/qapc31ygk14mmf22hi05q7bwwr4hqqdm-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/n0picmsyn6idjsinzxcf2py458p3mdn0-selfci-deps-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        }
+      },
+      "repetition": 4,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/5ziddyfd4dy3340cycmrj1pwgch08afx-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/1yk50kv814g5a73x49vs6zkrdz24ms15-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/1yk50kv814g5a73x49vs6zkrdz24ms15-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/5ziddyfd4dy3340cycmrj1pwgch08afx-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/b3g66blvwmnnr2ykfc3crvm96fcvj69i-selfci-deps-0.5.0",
+            "/nix/store/iy89dv8virdmzh1xmz4mh0gkm8n21fww-selfci-deps-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/n0picmsyn6idjsinzxcf2py458p3mdn0-selfci-deps-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        }
+      },
+      "repetition": 5,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 512437024,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/1xhsrjr5n2za40kl8wzbcwla55bw3s2s-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/xxxmxpsnsla8i32qw7ksjb6p5vllx7ss-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/1xhsrjr5n2za40kl8wzbcwla55bw3s2s-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/xxxmxpsnsla8i32qw7ksjb6p5vllx7ss-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 1,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/bdqhvj28xgivd22yx7z7wnzqjnl0m6qg-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/mp92gnh11xm8n26b6vw8iah288vcdrkg-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/bdqhvj28xgivd22yx7z7wnzqjnl0m6qg-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/mp92gnh11xm8n26b6vw8iah288vcdrkg-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 2,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/gwsh2xpxqna1y7hfn5nnni3qqnwny7s3-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/f71sw771pi2n2p4x6fvynnv946hfdhma-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/f71sw771pi2n2p4x6fvynnv946hfdhma-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/gwsh2xpxqna1y7hfn5nnni3qqnwny7s3-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 3,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/g5f7h873h2sa7d2rps7a346fb28nm3pz-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/f561ddnf7ad0lzm6ygs19l5b0snk16vg-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/f561ddnf7ad0lzm6ygs19l5b0snk16vg-selfci-crane-use-symlink-dev-0.5.0",
+            "/nix/store/g5f7h873h2sa7d2rps7a346fb28nm3pz-selfci-crane-use-symlink-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 4,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/c8441ash46bi4icycf2fz8p3nyxr809h-selfci-crane-use-symlink-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/kranrs53gx1566yk4aw4sqiqldk32202-selfci-crane-use-symlink-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/c8441ash46bi4icycf2fz8p3nyxr809h-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/kranrs53gx1566yk4aw4sqiqldk32202-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv",
+            "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662680,
+          "paths": 2
+        }
+      },
+      "repetition": 5,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 511372376,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-symlink",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {},
+      "drv": "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [
+            "/nix/store/0qd2q53q0dq2j59ahr4hzfbylq5irwr7-selfci-deps-0.5.0.drv",
+            "/nix/store/ax0lb0spmpv6zb7gijiz1hmlnyy5bm0r-selfci-deps-0.5.0",
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": [
+            "/nix/store/007a5kjrbdmsq99m8bd19yfajpb8knhs-cargo-package-icu_locale_core-2.1.1.drv",
+            "/nix/store/00frdisr9r03dwb61xmbd0f8j8rk2v5z-cargo-package-wasip2-1.0.1+wasi-0.2.4",
+            "/nix/store/02fwi7zq4rg6yfvbvkfmg2v5f8babrhh-cargo-package-vcpkg-0.2.15.drv",
+            "/nix/store/03nns0day4lfg274d2k6b93iw90czd9p-cargo-package-itoa-1.0.16.drv",
+            "/nix/store/08bryv2rrwg8vwrbawc27s8z87mfvs6r-cargo-package-redox_users-0.4.6.drv",
+            "/nix/store/0g2ipzda8dsp4jvmkqmmgmi4m1d3w573-cargo-package-scopeguard-1.2.0",
+            "/nix/store/0m3g01ml68bqiqk3l2wgbmkki1hcazr3-cargo-package-utf8parse-0.2.2",
+            "/nix/store/0nr2pj7pcslhidrddr3v0fqq92lcqdpp-cargo-package-unicode-segmentation-1.12.0.drv",
+            "/nix/store/0q6jpy6avibd0c3isv98mg791csald5c-cargo-package-ryu-1.0.21",
+            "/nix/store/0s4f6mqyi5i0brxchpayvnfqhnyxrpwn-cargo-package-windows-sys-0.61.2.drv",
+            "/nix/store/0sxl5f1azpw6qj24yr9cbrp3aia6iydi-cargo-package-thread_local-1.1.9",
+            "/nix/store/0wch6czs8f8za56p0spbbld2xdls5v8q-cargo-package-getrandom-0.3.4.drv",
+            "/nix/store/0zy0fwjxzgfzy6hh5ag2hvksp32pac6a-cargo-package-clap_derive-4.5.49",
+            "/nix/store/10n6858nybl1h22wggnqgs24ww11vrz0-cargo-package-tracing-test-0.2.6",
+            "/nix/store/14hr7bbqmkfglgj9b3dd8p3j0ppn5r1f-cargo-package-libgit2-sys-0.18.3+1.9.2",
+            "/nix/store/17gf8jhc85nkgv4zgsmj6yd6296g383x-cargo-package-nu-ansi-term-0.50.3",
+            "/nix/store/19digghv03k7cybvkmyij65kbj44mgxr-cargo-package-quote-1.0.42",
+            "/nix/store/1a1mzvd2qmwvcyzdpzwrwz8a8i3dz6bf-cargo-package-tracing-0.1.44.drv",
+            "/nix/store/1b173pfm666ynrya5f15s4kh69zn8wpc-cargo-package-sharded-slab-0.1.7.drv",
+            "/nix/store/1fyvpaa7air8775gbr6awmpc1lvdgjmk-cargo-package-windows_i686_msvc-0.48.5",
+            "/nix/store/1ip3lxdsfi4fwmjylx20p7ny44ghqzax-cargo-package-option-ext-0.2.0.drv",
+            "/nix/store/1jhxahzr6rrl7r04nmp863mfgpnx7hkg-cargo-package-comfy-table-7.2.2",
+            "/nix/store/1r8dgcm1wlaqj2m2qlcby026kg6h1lhx-cargo-package-serde_core-1.0.228.drv",
+            "/nix/store/1wnlfp3v8qn8435hv0wm2rqks4jyd8dp-cargo-package-tracing-log-0.2.0",
+            "/nix/store/1xcwzihsc091dr6hzh807ssb0jvl3mh2-cargo-package-humantime-2.3.0",
+            "/nix/store/1xwi3r8xvll9711s8bqk05nglbh0qi08-cargo-package-stable_deref_trait-1.2.1.drv",
+            "/nix/store/240hnp6x1vhfv0gsf4xw1k812a6pd5sn-cargo-package-icu_provider-2.1.1.drv",
+            "/nix/store/26vix3081lsr9qvck16xkb6cxs3hqzjn-cargo-package-windows-targets-0.53.5",
+            "/nix/store/296lj4flpmqi08ykdrq01kcsbrb6wfs3-cargo-package-regex-syntax-0.8.8",
+            "/nix/store/2bx45i2dn1snrf0zni9cqy9sgjrl896i-cargo-package-potential_utf-0.1.4",
+            "/nix/store/2iz6jiscblhq6nmgjlgs1k6ccniyrgc7-cargo-package-windows_aarch64_gnullvm-0.48.5",
+            "/nix/store/2k4j2wmfkq5v0fk2vd256z4igdagcpzm-cargo-package-thiserror-impl-1.0.69",
+            "/nix/store/2ny8diwf8naqc9bzc3y748vjzhqv4yk7-cargo-package-windows-targets-0.53.5.drv",
+            "/nix/store/2xrxzbjh42yrx2vr7rbpzday8j6crdhk-cargo-package-proc-macro2-1.0.103",
+            "/nix/store/3066i5si2i11x0jjpa0m67qnrz4y8kjz-cargo-package-percent-encoding-2.3.2.drv",
+            "/nix/store/3257qdf1i4ws9s7drwgi9vl63h9sa0qm-cargo-package-rand_chacha-0.3.1",
+            "/nix/store/36b1845768kjyp3p89snkfq5h7k7qxck-cargo-package-libc-0.2.178",
+            "/nix/store/3dahvslwa5ba74p4xb05x0aavsf3anbc-cargo-package-clap_lex-0.7.6",
+            "/nix/store/3dlnmbry1y5v654x90qqcyrhsy709w65-cargo-package-daemonize-0.5.0.drv",
+            "/nix/store/3lvzhh8ffaw3ym1v1s2v06aprqld8dca-cargo-package-wasi-0.11.1+wasi-snapshot-preview1.drv",
+            "/nix/store/3yqdiya3123gam29mm1ng04f361v10xj-cargo-package-windows-sys-0.60.2.drv",
+            "/nix/store/3z4a28s4k77p8kyixk07yv413m7xqy00-cargo-package-windows_x86_64_gnullvm-0.53.1.drv",
+            "/nix/store/41gmmkvxwxrc0r72ykpcs2pn19rvhjqx-cargo-package-unsafe-libyaml-0.2.11",
+            "/nix/store/41jardgbppnrh4cksnq3g9hhv0g0n50j-cargo-package-colorchoice-1.0.4.drv",
+            "/nix/store/438xkvas63jagdzii2k2y0jkv5bqwrni-cargo-package-nix-0.29.0.drv",
+            "/nix/store/4b6lgsm2rwl977sjj91hwcc8cc01401k-cargo-package-matchers-0.2.0",
+            "/nix/store/4c0bg5scg6p4zbfnyj8kxxr7rlh0yhy4-cargo-package-wasi-0.11.1+wasi-snapshot-preview1",
+            "/nix/store/4fkr3sw33wfn3znh021crlxyqr5z62jv-cargo-package-windows_i686_gnullvm-0.53.1",
+            "/nix/store/4s7dbncvj4gnwv7jk531dxsb5xjcycq3-cargo-package-find-msvc-tools-0.1.9.drv",
+            "/nix/store/4scjznn3fzf90xb62w31ijmac6rxkjjl-cargo-package-shlex-1.3.0.drv",
+            "/nix/store/4v1w5d54a3y9phbqhnkn814m8hzslzx2-cargo-package-dirs-5.0.1.drv",
+            "/nix/store/50aynfakmkf2cxlab6d51baaiid3z8b2-cargo-package-pin-project-lite-0.2.16",
+            "/nix/store/58jnv1m0ryxgri3rim9x2315lgnw2ggd-cargo-package-tracing-subscriber-0.3.22",
+            "/nix/store/5a9r9yx7gi8f8kksrk2rwhckgnmqpblc-cargo-package-git2-0.20.4.drv",
+            "/nix/store/5ayi7gzfd5xm56a40x04i74mig87bxzy-cargo-package-idna-1.1.0",
+            "/nix/store/5hjv8cjcykfpxv9n3x7i17427bvdg9ca-cargo-package-unicode-ident-1.0.22.drv",
+            "/nix/store/5l6by49044j5l9azilhiwjpggymava06-cargo-package-heck-0.5.0",
+            "/nix/store/5lg5pys6kvfajvg6h13qjf7l7zs34kfd-cargo-package-rand_chacha-0.3.1.drv",
+            "/nix/store/5s0pgwr7s4qsdjn5l4iqkixlsws2p4q0-cargo-package-cc-1.2.56",
+            "/nix/store/5vqp1gam2fzk2c6ipc0m1bh8gl7q0m5h-cargo-package-percent-encoding-2.3.2",
+            "/nix/store/5xgyh8fghblpz9by32rsam2ik1l5f92z-cargo-package-sigchld-0.2.4.drv",
+            "/nix/store/5xj0lzg2yhrc5ns1pqbgwib8c3ybnc8c-cargo-package-litemap-0.8.1.drv",
+            "/nix/store/624nb2ln8023khp6i66ihw08vimlyjkd-cargo-package-linux-raw-sys-0.11.0",
+            "/nix/store/63m2s50s1a4791rqagqffjzj3z1418nl-cargo-package-zerocopy-0.8.31.drv",
+            "/nix/store/65j2sawn75r190nx49ry4rvmsmn6mz4a-cargo-package-windows_x86_64_gnullvm-0.48.5",
+            "/nix/store/6b01jyb94fiya2h97167grb9qxhf2r6g-cargo-package-quote-1.0.42.drv",
+            "/nix/store/6khzis1rinqi55yfiag0qpvibzg9fr49-cargo-package-lock_api-0.4.14",
+            "/nix/store/6w25vkr9yq0j7113rszrxs7abvnbzjq9-cargo-package-proc-macro2-1.0.103.drv",
+            "/nix/store/6yn05ivg93qqvpglb0m9w6pz984s97s7-cargo-package-crunchy-0.2.4.drv",
+            "/nix/store/6z707zn39ym0jf5isly16v79x2fplvnj-cargo-package-built-0.7.7",
+            "/nix/store/70sc330zbaaffa0qy9fl11yglddy0qn8-cargo-package-stable_deref_trait-1.2.1",
+            "/nix/store/715f293fcziv645n0qhqlf3vkzc3ydqq-cargo-package-is_terminal_polyfill-1.70.2.drv",
+            "/nix/store/74s7xyya6b3fpz5p0957ddwa8pv2qcgr-cargo-package-tracing-log-0.2.0.drv",
+            "/nix/store/75mz39jdfyw6457iwv7dijq8kjnkpkw9-cargo-package-aho-corasick-1.1.4.drv",
+            "/nix/store/75qqqmy8xz4kzsf4jgzg2xi3asmgnbbw-cargo-package-parking_lot_core-0.9.12",
+            "/nix/store/76filn780n72g0xq8n07hqmqp8hmnbpi-cargo-package-errno-0.3.14",
+            "/nix/store/7cpnwczhjagjyf45vlbi1vssgmwxafkw-cargo-package-libz-sys-1.1.23",
+            "/nix/store/7d8b918bqbcafqm21dyjip97rmj16szv-cargo-package-pkg-config-0.3.32",
+            "/nix/store/7dfq79129hiiljp0c9p91fvzr4ahwn9y-cargo-package-nu-ansi-term-0.50.3.drv",
+            "/nix/store/7mii8p0k98ngbqxifxhz29rps20yhg2g-cargo-package-windows_x86_64_gnu-0.53.1",
+            "/nix/store/7pz6dd13rx7iqh9zhj9zwga5xzkrswm2-cargo-package-winapi-x86_64-pc-windows-gnu-0.4.0",
+            "/nix/store/7v8jfvxnaf0jsbsq9l0anjqijm1iwv7x-cargo-package-windows_i686_gnu-0.48.5",
+            "/nix/store/7wvgmfxm93smlrk78vgaw0i0a1g0b7kg-cargo-package-serde_derive-1.0.228",
+            "/nix/store/80hi307hqjd3ik091y1ra5nc4389wj0l-cargo-package-smallvec-1.15.1",
+            "/nix/store/81vy0zyi29bh5620cwpzbd1v3lx9x1v5-cargo-package-pkg-config-0.3.32.drv",
+            "/nix/store/83ymb4l4q19fh6z8lv4ysz042li55ap8-cargo-package-clap-4.5.53",
+            "/nix/store/86v41kx6kr5cxf6bhivyl47zgvhg8mq1-cargo-package-vcpkg-0.2.15",
+            "/nix/store/8761kyxkpmp1p57m4x2d2w8ffzqpridz-cargo-package-dirs-sys-0.4.1.drv",
+            "/nix/store/88h8nma599dfzf635kv9ybxbqawadnrx-cargo-package-bitflags-2.10.0.drv",
+            "/nix/store/8brxn157rbpmrrj7408yg4qrx5i351f2-cargo-package-sigchld-0.2.4",
+            "/nix/store/8h22r1q710qrk16g8j4j23lqj7j5ib9s-cargo-package-icu_collections-2.1.1.drv",
+            "/nix/store/8jd3cqg8y254bsrv1x44zn6d4a2b3c54-cargo-package-memchr-2.7.6.drv",
+            "/nix/store/8jd90hrx86h5dgdsdh5rzd8b04yp1zzx-cargo-package-regex-automata-0.4.13.drv",
+            "/nix/store/8lgqxx0qnla5pzb09ldv5mvcjwkbkx9j-cargo-package-windows_i686_gnullvm-0.53.1.drv",
+            "/nix/store/8mmpg5qr86g931spifkkcm6kbyd0b0yr-cargo-package-duct-0.13.7",
+            "/nix/store/8mmzfg011c38r8qpbp4aq12khxff77d3-cargo-package-anstyle-parse-0.2.7",
+            "/nix/store/8qvcr53qcq29mq73j5hdpb9n42vzx5zf-cargo-package-scopeguard-1.2.0.drv",
+            "/nix/store/8rai5kkr23f2vpnb99j8krjxl216a1bk-cargo-package-utf8_iter-1.0.4.drv",
+            "/nix/store/8v02lhw863arcxzamsapphm6y11bhmnf-cargo-package-yoke-0.8.1",
+            "/nix/store/91vpb5nhascv7nhx74i5kpsk82js8ik4-cargo-package-once_cell_polyfill-1.70.2.drv",
+            "/nix/store/95ldssw21cxdy4n65rx7ldkcdd73mky8-cargo-package-url-2.5.8.drv",
+            "/nix/store/9aqngcmzvq3s80j24gzsccs5l3ki3bc1-cargo-package-heck-0.5.0.drv",
+            "/nix/store/9awsn2pqg7fwzpzap3j4q8ikwf1mwcn9-cargo-package-signal-hook-registry-1.4.7.drv",
+            "/nix/store/9d421la4lmacf82nzl3gxzlkxrr3jx88-cargo-package-litrs-1.0.0",
+            "/nix/store/9ia0iv24cw1x04h8ar2zzilmkrgg21aa-cargo-package-potential_utf-0.1.4.drv",
+            "/nix/store/9ibc2rsms8b8xrag37pzf2crmffmck9h-cargo-package-anstyle-1.0.13",
+            "/nix/store/9kbdlkvir0za86sgxv4g4dp2a746abb5-cargo-package-serde-1.0.228",
+            "/nix/store/9nakmm5x9x0nf1mklmnpjy0ihcvmj60h-cargo-package-wit-bindgen-0.46.0",
+            "/nix/store/a2h3wazpfww9aidaiqkv7rmjf29bly0r-cargo-package-pin-project-lite-0.2.16.drv",
+            "/nix/store/a2r3ihj4v5lprarn2dqp26k99x367yy2-cargo-package-serde_json-1.0.145",
+            "/nix/store/a78xk0byn8lqmp727h488g9bf30xbr1f-cargo-package-colorchoice-1.0.4",
+            "/nix/store/acxqy5b06jlqmvbkcwnglkyvpv7c6f9h-cargo-package-anstyle-query-1.1.5",
+            "/nix/store/adnazmaf833sv85b6lgjd1dacfvhwbvs-cargo-package-tracing-0.1.44",
+            "/nix/store/agmcxc4zqdlqsf8rzarxxx85w8rv34zc-cargo-package-anstyle-1.0.13.drv",
+            "/nix/store/agnrspj1ylwdab9y02nibas36dn57n2x-cargo-package-tracing-test-macro-0.2.6",
+            "/nix/store/agv320s0p4mxhmlb1rgal5zzjmlq7ffy-cargo-package-litrs-1.0.0.drv",
+            "/nix/store/ak1vr3f8wch78vg98aswdqqzdik7mq3z-cargo-package-ryu-1.0.21.drv",
+            "/nix/store/alfkzkz7nm6cmg60rgvmawcb5hq55zrg-cargo-package-winapi-i686-pc-windows-gnu-0.4.0",
+            "/nix/store/aqhfz28m7gd0q1cgrfkdfwqy094favif-cargo-package-half-2.7.1.drv",
+            "/nix/store/ay4752cxin08nna7n5fv6nlzl3vs2ar7-cargo-package-document-features-0.2.12.drv",
+            "/nix/store/aypwa33hf0c90885d9s2lvm0wwy5j1b3-cargo-package-zerotrie-0.2.3.drv",
+            "/nix/store/b30v4v0y163x419qqw9zkkz71j1qn474-cargo-package-windows_aarch64_msvc-0.53.1",
+            "/nix/store/b6gzyjkgj9jymvqya4riqlwffw0s0y9a-cargo-package-zerocopy-derive-0.8.31",
+            "/nix/store/bg90hq4x29xafsg7sjzqgmz9nyipmgmm-cargo-package-windows_x86_64_gnullvm-0.48.5.drv",
+            "/nix/store/bh72svmb4pabnxllsr53qfcz17acz96z-cargo-package-r-efi-5.3.0",
+            "/nix/store/bhr3hqxkl69cczpjw6180s86l16702cw-cargo-package-winapi-0.3.9",
+            "/nix/store/bi6wpk004vmqcpg9wd36r3shsf5xr42s-cargo-package-clap_lex-0.7.6.drv",
+            "/nix/store/bpzppvbcnqnvnllabwzqi9ya0lxhskij-cargo-package-tracing-subscriber-0.3.22.drv",
+            "/nix/store/bq8xj6j3azmc0jnx6wigw96c4hmh2vv8-cargo-package-windows_x86_64_gnu-0.48.5.drv",
+            "/nix/store/c50xzjj9n7ki7hkvmy89hm6fkhxcixsy-cargo-package-rand_core-0.6.4",
+            "/nix/store/cbfkqcbqffy5sjw1zwd1v2s1k7pbv6b4-cargo-package-getrandom-0.2.16",
+            "/nix/store/cdm0ifcs3xhj0wcr445p2r7scfw593fm-cargo-package-syn-2.0.111.drv",
+            "/nix/store/cg203r6gwpqiqgpc4d7imy8mf3b0g4a7-cargo-package-windows_x86_64_msvc-0.48.5",
+            "/nix/store/chpvqvxhlchz22w429p369x9rv1zfpjq-cargo-package-icu_properties-2.1.2",
+            "/nix/store/cjl8mjc87hnq96zk135n9qdbk3z4xh2f-cargo-package-windows_aarch64_gnullvm-0.53.1",
+            "/nix/store/cqh887y3aqqg6s3bkp62lx6s9nq4xx35-cargo-package-lock_api-0.4.14.drv",
+            "/nix/store/crg6hjf4jlfi4rhca93ijd0ykyy09nh6-cargo-package-windows-targets-0.48.5.drv",
+            "/nix/store/cszkkcyvcw4fg876h6px2nyhvw9vqvlj-cargo-package-windows_i686_msvc-0.53.1",
+            "/nix/store/d4si1d3g3c4bcn194y56mdbyv11x7y3w-cargo-package-clap_builder-4.5.53",
+            "/nix/store/d6d45cz2yg2n34zpgb1jxhs7r5rj8h9a-cargo-package-libredox-0.1.11",
+            "/nix/store/dadbm1lpppf0cc8jzdcl7ncldsmwb178-cargo-package-option-ext-0.2.0",
+            "/nix/store/db91c1cjnqv0yy8mgmhzrxrkp7wc81yk-cargo-package-os_pipe-1.2.3.drv",
+            "/nix/store/divs3v48zjwmp3bja9f72nw6fwyrz107-cargo-package-equivalent-1.0.2.drv",
+            "/nix/store/dm96fkfw2mzlb4hk1zckjskm0qrafgb8-cargo-package-regex-syntax-0.8.8.drv",
+            "/nix/store/dmyzcpgxdfdm0vpd10kalazsqlj3fxwk-cargo-package-anstyle-wincon-3.0.11.drv",
+            "/nix/store/dpp795ykrqnshjkdsfblbqi747r9inri-cargo-package-error_set_impl-0.9.1",
+            "/nix/store/dqfljkjjf371wp8vb10nracqf6d6vf9k-cargo-package-shlex-1.3.0",
+            "/nix/store/drvr6w5haklsrbsas8s8vnawvrql3a3b-cargo-package-windows_x86_64_msvc-0.53.1.drv",
+            "/nix/store/dxir9s64bvk6zgm7b7jmpmik98wry928-cargo-package-synstructure-0.13.2.drv",
+            "/nix/store/f087k7v9g5r2r1yc989b2xvam1zkrbd4-cargo-package-windows_x86_64_msvc-0.53.1",
+            "/nix/store/f2fz9knn7iw90riy1sr49xlvvhpspbm4-cargo-package-thiserror-1.0.69.drv",
+            "/nix/store/f86ivdm7acisjp94glg0y31dpxlqahdv-cargo-package-utf8parse-0.2.2.drv",
+            "/nix/store/f8bbsilr1p08xvjzhj32d0wqq1b6f6rn-cargo-package-tracing-test-macro-0.2.6.drv",
+            "/nix/store/f9iwhln48l6pam95ws2x7w8mvgkd2x3b-cargo-package-os_pipe-1.2.3",
+            "/nix/store/f9pj5i60vw0pclh8nwgam88ci3bpnwj5-cargo-package-windows_x86_64_msvc-0.48.5.drv",
+            "/nix/store/fanqn2rikp9jl4hk5bnyg0n71na1a3lq-cargo-package-crossterm_winapi-0.9.1",
+            "/nix/store/fb2ps05wbgv1dzbkx1prnpswp1g43bsh-cargo-package-libz-sys-1.1.23.drv",
+            "/nix/store/fdm53d9wh972jwc8ip5j6h8y7fx08i5p-cargo-package-thread_local-1.1.9.drv",
+            "/nix/store/fiv6fnzjl8f98m5ndz1a9bdsbsy0x6bi-cargo-package-once_cell_polyfill-1.70.2",
+            "/nix/store/fk7viggkl09dvc1ckf8amzzv8bqa2dx5-cargo-package-tinystr-0.8.2",
+            "/nix/store/fnn1h51c72w4z4pqj7mm8issbwp6a2fd-cargo-package-indexmap-2.12.1.drv",
+            "/nix/store/fs62yr69bnqm6i63gnfzig47bb2q1rsr-cargo-package-indexmap-2.12.1",
+            "/nix/store/g85d0bk3zpdww406nx0wqppgp3aiiwpq-cargo-package-duct-0.13.7.drv",
+            "/nix/store/gagv6jwwjwnj9478bs1iyz3z5893c38p-cargo-package-idna_adapter-1.2.1.drv",
+            "/nix/store/gf71ivnas1a059clxnyla88zhrwik9k3-cargo-package-libc-0.2.178.drv",
+            "/nix/store/gh39iz1gjzng82vg0841apxs5rfharxm-cargo-package-tempfile-3.23.0",
+            "/nix/store/gkmwdhm7pkb2i1hwa5v7m2842g1vcp3f-cargo-package-nix-0.29.0",
+            "/nix/store/gkr9fh2wmaxz0iiv99n0inbqbw3bzsn8-cargo-package-icu_normalizer-2.1.1",
+            "/nix/store/gny7rbmm8na7va1p5i3a10j1rdlcp4cf-cargo-package-windows_i686_msvc-0.48.5.drv",
+            "/nix/store/gpgamz9y81jb3i8ipw6d11ln579n41yl-cargo-package-comfy-table-7.2.2.drv",
+            "/nix/store/grkn6cjwbgr8ji0ns6n19bh1xsh69n4z-cargo-package-dirs-5.0.1",
+            "/nix/store/grn00xmvr1yhz3bisbjyjmidnc0ycyf4-cargo-package-winapi-x86_64-pc-windows-gnu-0.4.0.drv",
+            "/nix/store/gs3xv7ww1wdwylr9nsvny01pawci29mn-cargo-package-regex-1.12.2",
+            "/nix/store/gvfr4slqz531zfbwqdfzcqghkpqqwv2d-cargo-package-displaydoc-0.2.5.drv",
+            "/nix/store/gxxlxw49xshbmanznrhknph17sa4k7s5-cargo-package-windows_i686_gnu-0.48.5.drv",
+            "/nix/store/gya2bzrhfhfgdvjiyfy2hvb757y6k1a5-cargo-package-windows_i686_gnu-0.53.1",
+            "/nix/store/h7c1da44br22w18as4ap5hafyp2zg5qi-cargo-package-crossterm-0.29.0",
+            "/nix/store/h8416q139pbj79riahrqh3wacqwkhy07-cargo-package-cfg_aliases-0.2.1",
+            "/nix/store/h9j99zq08iighw46k40r4a8kqhall0v9-cargo-package-windows_x86_64_gnu-0.53.1.drv",
+            "/nix/store/hdmgbs4jblafrs0b2klgwwpcaajwzc89-cargo-package-aho-corasick-1.1.4",
+            "/nix/store/hnrh3bz2f24mjcprzriz2v79yka565hi-cargo-package-crossterm_winapi-0.9.1.drv",
+            "/nix/store/hpp8v47ij8pkha12vyxgq5hw4dnbbzfz-cargo-package-ppv-lite86-0.2.21",
+            "/nix/store/hs7mkvb4pb0hsc5zyiwipsnmbxrx58gz-cargo-package-rand_core-0.6.4.drv",
+            "/nix/store/hvnpim9lgfh4qws6ch1lkjxiys1jg3pa-cargo-package-icu_locale_core-2.1.1",
+            "/nix/store/hxkq2132zh2gyrfmmhb4skxkazk3adw2-cargo-package-serde_yaml-0.9.34+deprecated.drv",
+            "/nix/store/hzqqnk0ary3r4s80l68xahl6r88kp55g-cargo-package-equivalent-1.0.2",
+            "/nix/store/i0gnbnx11y0x6jp4wpkdjavran0hh0ai-cargo-package-zerofrom-0.1.6.drv",
+            "/nix/store/i2z3sm3d15h7pkjra6bp1azvlyh9x36a-cargo-package-regex-1.12.2.drv",
+            "/nix/store/i8f1qnmr0nl4dzp07vnk6qwka27yjlif-cargo-package-icu_provider-2.1.1",
+            "/nix/store/ibj7q0alnx23yzc1wg89vr792sgcp9an-cargo-package-find-msvc-tools-0.1.9",
+            "/nix/store/idz52yvmhc2bzic0r0ygn86wimaab1bn-cargo-package-ppv-lite86-0.2.21.drv",
+            "/nix/store/if3r0y44liyvayaxx9g9ndly5k4iqrsz-cargo-package-windows_aarch64_msvc-0.53.1.drv",
+            "/nix/store/ijmy0vmaqwnylvxlziapi60ygipc05fz-cargo-package-hashbrown-0.16.1",
+            "/nix/store/ilvsd3rv16ryrfb52jvcmms0w137ifsl-cargo-package-crossterm-0.29.0.drv",
+            "/nix/store/ir43gdpif8d27azz6q74fi015b16zxvp-cargo-package-anstyle-parse-0.2.7.drv",
+            "/nix/store/isx3yv2hzr0z5lvhxhqmdh92i8qckvj2-cargo-package-rand-0.8.5",
+            "/nix/store/iwb9fsnfqkigz0n0vlqmlm7bxavknj4a-cargo-package-form_urlencoded-1.2.2",
+            "/nix/store/j0c470sshbjml4l29ddvf857yf2s4gpn-cargo-package-litemap-0.8.1",
+            "/nix/store/j0yrmgs6xxfvx7v1ach2h0c595hzbb81-cargo-package-signal-hook-0.3.18",
+            "/nix/store/j8gr6p2idg5qs34nzvfffkk7j419l0ld-cargo-package-libredox-0.1.11.drv",
+            "/nix/store/ja3x1ga63sswclbiybcc37sg4a29fxr9-cargo-package-redox_users-0.4.6",
+            "/nix/store/jbdhdlvicc8p7c84qichfjzyj7gjypsi-cargo-package-yoke-0.8.1.drv",
+            "/nix/store/jgbs3w8f1lbhb9cwpfc9zh06vq2cwl6a-cargo-package-smallvec-1.15.1.drv",
+            "/nix/store/jnsmnxxr4vrl6px6hcv6m14hdn9k7fss-cargo-package-idna_adapter-1.2.1",
+            "/nix/store/jw65cvnrp32n268bb4qw3f1zgl0gn50f-cargo-package-tracing-core-0.1.36",
+            "/nix/store/k0xndxrjnfifphcfkn5idv5ackjfmv7r-cargo-package-unsafe-libyaml-0.2.11.drv",
+            "/nix/store/k1znbxvjylwffgyz8yhsww8skmcm99jn-cargo-package-tracing-test-0.2.6.drv",
+            "/nix/store/k40vxw8p1ga2jd81swjyyvq3dq62x146-cargo-package-signal-hook-0.3.18.drv",
+            "/nix/store/k5sg763jcfmnz8bx6hlykxshywv71mjr-cargo-package-regex-automata-0.4.13",
+            "/nix/store/kawcyagx8d77wcxw9wnq9xg3riqfkgk2-cargo-package-dirs-sys-0.4.1",
+            "/nix/store/kij3i2p8wfqia71a2qh13xxdriqk7vnf-cargo-package-windows_x86_64_gnullvm-0.53.1",
+            "/nix/store/kn78b7wlxsf1b3hcih6ldnsxmgv35qmx-cargo-package-ciborium-io-0.2.2.drv",
+            "/nix/store/ks1spnr7zncijqk4vih7xq8mai7ihc2w-cargo-package-anstream-0.6.21.drv",
+            "/nix/store/ks2n2fq36sr7ibwg3yplz05favhdcbyy-cargo-package-serde_core-1.0.228",
+            "/nix/store/kx8mllk9219rrggx1sn8n979baaiph71-cargo-package-unicode-segmentation-1.12.0",
+            "/nix/store/l1m0wr7x1a4piw8vgq4cgg1k6s4x2l5w-cargo-package-zerovec-derive-0.11.2.drv",
+            "/nix/store/l3adzz479cbf0qljjj50gxfdc5zh261y-cargo-package-zerofrom-derive-0.1.6.drv",
+            "/nix/store/l3bhxrz32lgakdmmzc6m0ym8n333q1zp-cargo-package-zerovec-0.11.5",
+            "/nix/store/l3cn0zmim66mc0lji7j6ybavp7wdrx49-cargo-package-signal-hook-registry-1.4.7",
+            "/nix/store/l3d4jwrmnfg3knsfg69ry4chacy8iiz1-cargo-package-thiserror-1.0.69",
+            "/nix/store/l5pz31vr97w0j92l831c3rf625ffkr4y-cargo-package-zerovec-0.11.5.drv",
+            "/nix/store/l650apm753sccvp8py9nm5mbfhdrjk8n-cargo-package-winapi-0.3.9.drv",
+            "/nix/store/l6l5rfd1r7lkc9zm8fz07l8lr801swsj-cargo-package-icu_properties_data-2.1.2.drv",
+            "/nix/store/lar2wyfq84045bk9rfl89l9ar3vql0n5-cargo-package-redox_syscall-0.5.18",
+            "/nix/store/ldbvispbwl9p1znbkx7432kd7mlgdaac-cargo-package-bitflags-2.10.0",
+            "/nix/store/lihnk09fq6fhwxccip05g0jikcj2m80n-cargo-package-lazy_static-1.5.0",
+            "/nix/store/lk2r6gj6png16fk333918ap98iphxnbk-cargo-package-once_cell-1.21.3",
+            "/nix/store/lvf68i6b3pi2lnd63hc1wdhqdgcb2ab7-cargo-package-once_cell-1.21.3.drv",
+            "/nix/store/m4s5rzrshx4icdf03aqd1z5rc9mj4kkw-cargo-package-parking_lot_core-0.9.12.drv",
+            "/nix/store/m9493hz0bsm7rjb4yas1hsr06cyzbx7z-cargo-package-icu_properties_data-2.1.2",
+            "/nix/store/majgg9lp749hkr8nb01f0fnxp3ncyd0h-cargo-package-windows-sys-0.48.0",
+            "/nix/store/mbzc6cx304jggg7hkdna8466lrx7vhkf-cargo-package-unicode-ident-1.0.22",
+            "/nix/store/mdcw6jlfgdw0990zk04mcx6ypbkp64ff-cargo-package-itoa-1.0.16",
+            "/nix/store/mdzb921br7g4n93ykrckyh3lr62avhsd-cargo-package-windows_aarch64_msvc-0.48.5",
+            "/nix/store/mg172dj556iksmvjwk01piidnxr4s7m4-cargo-package-windows_aarch64_gnullvm-0.53.1.drv",
+            "/nix/store/mgs8qx45jfjc5a42dch0z8g7bvypmmf0-cargo-package-windows_aarch64_msvc-0.48.5.drv",
+            "/nix/store/mi6s52blfs20wx06g96y1a3l7cg2fzb0-cargo-package-getrandom-0.2.16.drv",
+            "/nix/store/mjabrqz920qg5mb484dpdc0g7xmjihab-cargo-package-rustix-1.1.2",
+            "/nix/store/mkgxvnxb5f0h800ag4lg51dhbaxbgijn-cargo-package-valuable-0.1.1",
+            "/nix/store/mmrbzyivziy1j9hc5h9ly6rjkxfkdvmj-cargo-package-serde_json-1.0.145.drv",
+            "/nix/store/n3vykd0hdpr1jxfrw3nkxq1gl3hx6rc5-cargo-package-r-efi-5.3.0.drv",
+            "/nix/store/n69m0gmn5mw7bz9d7x70l3cr3yrp4lps-cargo-package-cc-1.2.56.drv",
+            "/nix/store/n6x741damk2wj4xbgsjssvgvaw2mz692-cargo-package-zerovec-derive-0.11.2",
+            "/nix/store/nf2z1ccdmwikl695alyi5jqr2skyx1dh-cargo-package-tinystr-0.8.2.drv",
+            "/nix/store/nq4dwb7ks8lajmwj6xlw61zd47sr4chy-cargo-package-log-0.4.29",
+            "/nix/store/p933cvvlsxnvfl049c8y9fximqkl38zk-cargo-package-idna-1.1.0.drv",
+            "/nix/store/pkz8hchxbm2s4wkpns5agpz8jnh5lyah-cargo-package-strsim-0.11.1.drv",
+            "/nix/store/pm6snpnndsq7c8imlyf8bbggb8b1pfpi-cargo-package-utf8_iter-1.0.4",
+            "/nix/store/pm8kx4lj1ggsvsd40q7hd1p0kzi5hhqy-cargo-package-fastrand-2.3.0",
+            "/nix/store/pnb9c41wqn69drbcy2gpyi3vx74rmkxy-cargo-package-displaydoc-0.2.5",
+            "/nix/store/pp320cm27y99vsdiy7x7yw0f1ckw5s62-cargo-package-serde_derive-1.0.228.drv",
+            "/nix/store/pykwi3crvy5l6dlwch22cmqby5y9kj85-cargo-package-anstyle-query-1.1.5.drv",
+            "/nix/store/pz9yzwjaj072dp210l60ljnhfv835f4b-cargo-package-zerotrie-0.2.3",
+            "/nix/store/q422k90dmz1ydh0mp1qwf10ph4ppvmvg-cargo-package-ciborium-ll-0.2.2",
+            "/nix/store/q82n84jxim4npv7m57832crjf1qymh8f-cargo-package-synstructure-0.13.2",
+            "/nix/store/qbrm9y41q282zsgc7lcwm6z9w5v83dcg-cargo-package-rustix-1.1.2.drv",
+            "/nix/store/qdfwdrd9rhj0hcqyql5jqgpl24j9zxyw-cargo-package-anstream-0.6.21",
+            "/nix/store/qf02vjzpb1kiwggmrrbvx9wxh51j5bpf-cargo-package-icu_normalizer_data-2.1.1.drv",
+            "/nix/store/qg93fmh6w4himxr5z065gzg6ij0dwfmj-cargo-package-clap-4.5.53.drv",
+            "/nix/store/qgw05blgcr3g9v4nc93fj756svmb6z0i-cargo-package-yoke-derive-0.8.1.drv",
+            "/nix/store/qiafp1bm5xz29ss4bcdc4qazwxyd44lj-cargo-package-windows-sys-0.60.2",
+            "/nix/store/qnsb6pd03vs2hwn6ynxjbz6x2q52k2rb-cargo-package-cfg_aliases-0.2.1.drv",
+            "/nix/store/qpgpa3grsplscbznmwzvq3cwph6l7v63-cargo-package-fastrand-2.3.0.drv",
+            "/nix/store/qvi7r8hlqpv435hvhlk67gf7pdv54i41-cargo-package-icu_collections-2.1.1",
+            "/nix/store/qvjjkr3g0hfnlymi9yyi0piaky74l368-cargo-package-unicode-width-0.2.2.drv",
+            "/nix/store/r2wjqb8annq3lrllcjfk75xrk2yz83pl-cargo-package-errno-0.3.14.drv",
+            "/nix/store/r549k7gfhli3gg8dxld3b1abaz1xy3hp-cargo-package-zerocopy-derive-0.8.31.drv",
+            "/nix/store/r71gy1j2rzdhgkygphs09lplrfpbg4vs-cargo-package-writeable-0.6.2.drv",
+            "/nix/store/ra3qdwy9k299zjbkn4kv1kz80prdcrhh-cargo-package-shared_child-1.1.1.drv",
+            "/nix/store/rb7id7m5qidgpdri6i1kydny1n3123ld-cargo-package-error_set-0.9.1.drv",
+            "/nix/store/rbgqsdnk56knd2bp11mm0y7rns13xsbc-cargo-package-parking_lot-0.12.5.drv",
+            "/nix/store/rjk7hplywrw5h2ghfmk67ggvhgdvwdd6-cargo-package-rand-0.8.5.drv",
+            "/nix/store/rk9y9mxi39sh1hk0ii3828aw2fy4r8f8-cargo-package-crunchy-0.2.4",
+            "/nix/store/rl9pv9x357ha9ih06y59blvjgrrhj43x-cargo-package-valuable-0.1.1.drv",
+            "/nix/store/rlz08ipwa8sxzmibi3ybrg0d2pgjm9f1-cargo-package-ciborium-ll-0.2.2.drv",
+            "/nix/store/rmiiac9j8xgv3gj3zv03dbm7ssd7313l-cargo-package-windows_aarch64_gnullvm-0.48.5.drv",
+            "/nix/store/rmxsjlg1zx3726b5wbd4vj3pg6fjg0nz-cargo-package-windows_i686_gnu-0.53.1.drv",
+            "/nix/store/rpnbkg98a7vyfwxf594hy2wllrh4cq5x-cargo-package-tracing-core-0.1.36.drv",
+            "/nix/store/rz1k91kq4i2hv7bd8yn6giz5ji7jh3aa-cargo-package-daemonize-0.5.0",
+            "/nix/store/rzdq0qkkdqb5rkflmbpk9hs9pa0a0q20-cargo-package-zerofrom-derive-0.1.6",
+            "/nix/store/s1aabdsrrkxc16rbv6915l9jgv16dhvc-cargo-package-url-2.5.8",
+            "/nix/store/s283yamizfsq616rdz3gvwk45s2jpq5k-cargo-package-parking_lot-0.12.5",
+            "/nix/store/s2d6ijnvghwa3y7y8apiv4jwjx244nar-cargo-package-windows-sys-0.48.0.drv",
+            "/nix/store/s3304q1dxybk9ppxfycn72gysg18rmz1-cargo-package-tracing-attributes-0.1.31",
+            "/nix/store/s7l09f994mibnm6hwydsmb7z8ggk5j8m-cargo-package-wit-bindgen-0.46.0.drv",
+            "/nix/store/sa7xrzfl91vhyhjnfq60h10lf7ijvmdj-cargo-package-jobserver-0.1.34.drv",
+            "/nix/store/sdlw9szdgkgg6gq2g7n546pwsia87q91-cargo-package-yoke-derive-0.8.1",
+            "/nix/store/sfmz7dxx5izjkzz8ka180zadkq7c57y4-cargo-package-anstyle-wincon-3.0.11",
+            "/nix/store/skmka6s9fqq43dr30v2iw8v5j69vwdia-cargo-package-windows_i686_msvc-0.53.1.drv",
+            "/nix/store/sqyqg2sahbz0b2n2qg1bj6qxbg18san5-cargo-package-matchers-0.2.0.drv",
+            "/nix/store/svjm04lb2i1v4im5wyw1l4i1gfpq2vmp-cargo-package-humantime-2.3.0.drv",
+            "/nix/store/sw9agghswv7rjicissyqbw0bz1318g18-cargo-package-built-0.7.7.drv",
+            "/nix/store/sxa2hsg57y3pz72a1czahn1jcdx4bc1k-cargo-package-tempfile-3.23.0.drv",
+            "/nix/store/v520xd0aymyayx923b3zj7qkrzkqcjzj-cargo-package-form_urlencoded-1.2.2.drv",
+            "/nix/store/v725s9y67qsrjbjps0pzkrp5g3gk884m-cargo-package-zerofrom-0.1.6",
+            "/nix/store/v7xc0lnx7qwg1javmm3h8wka43ajmhk3-cargo-package-zerocopy-0.8.31",
+            "/nix/store/vbjs7l9f67xg8agl0wfjikrvsaiykdxp-cargo-package-icu_normalizer-2.1.1.drv",
+            "/nix/store/vhmxqmagkr3jiba4rcnfgckg8lgwr9fz-cargo-package-is_terminal_polyfill-1.70.2",
+            "/nix/store/vl0f0qx2c6mvvg4q32djkmvvszxpyfwb-cargo-package-winapi-i686-pc-windows-gnu-0.4.0.drv",
+            "/nix/store/vlvnqr427pp7y190k458zf0vngkdb9q2-cargo-package-ciborium-0.2.2",
+            "/nix/store/vqyq867incj26lgq9cpdmzgjpd500fi3-cargo-package-document-features-0.2.12",
+            "/nix/store/vsn2pw628hg4frj48adhg2ycjjkdz480-cargo-package-strsim-0.11.1",
+            "/nix/store/w39gaisp4wy1xcdqm4b7ljjnx35sa8zy-cargo-package-ciborium-io-0.2.2",
+            "/nix/store/w5bnmihfx0zi1201c16z2i8a4k5cy51d-cargo-package-cfg-if-1.0.4.drv",
+            "/nix/store/w640dhn6jyrkja9ms5b227k5l3yhbhkm-cargo-package-ciborium-0.2.2.drv",
+            "/nix/store/w9v8zd4864fddzflyqd3j9r8sq3dcvbi-cargo-package-libgit2-sys-0.18.3+1.9.2.drv",
+            "/nix/store/wdf2rcmc9nyzd8mbhmgx2icdf8x54av4-cargo-package-writeable-0.6.2",
+            "/nix/store/wf4nz7g0l0dzz0bfwq9wm8l3qpqnm5y0-cargo-package-linux-raw-sys-0.11.0.drv",
+            "/nix/store/wfc6a395s2x8jii7vibxxla11dq1x8xm-cargo-package-unicode-width-0.2.2",
+            "/nix/store/wnl2dakg0rqyl462ah67c1hmyzarsr82-cargo-package-windows-targets-0.48.5",
+            "/nix/store/wpj44jgjrdvwjmz3wd90xm57q23gk126-cargo-package-clap_builder-4.5.53.drv",
+            "/nix/store/wvp3v5q5g0kld2ra2vjm6l5h69rbq5bl-cargo-package-windows-sys-0.61.2",
+            "/nix/store/wysghi27yc4175vnslck7z325s595kni-cargo-package-clap_derive-4.5.49.drv",
+            "/nix/store/x7wcj6q2i81yjhx24qcajs88gvylyxfi-cargo-package-memchr-2.7.6",
+            "/nix/store/x7y55q7pw9izz0br4zrwsk3isk04ys2i-cargo-package-half-2.7.1",
+            "/nix/store/x8f58fa8xi5qknzyqlz89dbaxjnd07hs-cargo-package-git2-0.20.4",
+            "/nix/store/xb9f6rigmfah668cpr8mqw8aykxnc8dc-cargo-package-error_set-0.9.1",
+            "/nix/store/xflpnx7nqj1scwpfqbwqdyk7a5xpgqlv-cargo-package-icu_properties-2.1.2.drv",
+            "/nix/store/xfw74z4bff3dlxq8w3k97jg2wzamwi8d-cargo-package-wasip2-1.0.1+wasi-0.2.4.drv",
+            "/nix/store/xkkcarz9fv9l12rlabrzfv143yrxs2zz-cargo-package-icu_normalizer_data-2.1.1",
+            "/nix/store/xq6dx4bvacnfn7sdwvifc4sai8vx0i6a-cargo-package-sharded-slab-0.1.7",
+            "/nix/store/xrsygng9wbb7a3cipjwxkgkh6mfv0k1k-cargo-package-jobserver-0.1.34",
+            "/nix/store/xs10zi62163gn1fdnif7fj4sbl4jn387-cargo-package-error_set_impl-0.9.1.drv",
+            "/nix/store/y1531r4551ldfhq7xzvr7kz4j4hv36qb-cargo-package-hashbrown-0.16.1.drv",
+            "/nix/store/y345lznjsn0gx6bghpg0ysiwcvqv4li5-cargo-package-windows-link-0.2.1.drv",
+            "/nix/store/y3zvsmrab9b5l65hq4wcyzw8zqgs1x1j-cargo-package-tracing-attributes-0.1.31.drv",
+            "/nix/store/y9w6s8k5hri4dvz5b7pcsvgdjbn43j3f-cargo-package-getrandom-0.3.4",
+            "/nix/store/yd8rryikygb5yr1656lrvw4rxzcfv852-cargo-package-cfg-if-1.0.4",
+            "/nix/store/ysahrwqmaa3x5lmrcm503vsnhb680920-cargo-package-redox_syscall-0.5.18.drv",
+            "/nix/store/yww3k170md73nvk6kq2p8c8618sd8srz-cargo-package-windows-link-0.2.1",
+            "/nix/store/yzx9f3srli922w6x85imk9650i9hsary-cargo-package-syn-2.0.111",
+            "/nix/store/z53yncx792c5ryffis3b1l7f78dwivwp-cargo-package-lazy_static-1.5.0.drv",
+            "/nix/store/zc7q2kbp925vx5mjcahs1f42dfpi1d5a-cargo-package-log-0.4.29.drv",
+            "/nix/store/zd85rl1ndznm7ghqh7skbchgxg7h2ix5-cargo-package-windows_x86_64_gnu-0.48.5",
+            "/nix/store/zmzl2m1ny1bi7nwz9h44n7vkfjx964xg-cargo-package-serde_yaml-0.9.34+deprecated",
+            "/nix/store/znsgn4bm7kzamn9bf0hjchxjljybhdiy-cargo-package-shared_child-1.1.1",
+            "/nix/store/znzn9karc75mnv7ky3c27x9lab8fznk6-cargo-package-thiserror-impl-1.0.69.drv",
+            "/nix/store/zr9l976zy172xnmypr4szvnfcwm4r4gy-cargo-package-serde-1.0.228.drv"
+          ]
+        }
+      },
+      "removed_from_baseline": {},
+      "repetition": 0,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "baseline"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662728,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/ylrjd0wsm94w1c86zxp4556y6ml0klz4-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/ghdg7kp4y0qzqhwa0ajg941yw0a2a4di-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/ghdg7kp4y0qzqhwa0ajg941yw0a2a4di-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/ylrjd0wsm94w1c86zxp4556y6ml0klz4-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 1,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617456,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662728,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/r8qd8hphw5yw1wmzpy4ii64mb4yibsmn-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/jrbb38szs6bacn3r089karaa62l2rv9x-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/jrbb38szs6bacn3r089karaa62l2rv9x-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/r8qd8hphw5yw1wmzpy4ii64mb4yibsmn-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 2,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617456,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662728,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/z8xgwax80khqj55wbd7pr48bdqmrn646-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/fxpsv7snd9f024d8mh12dwm2d03qzdd6-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/fxpsv7snd9f024d8mh12dwm2d03qzdd6-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/z8xgwax80khqj55wbd7pr48bdqmrn646-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 3,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617456,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662728,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/ki69ikkjknx1d6pk5ry5ccmlxfjhnrr7-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/a68gmlqw9idflrq2hh9vx3nmgngf63jq-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/a68gmlqw9idflrq2hh9vx3nmgngf63jq-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/ki69ikkjknx1d6pk5ry5ccmlxfjhnrr7-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 4,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617456,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "project": {
+          "nar_bytes": 13662736,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/rl9pafswhmbip2274fynhjx71jl74jsp-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/gv29jbbvw4y79lzbql9h49ipg3wf3k4i-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/gv29jbbvw4y79lzbql9h49ipg3wf3k4i-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/rl9pafswhmbip2274fynhjx71jl74jsp-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 5,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535720,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617464,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "clean-project"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/g9djq597v1vva2c18xspac8svgpdxbhc-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/7sp89xwkkpp4h1agxmd8qsd10v6r0fw5-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/7sp89xwkkpp4h1agxmd8qsd10v6r0fw5-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/d27v88d6q2llz6q0qac5ynnvz3f37k5w-selfci-deps-0.5.0.drv",
+            "/nix/store/f69w826vvnl4xqjqjz4l9hdiylvziji1-selfci-deps-0.5.0",
+            "/nix/store/g9djq597v1vva2c18xspac8svgpdxbhc-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/0qd2q53q0dq2j59ahr4hzfbylq5irwr7-selfci-deps-0.5.0.drv",
+            "/nix/store/ax0lb0spmpv6zb7gijiz1hmlnyy5bm0r-selfci-deps-0.5.0",
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        }
+      },
+      "repetition": 1,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/cqxz0q99m6xc4cmzx2n7864ykmjgvh29-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/grmbqrdnlx08niyziqwc1xv8i820avmq-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/cqxz0q99m6xc4cmzx2n7864ykmjgvh29-selfci-crane-use-zstd-dev-0.5.0.drv",
+            "/nix/store/d27v88d6q2llz6q0qac5ynnvz3f37k5w-selfci-deps-0.5.0.drv",
+            "/nix/store/f69w826vvnl4xqjqjz4l9hdiylvziji1-selfci-deps-0.5.0",
+            "/nix/store/grmbqrdnlx08niyziqwc1xv8i820avmq-selfci-crane-use-zstd-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/0qd2q53q0dq2j59ahr4hzfbylq5irwr7-selfci-deps-0.5.0.drv",
+            "/nix/store/ax0lb0spmpv6zb7gijiz1hmlnyy5bm0r-selfci-deps-0.5.0",
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        }
+      },
+      "repetition": 2,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/q3lvqikvzp4hlqxz6d6n4fd28n95n27a-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/h6j1c8cams2p8zw3mc58nl93ml6p0q7g-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/d27v88d6q2llz6q0qac5ynnvz3f37k5w-selfci-deps-0.5.0.drv",
+            "/nix/store/f69w826vvnl4xqjqjz4l9hdiylvziji1-selfci-deps-0.5.0",
+            "/nix/store/h6j1c8cams2p8zw3mc58nl93ml6p0q7g-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/q3lvqikvzp4hlqxz6d6n4fd28n95n27a-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/0qd2q53q0dq2j59ahr4hzfbylq5irwr7-selfci-deps-0.5.0.drv",
+            "/nix/store/ax0lb0spmpv6zb7gijiz1hmlnyy5bm0r-selfci-deps-0.5.0",
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        }
+      },
+      "repetition": 3,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/zczhbaldkfyfr198ppdj5lmr66cag4va-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/zb7dqsdwb1vhx93j5f5n518yfpw73a2m-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/d27v88d6q2llz6q0qac5ynnvz3f37k5w-selfci-deps-0.5.0.drv",
+            "/nix/store/f69w826vvnl4xqjqjz4l9hdiylvziji1-selfci-deps-0.5.0",
+            "/nix/store/zb7dqsdwb1vhx93j5f5n518yfpw73a2m-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/zczhbaldkfyfr198ppdj5lmr66cag4va-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/0qd2q53q0dq2j59ahr4hzfbylq5irwr7-selfci-deps-0.5.0.drv",
+            "/nix/store/ax0lb0spmpv6zb7gijiz1hmlnyy5bm0r-selfci-deps-0.5.0",
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        }
+      },
+      "repetition": 4,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 417576,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        }
+      },
+      "drv": "/nix/store/h44vxlij4155qwki086cdy7y5f6plmx3-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/s0rzp3pvk26hm8n1d7mlfbzjfqbhvb8a-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/d27v88d6q2llz6q0qac5ynnvz3f37k5w-selfci-deps-0.5.0.drv",
+            "/nix/store/f69w826vvnl4xqjqjz4l9hdiylvziji1-selfci-deps-0.5.0",
+            "/nix/store/h44vxlij4155qwki086cdy7y5f6plmx3-selfci-crane-use-zstd-dev-0.5.0.drv",
+            "/nix/store/s0rzp3pvk26hm8n1d7mlfbzjfqbhvb8a-selfci-crane-use-zstd-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/0qd2q53q0dq2j59ahr4hzfbylq5irwr7-selfci-deps-0.5.0.drv",
+            "/nix/store/ax0lb0spmpv6zb7gijiz1hmlnyy5bm0r-selfci-deps-0.5.0",
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 417016,
+          "paths": 6
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        }
+      },
+      "repetition": 5,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295536280,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128501552,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "dependency-change"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/mi448p5i2vz0xgdvrh6axyxrqdsz8zdn-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/l21f1rkvycy8sigfy98jhbv8smpbdf1d-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/l21f1rkvycy8sigfy98jhbv8smpbdf1d-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/mi448p5i2vz0xgdvrh6axyxrqdsz8zdn-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 1,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/4a4352m2mc8fvqcq4dbq96720hyl0cyc-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/ni6lmz8a2nn3q97h3qsq4iwrmj2lngqp-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/4a4352m2mc8fvqcq4dbq96720hyl0cyc-selfci-crane-use-zstd-dev-0.5.0.drv",
+            "/nix/store/ni6lmz8a2nn3q97h3qsq4iwrmj2lngqp-selfci-crane-use-zstd-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 2,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/23yzahpkzxlp723hxaibh0jhsn2jfx4r-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/3qpg4yfn8liv5f974jv6cqx5dhx82s6p-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/23yzahpkzxlp723hxaibh0jhsn2jfx4r-selfci-crane-use-zstd-dev-0.5.0.drv",
+            "/nix/store/3qpg4yfn8liv5f974jv6cqx5dhx82s6p-selfci-crane-use-zstd-dev-0.5.0"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 3,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/6nw92wmb1bbgpqlz5vcjp9z2k2p2zfqp-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/1jai3rqmc6ycwjqldyr1h6zqcs0xvc4d-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/1jai3rqmc6ycwjqldyr1h6zqcs0xvc4d-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/6nw92wmb1bbgpqlz5vcjp9z2k2p2zfqp-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 4,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "source-edit"
+    },
+    {
+      "added_from_baseline": {
+        "other": {
+          "nar_bytes": 324720,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "drv": "/nix/store/rxvmkffph4ivcblrdcn1i3xikf1f27nr-selfci-crane-use-zstd-dev-0.5.0.drv",
+      "outputs": [
+        "/nix/store/68nwp4j1q7jx6h6nzbchwc897yj8zgsd-selfci-crane-use-zstd-dev-0.5.0"
+      ],
+      "relevant_path_identities": {
+        "added": {
+          "project": [
+            "/nix/store/68nwp4j1q7jx6h6nzbchwc897yj8zgsd-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/rxvmkffph4ivcblrdcn1i3xikf1f27nr-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "removed": {
+          "project": [
+            "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0",
+            "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv"
+          ],
+          "rust-dependencies": []
+        },
+        "shared": {
+          "project": [],
+          "rust-dependencies": []
+        }
+      },
+      "removed_from_baseline": {
+        "other": {
+          "nar_bytes": 324648,
+          "paths": 1
+        },
+        "project": {
+          "nar_bytes": 13662664,
+          "paths": 2
+        }
+      },
+      "repetition": 5,
+      "requisites": {
+        "builder-tools": {
+          "nar_bytes": 1879776,
+          "paths": 2
+        },
+        "other": {
+          "nar_bytes": 1295535792,
+          "paths": 1702
+        },
+        "project": {
+          "nar_bytes": 128617392,
+          "paths": 4
+        },
+        "rust-dependencies": {
+          "nar_bytes": 373386384,
+          "paths": 338
+        },
+        "toolchain": {
+          "nar_bytes": 2282239240,
+          "paths": 424
+        }
+      },
+      "solution": "crane-use-zstd",
+      "workload": "source-edit"
+    }
+  ],
+  "relevant_path_nar_bytes": {
+    "/nix/store/007a5kjrbdmsq99m8bd19yfajpb8knhs-cargo-package-icu_locale_core-2.1.1.drv": 2192,
+    "/nix/store/00frdisr9r03dwb61xmbd0f8j8rk2v5z-cargo-package-wasip2-1.0.1+wasi-0.2.4": 1211224,
+    "/nix/store/02fwi7zq4rg6yfvbvkfmg2v5f8babrhh-cargo-package-vcpkg-0.2.15.drv": 2144,
+    "/nix/store/02vsk15mjsd4ig5jdzhpx8w2bfwmvbrk-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/03nns0day4lfg274d2k6b93iw90czd9p-cargo-package-itoa-1.0.16.drv": 2136,
+    "/nix/store/06h8xfc0r5fsw9inla5ljmksvm71nhl3-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/08bryv2rrwg8vwrbawc27s8z87mfvs6r-cargo-package-redox_users-0.4.6.drv": 2168,
+    "/nix/store/0g2ipzda8dsp4jvmkqmmgmi4m1d3w573-cargo-package-scopeguard-1.2.0": 38760,
+    "/nix/store/0m3g01ml68bqiqk3l2wgbmkki1hcazr3-cargo-package-utf8parse-0.2.2": 37056,
+    "/nix/store/0nr2pj7pcslhidrddr3v0fqq92lcqdpp-cargo-package-unicode-segmentation-1.12.0.drv": 2232,
+    "/nix/store/0q6jpy6avibd0c3isv98mg791csald5c-cargo-package-ryu-1.0.21": 184448,
+    "/nix/store/0qd2q53q0dq2j59ahr4hzfbylq5irwr7-selfci-deps-0.5.0.drv": 3848,
+    "/nix/store/0s4f6mqyi5i0brxchpayvnfqhnyxrpwn-cargo-package-windows-sys-0.61.2.drv": 2176,
+    "/nix/store/0sxl5f1azpw6qj24yr9cbrp3aia6iydi-cargo-package-thread_local-1.1.9": 73352,
+    "/nix/store/0wch6czs8f8za56p0spbbld2xdls5v8q-cargo-package-getrandom-0.3.4.drv": 2160,
+    "/nix/store/0zx7hcx6rx69r1pxvw7jl8845kwv0skh-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/0zy0fwjxzgfzy6hh5ag2hvksp32pac6a-cargo-package-clap_derive-4.5.49": 185344,
+    "/nix/store/10n6858nybl1h22wggnqgs24ww11vrz0-cargo-package-tracing-test-0.2.6": 33832,
+    "/nix/store/14hr7bbqmkfglgj9b3dd8p3j0ppn5r1f-cargo-package-libgit2-sys-0.18.3+1.9.2": 8454744,
+    "/nix/store/17gf8jhc85nkgv4zgsmj6yd6296g383x-cargo-package-nu-ansi-term-0.50.3": 132792,
+    "/nix/store/19digghv03k7cybvkmyij65kbj44mgxr-cargo-package-quote-1.0.42": 145488,
+    "/nix/store/1a1mzvd2qmwvcyzdpzwrwz8a8i3dz6bf-cargo-package-tracing-0.1.44.drv": 2152,
+    "/nix/store/1b173pfm666ynrya5f15s4kh69zn8wpc-cargo-package-sharded-slab-0.1.7.drv": 2176,
+    "/nix/store/1fyvpaa7air8775gbr6awmpc1lvdgjmk-cargo-package-windows_i686_msvc-0.48.5": 5339688,
+    "/nix/store/1ip3lxdsfi4fwmjylx20p7ny44ghqzax-cargo-package-option-ext-0.2.0.drv": 2168,
+    "/nix/store/1jai3rqmc6ycwjqldyr1h6zqcs0xvc4d-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/1jhxahzr6rrl7r04nmp863mfgpnx7hkg-cargo-package-comfy-table-7.2.2": 365976,
+    "/nix/store/1r8dgcm1wlaqj2m2qlcby026kg6h1lhx-cargo-package-serde_core-1.0.228.drv": 2176,
+    "/nix/store/1wnlfp3v8qn8435hv0wm2rqks4jyd8dp-cargo-package-tracing-log-0.2.0": 69816,
+    "/nix/store/1xcwzihsc091dr6hzh807ssb0jvl3mh2-cargo-package-humantime-2.3.0": 98240,
+    "/nix/store/1xhsrjr5n2za40kl8wzbcwla55bw3s2s-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/1xwi3r8xvll9711s8bqk05nglbh0qi08-cargo-package-stable_deref_trait-1.2.1.drv": 2216,
+    "/nix/store/1yk50kv814g5a73x49vs6zkrdz24ms15-selfci-crane-use-symlink-dev-0.5.0": 13657856,
+    "/nix/store/1ylblhq6f5agq640fism0iq23cc5nk1m-selfci-crane-use-symlink-dev-0.5.0.drv": 6136,
+    "/nix/store/23yzahpkzxlp723hxaibh0jhsn2jfx4r-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/240hnp6x1vhfv0gsf4xw1k812a6pd5sn-cargo-package-icu_provider-2.1.1.drv": 2176,
+    "/nix/store/26vix3081lsr9qvck16xkb6cxs3hqzjn-cargo-package-windows-targets-0.53.5": 22760,
+    "/nix/store/296lj4flpmqi08ykdrq01kcsbrb6wfs3-cargo-package-regex-syntax-0.8.8": 1691048,
+    "/nix/store/2bx45i2dn1snrf0zni9cqy9sgjrl896i-cargo-package-potential_utf-0.1.4": 37104,
+    "/nix/store/2iz6jiscblhq6nmgjlgs1k6ccniyrgc7-cargo-package-windows_aarch64_gnullvm-0.48.5": 3731200,
+    "/nix/store/2k4j2wmfkq5v0fk2vd256z4igdagcpzm-cargo-package-thiserror-impl-1.0.69": 85248,
+    "/nix/store/2ny8diwf8naqc9bzc3y748vjzhqv4yk7-cargo-package-windows-targets-0.53.5.drv": 2200,
+    "/nix/store/2xrxzbjh42yrx2vr7rbpzday8j6crdhk-cargo-package-proc-macro2-1.0.103": 279008,
+    "/nix/store/3066i5si2i11x0jjpa0m67qnrz4y8kjz-cargo-package-percent-encoding-2.3.2.drv": 2200,
+    "/nix/store/3257qdf1i4ws9s7drwgi9vl63h9sa0qm-cargo-package-rand_chacha-0.3.1": 55064,
+    "/nix/store/36b1845768kjyp3p89snkfq5h7k7qxck-cargo-package-libc-0.2.178": 4280048,
+    "/nix/store/3dahvslwa5ba74p4xb05x0aavsf3anbc-cargo-package-clap_lex-0.7.6": 47816,
+    "/nix/store/3dlnmbry1y5v654x90qqcyrhsy709w65-cargo-package-daemonize-0.5.0.drv": 2160,
+    "/nix/store/3jqjzx3pd8p5n6j59srlwg3x8w5ma0d1-selfci-crane-use-symlink-dev-0.5.0.drv": 6136,
+    "/nix/store/3lvzhh8ffaw3ym1v1s2v06aprqld8dca-cargo-package-wasi-0.11.1+wasi-snapshot-preview1.drv": 2272,
+    "/nix/store/3qpg4yfn8liv5f974jv6cqx5dhx82s6p-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/3yqdiya3123gam29mm1ng04f361v10xj-cargo-package-windows-sys-0.60.2.drv": 2176,
+    "/nix/store/3z4a28s4k77p8kyixk07yv413m7xqy00-cargo-package-windows_x86_64_gnullvm-0.53.1.drv": 2240,
+    "/nix/store/41gmmkvxwxrc0r72ykpcs2pn19rvhjqx-cargo-package-unsafe-libyaml-0.2.11": 468336,
+    "/nix/store/41jardgbppnrh4cksnq3g9hhv0g0n50j-cargo-package-colorchoice-1.0.4.drv": 2168,
+    "/nix/store/438xkvas63jagdzii2k2y0jkv5bqwrni-cargo-package-nix-0.29.0.drv": 2128,
+    "/nix/store/4a4352m2mc8fvqcq4dbq96720hyl0cyc-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/4b6lgsm2rwl977sjj91hwcc8cc01401k-cargo-package-matchers-0.2.0": 30240,
+    "/nix/store/4c0bg5scg6p4zbfnyj8kxxr7rlh0yhy4-cargo-package-wasi-0.11.1+wasi-snapshot-preview1": 135496,
+    "/nix/store/4fkr3sw33wfn3znh021crlxyqr5z62jv-cargo-package-windows_i686_gnullvm-0.53.1": 5443000,
+    "/nix/store/4s7dbncvj4gnwv7jk531dxsb5xjcycq3-cargo-package-find-msvc-tools-0.1.9.drv": 2192,
+    "/nix/store/4scjznn3fzf90xb62w31ijmac6rxkjjl-cargo-package-shlex-1.3.0.drv": 2136,
+    "/nix/store/4v1w5d54a3y9phbqhnkn814m8hzslzx2-cargo-package-dirs-5.0.1.drv": 2128,
+    "/nix/store/50aynfakmkf2cxlab6d51baaiid3z8b2-cargo-package-pin-project-lite-0.2.16": 256984,
+    "/nix/store/58jnv1m0ryxgri3rim9x2315lgnw2ggd-cargo-package-tracing-subscriber-0.3.22": 1096392,
+    "/nix/store/5a9r9yx7gi8f8kksrk2rwhckgnmqpblc-cargo-package-git2-0.20.4.drv": 2136,
+    "/nix/store/5ayi7gzfd5xm56a40x04i74mig87bxzy-cargo-package-idna-1.1.0": 970616,
+    "/nix/store/5hjv8cjcykfpxv9n3x7i17427bvdg9ca-cargo-package-unicode-ident-1.0.22.drv": 2192,
+    "/nix/store/5l6by49044j5l9azilhiwjpggymava06-cargo-package-heck-0.5.0": 46992,
+    "/nix/store/5lg5pys6kvfajvg6h13qjf7l7zs34kfd-cargo-package-rand_chacha-0.3.1.drv": 2168,
+    "/nix/store/5s0pgwr7s4qsdjn5l4iqkixlsws2p4q0-cargo-package-cc-1.2.56": 398608,
+    "/nix/store/5vqp1gam2fzk2c6ipc0m1bh8gl7q0m5h-cargo-package-percent-encoding-2.3.2": 37656,
+    "/nix/store/5xgyh8fghblpz9by32rsam2ik1l5f92z-cargo-package-sigchld-0.2.4.drv": 2144,
+    "/nix/store/5xj0lzg2yhrc5ns1pqbgwib8c3ybnc8c-cargo-package-litemap-0.8.1.drv": 2144,
+    "/nix/store/5ziddyfd4dy3340cycmrj1pwgch08afx-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/624nb2ln8023khp6i66ihw08vimlyjkd-cargo-package-linux-raw-sys-0.11.0": 14929616,
+    "/nix/store/63m2s50s1a4791rqagqffjzj3z1418nl-cargo-package-zerocopy-0.8.31.drv": 2160,
+    "/nix/store/65j2sawn75r190nx49ry4rvmsmn6mz4a-cargo-package-windows_x86_64_gnullvm-0.48.5": 3731192,
+    "/nix/store/68nwp4j1q7jx6h6nzbchwc897yj8zgsd-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/6b01jyb94fiya2h97167grb9qxhf2r6g-cargo-package-quote-1.0.42.drv": 2144,
+    "/nix/store/6khzis1rinqi55yfiag0qpvibzg9fr49-cargo-package-lock_api-0.4.14": 210136,
+    "/nix/store/6nw92wmb1bbgpqlz5vcjp9z2k2p2zfqp-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/6w25vkr9yq0j7113rszrxs7abvnbzjq9-cargo-package-proc-macro2-1.0.103.drv": 2184,
+    "/nix/store/6yn05ivg93qqvpglb0m9w6pz984s97s7-cargo-package-crunchy-0.2.4.drv": 2144,
+    "/nix/store/6z707zn39ym0jf5isly16v79x2fplvnj-cargo-package-built-0.7.7": 116568,
+    "/nix/store/70sc330zbaaffa0qy9fl11yglddy0qn8-cargo-package-stable_deref_trait-1.2.1": 26656,
+    "/nix/store/715f293fcziv645n0qhqlf3vkzc3ydqq-cargo-package-is_terminal_polyfill-1.70.2.drv": 2232,
+    "/nix/store/74s7xyya6b3fpz5p0957ddwa8pv2qcgr-cargo-package-tracing-log-0.2.0.drv": 2168,
+    "/nix/store/75mz39jdfyw6457iwv7dijq8kjnkpkw9-cargo-package-aho-corasick-1.1.4.drv": 2176,
+    "/nix/store/75qqqmy8xz4kzsf4jgzg2xi3asmgnbbw-cargo-package-parking_lot_core-0.9.12": 149760,
+    "/nix/store/76filn780n72g0xq8n07hqmqp8hmnbpi-cargo-package-errno-0.3.14": 42040,
+    "/nix/store/7cpnwczhjagjyf45vlbi1vssgmwxafkw-cargo-package-libz-sys-1.1.23": 2881192,
+    "/nix/store/7d8b918bqbcafqm21dyjip97rmj16szv-cargo-package-pkg-config-0.3.32": 81384,
+    "/nix/store/7dfq79129hiiljp0c9p91fvzr4ahwn9y-cargo-package-nu-ansi-term-0.50.3.drv": 2184,
+    "/nix/store/7mii8p0k98ngbqxifxhz29rps20yhg2g-cargo-package-windows_x86_64_gnu-0.53.1": 12730008,
+    "/nix/store/7pz6dd13rx7iqh9zhj9zwga5xzkrswm2-cargo-package-winapi-x86_64-pc-windows-gnu-0.4.0": 53478176,
+    "/nix/store/7sp89xwkkpp4h1agxmd8qsd10v6r0fw5-selfci-crane-use-zstd-dev-0.5.0": 13657856,
+    "/nix/store/7v8jfvxnaf0jsbsq9l0anjqijm1iwv7x-cargo-package-windows_i686_gnu-0.48.5": 12649296,
+    "/nix/store/7wvgmfxm93smlrk78vgaw0i0a1g0b7kg-cargo-package-serde_derive-1.0.228": 341176,
+    "/nix/store/80hi307hqjd3ik091y1ra5nc4389wj0l-cargo-package-smallvec-1.15.1": 163960,
+    "/nix/store/81vy0zyi29bh5620cwpzbd1v3lx9x1v5-cargo-package-pkg-config-0.3.32.drv": 2168,
+    "/nix/store/83ymb4l4q19fh6z8lv4ysz042li55ap8-cargo-package-clap-4.5.53": 292632,
+    "/nix/store/86v41kx6kr5cxf6bhivyl47zgvhg8mq1-cargo-package-vcpkg-0.2.15": 2662656,
+    "/nix/store/8761kyxkpmp1p57m4x2d2w8ffzqpridz-cargo-package-dirs-sys-0.4.1.drv": 2152,
+    "/nix/store/88h8nma599dfzf635kv9ybxbqawadnrx-cargo-package-bitflags-2.10.0.drv": 2160,
+    "/nix/store/8brxn157rbpmrrj7408yg4qrx5i351f2-cargo-package-sigchld-0.2.4": 38456,
+    "/nix/store/8h22r1q710qrk16g8j4j23lqj7j5ib9s-cargo-package-icu_collections-2.1.1.drv": 2192,
+    "/nix/store/8jd3cqg8y254bsrv1x44zn6d4a2b3c54-cargo-package-memchr-2.7.6.drv": 2144,
+    "/nix/store/8jd90hrx86h5dgdsdh5rzd8b04yp1zzx-cargo-package-regex-automata-0.4.13.drv": 2192,
+    "/nix/store/8lgqxx0qnla5pzb09ldv5mvcjwkbkx9j-cargo-package-windows_i686_gnullvm-0.53.1.drv": 2232,
+    "/nix/store/8mmpg5qr86g931spifkkcm6kbyd0b0yr-cargo-package-duct-0.13.7": 119624,
+    "/nix/store/8mmzfg011c38r8qpbp4aq12khxff77d3-cargo-package-anstyle-parse-0.2.7": 107112,
+    "/nix/store/8qvcr53qcq29mq73j5hdpb9n42vzx5zf-cargo-package-scopeguard-1.2.0.drv": 2168,
+    "/nix/store/8rai5kkr23f2vpnb99j8krjxl216a1bk-cargo-package-utf8_iter-1.0.4.drv": 2160,
+    "/nix/store/8v02lhw863arcxzamsapphm6y11bhmnf-cargo-package-yoke-0.8.1": 145920,
+    "/nix/store/91vpb5nhascv7nhx74i5kpsk82js8ik4-cargo-package-once_cell_polyfill-1.70.2.drv": 2216,
+    "/nix/store/95ldssw21cxdy4n65rx7ldkcdd73mky8-cargo-package-url-2.5.8.drv": 2120,
+    "/nix/store/9aqngcmzvq3s80j24gzsccs5l3ki3bc1-cargo-package-heck-0.5.0.drv": 2128,
+    "/nix/store/9awsn2pqg7fwzpzap3j4q8ikwf1mwcn9-cargo-package-signal-hook-registry-1.4.7.drv": 2224,
+    "/nix/store/9d421la4lmacf82nzl3gxzlkxrr3jx88-cargo-package-litrs-1.0.0": 215048,
+    "/nix/store/9ia0iv24cw1x04h8ar2zzilmkrgg21aa-cargo-package-potential_utf-0.1.4.drv": 2184,
+    "/nix/store/9ibc2rsms8b8xrag37pzf2crmffmck9h-cargo-package-anstyle-1.0.13": 78232,
+    "/nix/store/9kbdlkvir0za86sgxv4g4dp2a746abb5-cargo-package-serde-1.0.228": 569280,
+    "/nix/store/9nakmm5x9x0nf1mklmnpjy0ihcvmj60h-cargo-package-wit-bindgen-0.46.0": 250176,
+    "/nix/store/a2h3wazpfww9aidaiqkv7rmjf29bly0r-cargo-package-pin-project-lite-0.2.16.drv": 2208,
+    "/nix/store/a2r3ihj4v5lprarn2dqp26k99x367yy2-cargo-package-serde_json-1.0.145": 765888,
+    "/nix/store/a4hz87x89yrizlsr68jdjw3ga4xg8gjg-selfci-crane-use-symlink-dev-0.5.0": 13657856,
+    "/nix/store/a68gmlqw9idflrq2hh9vx3nmgngf63jq-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/a78xk0byn8lqmp727h488g9bf30xbr1f-cargo-package-colorchoice-1.0.4": 24256,
+    "/nix/store/acxqy5b06jlqmvbkcwnglkyvpv7c6f9h-cargo-package-anstyle-query-1.1.5": 32120,
+    "/nix/store/adnazmaf833sv85b6lgjd1dacfvhwbvs-cargo-package-tracing-0.1.44": 9837968,
+    "/nix/store/af8vfd6lz53fnnr1balf89djvg8k8217-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/agmcxc4zqdlqsf8rzarxxx85w8rv34zc-cargo-package-anstyle-1.0.13.drv": 2152,
+    "/nix/store/agnrspj1ylwdab9y02nibas36dn57n2x-cargo-package-tracing-test-macro-0.2.6": 24008,
+    "/nix/store/agv320s0p4mxhmlb1rgal5zzjmlq7ffy-cargo-package-litrs-1.0.0.drv": 2136,
+    "/nix/store/ak1vr3f8wch78vg98aswdqqzdik7mq3z-cargo-package-ryu-1.0.21.drv": 2128,
+    "/nix/store/alfkzkz7nm6cmg60rgvmawcb5hq55zrg-cargo-package-winapi-i686-pc-windows-gnu-0.4.0": 51244648,
+    "/nix/store/aqhfz28m7gd0q1cgrfkdfwqy094favif-cargo-package-half-2.7.1.drv": 2128,
+    "/nix/store/ax0lb0spmpv6zb7gijiz1hmlnyy5bm0r-selfci-deps-0.5.0": 114950880,
+    "/nix/store/ay4752cxin08nna7n5fv6nlzl3vs2ar7-cargo-package-document-features-0.2.12.drv": 2216,
+    "/nix/store/aypwa33hf0c90885d9s2lvm0wwy5j1b3-cargo-package-zerotrie-0.2.3.drv": 2152,
+    "/nix/store/b30v4v0y163x419qqw9zkkz71j1qn474-cargo-package-windows_aarch64_msvc-0.53.1": 5238688,
+    "/nix/store/b3g66blvwmnnr2ykfc3crvm96fcvj69i-selfci-deps-0.5.0": 498769248,
+    "/nix/store/b6gzyjkgj9jymvqya4riqlwffw0s0y9a-cargo-package-zerocopy-derive-0.8.31": 645928,
+    "/nix/store/bdqhvj28xgivd22yx7z7wnzqjnl0m6qg-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/bg90hq4x29xafsg7sjzqgmz9nyipmgmm-cargo-package-windows_x86_64_gnullvm-0.48.5.drv": 2240,
+    "/nix/store/bh72svmb4pabnxllsr53qfcz17acz96z-cargo-package-r-efi-5.3.0": 303720,
+    "/nix/store/bhr3hqxkl69cczpjw6180s86l16702cw-cargo-package-winapi-0.3.9": 7024464,
+    "/nix/store/bi6wpk004vmqcpg9wd36r3shsf5xr42s-cargo-package-clap_lex-0.7.6.drv": 2152,
+    "/nix/store/bpzppvbcnqnvnllabwzqi9ya0lxhskij-cargo-package-tracing-subscriber-0.3.22.drv": 2216,
+    "/nix/store/bq8xj6j3azmc0jnx6wigw96c4hmh2vv8-cargo-package-windows_x86_64_gnu-0.48.5.drv": 2216,
+    "/nix/store/c50xzjj9n7ki7hkvmy89hm6fkhxcixsy-cargo-package-rand_core-0.6.4": 81912,
+    "/nix/store/c8441ash46bi4icycf2fz8p3nyxr809h-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/cbfkqcbqffy5sjw1zwd1v2s1k7pbv6b4-cargo-package-getrandom-0.2.16": 136488,
+    "/nix/store/cdm0ifcs3xhj0wcr445p2r7scfw593fm-cargo-package-syn-2.0.111.drv": 2136,
+    "/nix/store/cg203r6gwpqiqgpc4d7imy8mf3b0g4a7-cargo-package-windows_x86_64_msvc-0.48.5": 5007744,
+    "/nix/store/chpvqvxhlchz22w429p369x9rv1zfpjq-cargo-package-icu_properties-2.1.2": 352520,
+    "/nix/store/cjl8mjc87hnq96zk135n9qdbk3z4xh2f-cargo-package-windows_aarch64_gnullvm-0.53.1": 5094968,
+    "/nix/store/cqh887y3aqqg6s3bkp62lx6s9nq4xx35-cargo-package-lock_api-0.4.14.drv": 2160,
+    "/nix/store/cqxz0q99m6xc4cmzx2n7864ykmjgvh29-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/crg6hjf4jlfi4rhca93ijd0ykyy09nh6-cargo-package-windows-targets-0.48.5.drv": 2200,
+    "/nix/store/cszkkcyvcw4fg876h6px2nyhvw9vqvlj-cargo-package-windows_i686_msvc-0.53.1": 5586696,
+    "/nix/store/d27v88d6q2llz6q0qac5ynnvz3f37k5w-selfci-deps-0.5.0.drv": 3848,
+    "/nix/store/d4si1d3g3c4bcn194y56mdbyv11x7y3w-cargo-package-clap_builder-4.5.53": 988536,
+    "/nix/store/d6d45cz2yg2n34zpgb1jxhs7r5rj8h9a-cargo-package-libredox-0.1.11": 29000,
+    "/nix/store/dadbm1lpppf0cc8jzdcl7ncldsmwb178-cargo-package-option-ext-0.2.0": 24728,
+    "/nix/store/db91c1cjnqv0yy8mgmhzrxrkp7wc81yk-cargo-package-os_pipe-1.2.3.drv": 2144,
+    "/nix/store/divs3v48zjwmp3bja9f72nw6fwyrz107-cargo-package-equivalent-1.0.2.drv": 2168,
+    "/nix/store/dm96fkfw2mzlb4hk1zckjskm0qrafgb8-cargo-package-regex-syntax-0.8.8.drv": 2176,
+    "/nix/store/dmyzcpgxdfdm0vpd10kalazsqlj3fxwk-cargo-package-anstyle-wincon-3.0.11.drv": 2192,
+    "/nix/store/dpp795ykrqnshjkdsfblbqi747r9inri-cargo-package-error_set_impl-0.9.1": 102544,
+    "/nix/store/dqfljkjjf371wp8vb10nracqf6d6vf9k-cargo-package-shlex-1.3.0": 61824,
+    "/nix/store/drvr6w5haklsrbsas8s8vnawvrql3a3b-cargo-package-windows_x86_64_msvc-0.53.1.drv": 2224,
+    "/nix/store/dxir9s64bvk6zgm7b7jmpmik98wry928-cargo-package-synstructure-0.13.2.drv": 2184,
+    "/nix/store/f087k7v9g5r2r1yc989b2xvam1zkrbd4-cargo-package-windows_x86_64_msvc-0.53.1": 5238672,
+    "/nix/store/f2fz9knn7iw90riy1sr49xlvvhpspbm4-cargo-package-thiserror-1.0.69.drv": 2168,
+    "/nix/store/f561ddnf7ad0lzm6ygs19l5b0snk16vg-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/f69w826vvnl4xqjqjz4l9hdiylvziji1-selfci-deps-0.5.0": 114833792,
+    "/nix/store/f71sw771pi2n2p4x6fvynnv946hfdhma-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/f86ivdm7acisjp94glg0y31dpxlqahdv-cargo-package-utf8parse-0.2.2.drv": 2160,
+    "/nix/store/f8bbsilr1p08xvjzhj32d0wqq1b6f6rn-cargo-package-tracing-test-macro-0.2.6.drv": 2216,
+    "/nix/store/f9iwhln48l6pam95ws2x7w8mvgkd2x3b-cargo-package-os_pipe-1.2.3": 41256,
+    "/nix/store/f9pj5i60vw0pclh8nwgam88ci3bpnwj5-cargo-package-windows_x86_64_msvc-0.48.5.drv": 2224,
+    "/nix/store/fanqn2rikp9jl4hk5bnyg0n71na1a3lq-cargo-package-crossterm_winapi-0.9.1": 67336,
+    "/nix/store/fb2ps05wbgv1dzbkx1prnpswp1g43bsh-cargo-package-libz-sys-1.1.23.drv": 2160,
+    "/nix/store/fdm53d9wh972jwc8ip5j6h8y7fx08i5p-cargo-package-thread_local-1.1.9.drv": 2176,
+    "/nix/store/fgpiyanyv67b01yrkg9ga5bp69cm2ph1-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/fiv6fnzjl8f98m5ndz1a9bdsbsy0x6bi-cargo-package-once_cell_polyfill-1.70.2": 24432,
+    "/nix/store/fk7viggkl09dvc1ckf8amzzv8bqa2dx5-cargo-package-tinystr-0.8.2": 116736,
+    "/nix/store/fmwpl4961g0diw25nwp5kpd0jmzk88b7-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/fnn1h51c72w4z4pqj7mm8issbwp6a2fd-cargo-package-indexmap-2.12.1.drv": 2160,
+    "/nix/store/fs62yr69bnqm6i63gnfzig47bb2q1rsr-cargo-package-indexmap-2.12.1": 531208,
+    "/nix/store/fxis98kd8z4d4ynapafzswhis8dg0q4w-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/fxpsv7snd9f024d8mh12dwm2d03qzdd6-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/g0921hk2gnm7pjx6k7dra41nwlh5fbg1-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/g5f7h873h2sa7d2rps7a346fb28nm3pz-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/g85d0bk3zpdww406nx0wqppgp3aiiwpq-cargo-package-duct-0.13.7.drv": 2136,
+    "/nix/store/g9djq597v1vva2c18xspac8svgpdxbhc-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/gagv6jwwjwnj9478bs1iyz3z5893c38p-cargo-package-idna_adapter-1.2.1.drv": 2176,
+    "/nix/store/gf71ivnas1a059clxnyla88zhrwik9k3-cargo-package-libc-0.2.178.drv": 2144,
+    "/nix/store/gh39iz1gjzng82vg0841apxs5rfharxm-cargo-package-tempfile-3.23.0": 188984,
+    "/nix/store/ghdg7kp4y0qzqhwa0ajg941yw0a2a4di-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/gkmwdhm7pkb2i1hwa5v7m2842g1vcp3f-cargo-package-nix-0.29.0": 1609048,
+    "/nix/store/gkr9fh2wmaxz0iiv99n0inbqbw3bzsn8-cargo-package-icu_normalizer-2.1.1": 377080,
+    "/nix/store/gny7rbmm8na7va1p5i3a10j1rdlcp4cf-cargo-package-windows_i686_msvc-0.48.5.drv": 2216,
+    "/nix/store/gpgamz9y81jb3i8ipw6d11ln579n41yl-cargo-package-comfy-table-7.2.2.drv": 2168,
+    "/nix/store/grkn6cjwbgr8ji0ns6n19bh1xsh69n4z-cargo-package-dirs-5.0.1": 53648,
+    "/nix/store/grmbqrdnlx08niyziqwc1xv8i820avmq-selfci-crane-use-zstd-dev-0.5.0": 13657856,
+    "/nix/store/grn00xmvr1yhz3bisbjyjmidnc0ycyf4-cargo-package-winapi-x86_64-pc-windows-gnu-0.4.0.drv": 2272,
+    "/nix/store/gs3xv7ww1wdwylr9nsvny01pawci29mn-cargo-package-regex-1.12.2": 807416,
+    "/nix/store/gv29jbbvw4y79lzbql9h49ipg3wf3k4i-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/gvfr4slqz531zfbwqdfzcqghkpqqwv2d-cargo-package-displaydoc-0.2.5.drv": 2168,
+    "/nix/store/gwsh2xpxqna1y7hfn5nnni3qqnwny7s3-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/gxxlxw49xshbmanznrhknph17sa4k7s5-cargo-package-windows_i686_gnu-0.48.5.drv": 2208,
+    "/nix/store/gya2bzrhfhfgdvjiyfy2hvb757y6k1a5-cargo-package-windows_i686_gnu-0.53.1": 13239632,
+    "/nix/store/h44vxlij4155qwki086cdy7y5f6plmx3-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0": 497705848,
+    "/nix/store/h6j1c8cams2p8zw3mc58nl93ml6p0q7g-selfci-crane-use-zstd-dev-0.5.0": 13657856,
+    "/nix/store/h7c1da44br22w18as4ap5hafyp2zg5qi-cargo-package-crossterm-0.29.0": 555528,
+    "/nix/store/h8416q139pbj79riahrqh3wacqwkhy07-cargo-package-cfg_aliases-0.2.1": 24904,
+    "/nix/store/h9j99zq08iighw46k40r4a8kqhall0v9-cargo-package-windows_x86_64_gnu-0.53.1.drv": 2216,
+    "/nix/store/hdmgbs4jblafrs0b2klgwwpcaajwzc89-cargo-package-aho-corasick-1.1.4": 846040,
+    "/nix/store/hnrh3bz2f24mjcprzriz2v79yka565hi-cargo-package-crossterm_winapi-0.9.1.drv": 2200,
+    "/nix/store/hpp8v47ij8pkha12vyxgq5hw4dnbbzfz-cargo-package-ppv-lite86-0.2.21": 135680,
+    "/nix/store/hs7mkvb4pb0hsc5zyiwipsnmbxrx58gz-cargo-package-rand_core-0.6.4.drv": 2160,
+    "/nix/store/hvnpim9lgfh4qws6ch1lkjxiys1jg3pa-cargo-package-icu_locale_core-2.1.1": 396928,
+    "/nix/store/hxkq2132zh2gyrfmmhb4skxkazk3adw2-cargo-package-serde_yaml-0.9.34+deprecated.drv": 2240,
+    "/nix/store/hzqqnk0ary3r4s80l68xahl6r88kp55g-cargo-package-equivalent-1.0.2": 22080,
+    "/nix/store/i0gnbnx11y0x6jp4wpkdjavran0hh0ai-cargo-package-zerofrom-0.1.6.drv": 2152,
+    "/nix/store/i2z3sm3d15h7pkjra6bp1azvlyh9x36a-cargo-package-regex-1.12.2.drv": 2144,
+    "/nix/store/i8f1qnmr0nl4dzp07vnk6qwka27yjlif-cargo-package-icu_provider-2.1.1": 232576,
+    "/nix/store/i9jbacq1kz80mfz1cpll5rdd90inrfc1-selfci-crane-use-symlink-dev-0.5.0": 13657856,
+    "/nix/store/i9rwylzx70s66alnqkwdfmckr1ymd6bb-selfci-crane-use-symlink-dev-0.5.0.drv": 6136,
+    "/nix/store/ibj7q0alnx23yzc1wg89vr792sgcp9an-cargo-package-find-msvc-tools-0.1.9": 120408,
+    "/nix/store/idz52yvmhc2bzic0r0ygn86wimaab1bn-cargo-package-ppv-lite86-0.2.21.drv": 2168,
+    "/nix/store/if3r0y44liyvayaxx9g9ndly5k4iqrsz-cargo-package-windows_aarch64_msvc-0.53.1.drv": 2232,
+    "/nix/store/ijmy0vmaqwnylvxlziapi60ygipc05fz-cargo-package-hashbrown-0.16.1": 873912,
+    "/nix/store/ilvsd3rv16ryrfb52jvcmms0w137ifsl-cargo-package-crossterm-0.29.0.drv": 2168,
+    "/nix/store/ir43gdpif8d27azz6q74fi015b16zxvp-cargo-package-anstyle-parse-0.2.7.drv": 2184,
+    "/nix/store/isx3yv2hzr0z5lvhxhqmdh92i8qckvj2-cargo-package-rand-0.8.5": 358584,
+    "/nix/store/iwb9fsnfqkigz0n0vlqmlm7bxavknj4a-cargo-package-form_urlencoded-1.2.2": 29792,
+    "/nix/store/iy89dv8virdmzh1xmz4mh0gkm8n21fww-selfci-deps-0.5.0.drv": 3848,
+    "/nix/store/j0c470sshbjml4l29ddvf857yf2s4gpn-cargo-package-litemap-0.8.1": 162456,
+    "/nix/store/j0yrmgs6xxfvx7v1ach2h0c595hzbb81-cargo-package-signal-hook-0.3.18": 172880,
+    "/nix/store/j8gr6p2idg5qs34nzvfffkk7j419l0ld-cargo-package-libredox-0.1.11.drv": 2160,
+    "/nix/store/ja3x1ga63sswclbiybcc37sg4a29fxr9-cargo-package-redox_users-0.4.6": 62480,
+    "/nix/store/jbdhdlvicc8p7c84qichfjzyj7gjypsi-cargo-package-yoke-0.8.1.drv": 2128,
+    "/nix/store/jgbs3w8f1lbhb9cwpfc9zh06vq2cwl6a-cargo-package-smallvec-1.15.1.drv": 2160,
+    "/nix/store/jgpav9s7q3shk8d7cdmyafz1d1ylw88y-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/jn0j8jzpdxhvhr26gap71b5gaknpd80r-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/jnsmnxxr4vrl6px6hcv6m14hdn9k7fss-cargo-package-idna_adapter-1.2.1": 36960,
+    "/nix/store/jrbb38szs6bacn3r089karaa62l2rv9x-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/jw65cvnrp32n268bb4qw3f1zgl0gn50f-cargo-package-tracing-core-0.1.36": 261832,
+    "/nix/store/k0xndxrjnfifphcfkn5idv5ackjfmv7r-cargo-package-unsafe-libyaml-0.2.11.drv": 2192,
+    "/nix/store/k1znbxvjylwffgyz8yhsww8skmcm99jn-cargo-package-tracing-test-0.2.6.drv": 2176,
+    "/nix/store/k40vxw8p1ga2jd81swjyyvq3dq62x146-cargo-package-signal-hook-0.3.18.drv": 2176,
+    "/nix/store/k5sg763jcfmnz8bx6hlykxshywv71mjr-cargo-package-regex-automata-0.4.13": 2774616,
+    "/nix/store/kawcyagx8d77wcxw9wnq9xg3riqfkgk2-cargo-package-dirs-sys-0.4.1": 36160,
+    "/nix/store/ki69ikkjknx1d6pk5ry5ccmlxfjhnrr7-selfci-crane-use-zstd-dev-0.5.0.drv": 6120,
+    "/nix/store/kij3i2p8wfqia71a2qh13xxdriqk7vnf-cargo-package-windows_x86_64_gnullvm-0.53.1": 5094968,
+    "/nix/store/kn78b7wlxsf1b3hcih6ldnsxmgv35qmx-cargo-package-ciborium-io-0.2.2.drv": 2168,
+    "/nix/store/kranrs53gx1566yk4aw4sqiqldk32202-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/ks1spnr7zncijqk4vih7xq8mai7ihc2w-cargo-package-anstream-0.6.21.drv": 2160,
+    "/nix/store/ks2n2fq36sr7ibwg3yplz05favhdcbyy-cargo-package-serde_core-1.0.228": 399128,
+    "/nix/store/kx8mllk9219rrggx1sn8n979baaiph71-cargo-package-unicode-segmentation-1.12.0": 653672,
+    "/nix/store/l1m0wr7x1a4piw8vgq4cgg1k6s4x2l5w-cargo-package-zerovec-derive-0.11.2.drv": 2192,
+    "/nix/store/l21f1rkvycy8sigfy98jhbv8smpbdf1d-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/l3adzz479cbf0qljjj50gxfdc5zh261y-cargo-package-zerofrom-derive-0.1.6.drv": 2192,
+    "/nix/store/l3bhxrz32lgakdmmzc6m0ym8n333q1zp-cargo-package-zerovec-0.11.5": 606600,
+    "/nix/store/l3cn0zmim66mc0lji7j6ybavp7wdrx49-cargo-package-signal-hook-registry-1.4.7": 62456,
+    "/nix/store/l3d4jwrmnfg3knsfg69ry4chacy8iiz1-cargo-package-thiserror-1.0.69": 112024,
+    "/nix/store/l5pz31vr97w0j92l831c3rf625ffkr4y-cargo-package-zerovec-0.11.5.drv": 2152,
+    "/nix/store/l650apm753sccvp8py9nm5mbfhdrjk8n-cargo-package-winapi-0.3.9.drv": 2144,
+    "/nix/store/l6l5rfd1r7lkc9zm8fz07l8lr801swsj-cargo-package-icu_properties_data-2.1.2.drv": 2216,
+    "/nix/store/lar2wyfq84045bk9rfl89l9ar3vql0n5-cargo-package-redox_syscall-0.5.18": 163112,
+    "/nix/store/ldbvispbwl9p1znbkx7432kd7mlgdaac-cargo-package-bitflags-2.10.0": 239336,
+    "/nix/store/lihnk09fq6fhwxccip05g0jikcj2m80n-cargo-package-lazy_static-1.5.0": 48800,
+    "/nix/store/linl2pi25r0glwpcy71b0bx6l3bl0jf7-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/lk2r6gj6png16fk333918ap98iphxnbk-cargo-package-once_cell-1.21.3": 155328,
+    "/nix/store/lvf68i6b3pi2lnd63hc1wdhqdgcb2ab7-cargo-package-once_cell-1.21.3.drv": 2168,
+    "/nix/store/m4s5rzrshx4icdf03aqd1z5rc9mj4kkw-cargo-package-parking_lot_core-0.9.12.drv": 2208,
+    "/nix/store/m9493hz0bsm7rjb4yas1hsr06cyzbx7z-cargo-package-icu_properties_data-2.1.2": 1474912,
+    "/nix/store/majgg9lp749hkr8nb01f0fnxp3ncyd0h-cargo-package-windows-sys-0.48.0": 30322832,
+    "/nix/store/mbzc6cx304jggg7hkdna8466lrx7vhkf-cargo-package-unicode-ident-1.0.22": 346872,
+    "/nix/store/mdcw6jlfgdw0990zk04mcx6ypbkp64ff-cargo-package-itoa-1.0.16": 53968,
+    "/nix/store/mdzb921br7g4n93ykrckyh3lr62avhsd-cargo-package-windows_aarch64_msvc-0.48.5": 5007752,
+    "/nix/store/mfy5hm0qgckky51nsc191qlr4w36s2fn-selfci-crane-use-symlink-dev-0.5.0": 13657856,
+    "/nix/store/mg172dj556iksmvjwk01piidnxr4s7m4-cargo-package-windows_aarch64_gnullvm-0.53.1.drv": 2248,
+    "/nix/store/mgs8qx45jfjc5a42dch0z8g7bvypmmf0-cargo-package-windows_aarch64_msvc-0.48.5.drv": 2232,
+    "/nix/store/mi448p5i2vz0xgdvrh6axyxrqdsz8zdn-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/mi6s52blfs20wx06g96y1a3l7cg2fzb0-cargo-package-getrandom-0.2.16.drv": 2168,
+    "/nix/store/mjabrqz920qg5mb484dpdc0g7xmjihab-cargo-package-rustix-1.1.2": 2416280,
+    "/nix/store/mkgxvnxb5f0h800ag4lg51dhbaxbgijn-cargo-package-valuable-0.1.1": 159792,
+    "/nix/store/mmrbzyivziy1j9hc5h9ly6rjkxfkdvmj-cargo-package-serde_json-1.0.145.drv": 2176,
+    "/nix/store/mp92gnh11xm8n26b6vw8iah288vcdrkg-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/n0picmsyn6idjsinzxcf2py458p3mdn0-selfci-deps-0.5.0.drv": 3848,
+    "/nix/store/n3vykd0hdpr1jxfrw3nkxq1gl3hx6rc5-cargo-package-r-efi-5.3.0.drv": 2136,
+    "/nix/store/n69m0gmn5mw7bz9d7x70l3cr3yrp4lps-cargo-package-cc-1.2.56.drv": 2120,
+    "/nix/store/n6x741damk2wj4xbgsjssvgvaw2mz692-cargo-package-zerovec-derive-0.11.2": 97016,
+    "/nix/store/nf2z1ccdmwikl695alyi5jqr2skyx1dh-cargo-package-tinystr-0.8.2.drv": 2144,
+    "/nix/store/ni6lmz8a2nn3q97h3qsq4iwrmj2lngqp-selfci-crane-use-zstd-dev-0.5.0": 13656608,
+    "/nix/store/nq4dwb7ks8lajmwj6xlw61zd47sr4chy-cargo-package-log-0.4.29": 246920,
+    "/nix/store/p933cvvlsxnvfl049c8y9fximqkl38zk-cargo-package-idna-1.1.0.drv": 2128,
+    "/nix/store/pkz8hchxbm2s4wkpns5agpz8jnh5lyah-cargo-package-strsim-0.11.1.drv": 2144,
+    "/nix/store/pm6snpnndsq7c8imlyf8bbggb8b1pfpi-cargo-package-utf8_iter-1.0.4": 43128,
+    "/nix/store/pm8kx4lj1ggsvsd40q7hd1p0kzi5hhqy-cargo-package-fastrand-2.3.0": 56088,
+    "/nix/store/pnb9c41wqn69drbcy2gpyi3vx74rmkxy-cargo-package-displaydoc-0.2.5": 101168,
+    "/nix/store/pp320cm27y99vsdiy7x7yw0f1ckw5s62-cargo-package-serde_derive-1.0.228.drv": 2192,
+    "/nix/store/pykwi3crvy5l6dlwch22cmqby5y9kj85-cargo-package-anstyle-query-1.1.5.drv": 2184,
+    "/nix/store/pz9yzwjaj072dp210l60ljnhfv835f4b-cargo-package-zerotrie-0.2.3": 358176,
+    "/nix/store/q3lvqikvzp4hlqxz6d6n4fd28n95n27a-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/q422k90dmz1ydh0mp1qwf10ph4ppvmvg-cargo-package-ciborium-ll-0.2.2": 59104,
+    "/nix/store/q82n84jxim4npv7m57832crjf1qymh8f-cargo-package-synstructure-0.13.2": 103528,
+    "/nix/store/qapc31ygk14mmf22hi05q7bwwr4hqqdm-selfci-crane-use-symlink-dev-0.5.0.drv": 6072,
+    "/nix/store/qbrm9y41q282zsgc7lcwm6z9w5v83dcg-cargo-package-rustix-1.1.2.drv": 2144,
+    "/nix/store/qdfwdrd9rhj0hcqyql5jqgpl24j9zxyw-cargo-package-anstream-0.6.21": 130136,
+    "/nix/store/qf02vjzpb1kiwggmrrbvx9wxh51j5bpf-cargo-package-icu_normalizer_data-2.1.1.drv": 2216,
+    "/nix/store/qg93fmh6w4himxr5z065gzg6ij0dwfmj-cargo-package-clap-4.5.53.drv": 2136,
+    "/nix/store/qgw05blgcr3g9v4nc93fj756svmb6z0i-cargo-package-yoke-derive-0.8.1.drv": 2168,
+    "/nix/store/qiafp1bm5xz29ss4bcdc4qazwxyd44lj-cargo-package-windows-sys-0.60.2": 18337792,
+    "/nix/store/qnsb6pd03vs2hwn6ynxjbz6x2q52k2rb-cargo-package-cfg_aliases-0.2.1.drv": 2168,
+    "/nix/store/qpgpa3grsplscbznmwzvq3cwph6l7v63-cargo-package-fastrand-2.3.0.drv": 2152,
+    "/nix/store/qvi7r8hlqpv435hvhlk67gf7pdv54i41-cargo-package-icu_collections-2.1.1": 706560,
+    "/nix/store/qvjjkr3g0hfnlymi9yyi0piaky74l368-cargo-package-unicode-width-0.2.2.drv": 2184,
+    "/nix/store/r2wjqb8annq3lrllcjfk75xrk2yz83pl-cargo-package-errno-0.3.14.drv": 2144,
+    "/nix/store/r549k7gfhli3gg8dxld3b1abaz1xy3hp-cargo-package-zerocopy-derive-0.8.31.drv": 2200,
+    "/nix/store/r61vgx2y9mbf1204ch2s3n88w1di9avp-selfci-crane-use-symlink-dev-0.5.0.drv": 6136,
+    "/nix/store/r71gy1j2rzdhgkygphs09lplrfpbg4vs-cargo-package-writeable-0.6.2.drv": 2160,
+    "/nix/store/r8qd8hphw5yw1wmzpy4ii64mb4yibsmn-selfci-crane-use-zstd-dev-0.5.0.drv": 6120,
+    "/nix/store/ra3qdwy9k299zjbkn4kv1kz80prdcrhh-cargo-package-shared_child-1.1.1.drv": 2176,
+    "/nix/store/rb7id7m5qidgpdri6i1kydny1n3123ld-cargo-package-error_set-0.9.1.drv": 2160,
+    "/nix/store/rbgqsdnk56knd2bp11mm0y7rns13xsbc-cargo-package-parking_lot-0.12.5.drv": 2176,
+    "/nix/store/rjk7hplywrw5h2ghfmk67ggvhgdvwdd6-cargo-package-rand-0.8.5.drv": 2128,
+    "/nix/store/rk9y9mxi39sh1hk0ii3828aw2fy4r8f8-cargo-package-crunchy-0.2.4": 14240,
+    "/nix/store/rl9pafswhmbip2274fynhjx71jl74jsp-selfci-crane-use-zstd-dev-0.5.0.drv": 6128,
+    "/nix/store/rl9pv9x357ha9ih06y59blvjgrrhj43x-cargo-package-valuable-0.1.1.drv": 2152,
+    "/nix/store/rlz08ipwa8sxzmibi3ybrg0d2pgjm9f1-cargo-package-ciborium-ll-0.2.2.drv": 2168,
+    "/nix/store/rmiiac9j8xgv3gj3zv03dbm7ssd7313l-cargo-package-windows_aarch64_gnullvm-0.48.5.drv": 2248,
+    "/nix/store/rmxsjlg1zx3726b5wbd4vj3pg6fjg0nz-cargo-package-windows_i686_gnu-0.53.1.drv": 2208,
+    "/nix/store/rpnbkg98a7vyfwxf594hy2wllrh4cq5x-cargo-package-tracing-core-0.1.36.drv": 2184,
+    "/nix/store/rxvmkffph4ivcblrdcn1i3xikf1f27nr-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/rz1k91kq4i2hv7bd8yn6giz5ji7jh3aa-cargo-package-daemonize-0.5.0": 30040,
+    "/nix/store/rzdq0qkkdqb5rkflmbpk9hs9pa0a0q20-cargo-package-zerofrom-derive-0.1.6": 28072,
+    "/nix/store/s0rzp3pvk26hm8n1d7mlfbzjfqbhvb8a-selfci-crane-use-zstd-dev-0.5.0": 13657856,
+    "/nix/store/s1aabdsrrkxc16rbv6915l9jgv16dhvc-cargo-package-url-2.5.8": 596200,
+    "/nix/store/s283yamizfsq616rdz3gvwk45s2jpq5k-cargo-package-parking_lot-0.12.5": 221904,
+    "/nix/store/s2d6ijnvghwa3y7y8apiv4jwjx244nar-cargo-package-windows-sys-0.48.0.drv": 2176,
+    "/nix/store/s3304q1dxybk9ppxfycn72gysg18rmz1-cargo-package-tracing-attributes-0.1.31": 188952,
+    "/nix/store/s6zbc0i41lfk1qlmqfay0bvzaixnh1fw-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/s7l09f994mibnm6hwydsmb7z8ggk5j8m-cargo-package-wit-bindgen-0.46.0.drv": 2176,
+    "/nix/store/sa7xrzfl91vhyhjnfq60h10lf7ijvmdj-cargo-package-jobserver-0.1.34.drv": 2168,
+    "/nix/store/sdlw9szdgkgg6gq2g7n546pwsia87q91-cargo-package-yoke-derive-0.8.1": 27944,
+    "/nix/store/sfmz7dxx5izjkzz8ka180zadkq7c57y4-cargo-package-anstyle-wincon-3.0.11": 47824,
+    "/nix/store/skmka6s9fqq43dr30v2iw8v5j69vwdia-cargo-package-windows_i686_msvc-0.53.1.drv": 2216,
+    "/nix/store/sqyqg2sahbz0b2n2qg1bj6qxbg18san5-cargo-package-matchers-0.2.0.drv": 2152,
+    "/nix/store/svjm04lb2i1v4im5wyw1l4i1gfpq2vmp-cargo-package-humantime-2.3.0.drv": 2160,
+    "/nix/store/sw9agghswv7rjicissyqbw0bz1318g18-cargo-package-built-0.7.7.drv": 2136,
+    "/nix/store/sxa2hsg57y3pz72a1czahn1jcdx4bc1k-cargo-package-tempfile-3.23.0.drv": 2160,
+    "/nix/store/v520xd0aymyayx923b3zj7qkrzkqcjzj-cargo-package-form_urlencoded-1.2.2.drv": 2192,
+    "/nix/store/v725s9y67qsrjbjps0pzkrp5g3gk884m-cargo-package-zerofrom-0.1.6": 18072,
+    "/nix/store/v7xc0lnx7qwg1javmm3h8wka43ajmhk3-cargo-package-zerocopy-0.8.31": 1544728,
+    "/nix/store/vbjs7l9f67xg8agl0wfjikrvsaiykdxp-cargo-package-icu_normalizer-2.1.1.drv": 2192,
+    "/nix/store/vhmxqmagkr3jiba4rcnfgckg8lgwr9fz-cargo-package-is_terminal_polyfill-1.70.2": 24336,
+    "/nix/store/vl0f0qx2c6mvvg4q32djkmvvszxpyfwb-cargo-package-winapi-i686-pc-windows-gnu-0.4.0.drv": 2264,
+    "/nix/store/vlvnqr427pp7y190k458zf0vngkdb9q2-cargo-package-ciborium-0.2.2": 201088,
+    "/nix/store/vqyq867incj26lgq9cpdmzgjpd500fi3-cargo-package-document-features-0.2.12": 53944,
+    "/nix/store/vsn2pw628hg4frj48adhg2ycjjkdz480-cargo-package-strsim-0.11.1": 58360,
+    "/nix/store/w39gaisp4wy1xcdqm4b7ljjnx35sa8zy-cargo-package-ciborium-io-0.2.2": 23280,
+    "/nix/store/w5bnmihfx0zi1201c16z2i8a4k5cy51d-cargo-package-cfg-if-1.0.4.drv": 2144,
+    "/nix/store/w640dhn6jyrkja9ms5b227k5l3yhbhkm-cargo-package-ciborium-0.2.2.drv": 2152,
+    "/nix/store/w9v8zd4864fddzflyqd3j9r8sq3dcvbi-cargo-package-libgit2-sys-0.18.3+1.9.2.drv": 2216,
+    "/nix/store/wdf2rcmc9nyzd8mbhmgx2icdf8x54av4-cargo-package-writeable-0.6.2": 109792,
+    "/nix/store/wf4nz7g0l0dzz0bfwq9wm8l3qpqnm5y0-cargo-package-linux-raw-sys-0.11.0.drv": 2192,
+    "/nix/store/wfc6a395s2x8jii7vibxxla11dq1x8xm-cargo-package-unicode-width-0.2.2": 2376296,
+    "/nix/store/wnl2dakg0rqyl462ah67c1hmyzarsr82-cargo-package-windows-targets-0.48.5": 22224,
+    "/nix/store/wpj44jgjrdvwjmz3wd90xm57q23gk126-cargo-package-clap_builder-4.5.53.drv": 2184,
+    "/nix/store/wvp3v5q5g0kld2ra2vjm6l5h69rbq5bl-cargo-package-windows-sys-0.61.2": 18275264,
+    "/nix/store/wysghi27yc4175vnslck7z325s595kni-cargo-package-clap_derive-4.5.49.drv": 2176,
+    "/nix/store/x7wcj6q2i81yjhx24qcajs88gvylyxfi-cargo-package-memchr-2.7.6": 597864,
+    "/nix/store/x7y55q7pw9izz0br4zrwsk3isk04ys2i-cargo-package-half-2.7.1": 348752,
+    "/nix/store/x8f58fa8xi5qknzyqlz89dbaxjnd07hs-cargo-package-git2-0.20.4": 1059176,
+    "/nix/store/xb9f6rigmfah668cpr8mqw8aykxnc8dc-cargo-package-error_set-0.9.1": 148520,
+    "/nix/store/xflpnx7nqj1scwpfqbwqdyk7a5xpgqlv-cargo-package-icu_properties-2.1.2.drv": 2192,
+    "/nix/store/xfw74z4bff3dlxq8w3k97jg2wzamwi8d-cargo-package-wasip2-1.0.1+wasi-0.2.4.drv": 2208,
+    "/nix/store/xkkcarz9fv9l12rlabrzfv143yrxs2zz-cargo-package-icu_normalizer_data-2.1.1": 391208,
+    "/nix/store/xq6dx4bvacnfn7sdwvifc4sai8vx0i6a-cargo-package-sharded-slab-0.1.7": 278896,
+    "/nix/store/xrsygng9wbb7a3cipjwxkgkh6mfv0k1k-cargo-package-jobserver-0.1.34": 110944,
+    "/nix/store/xs10zi62163gn1fdnif7fj4sbl4jn387-cargo-package-error_set_impl-0.9.1.drv": 2192,
+    "/nix/store/xx8cl1m8ncykvbvym1ajjcgdrr21c3im-selfci-crane-use-symlink-dev-0.5.0.drv": 6136,
+    "/nix/store/xxxmxpsnsla8i32qw7ksjb6p5vllx7ss-selfci-crane-use-symlink-dev-0.5.0": 13656608,
+    "/nix/store/y1531r4551ldfhq7xzvr7kz4j4hv36qb-cargo-package-hashbrown-0.16.1.drv": 2168,
+    "/nix/store/y345lznjsn0gx6bghpg0ysiwcvqv4li5-cargo-package-windows-link-0.2.1.drv": 2176,
+    "/nix/store/y3zvsmrab9b5l65hq4wcyzw8zqgs1x1j-cargo-package-tracing-attributes-0.1.31.drv": 2216,
+    "/nix/store/y9w6s8k5hri4dvz5b7pcsvgdjbn43j3f-cargo-package-getrandom-0.3.4": 185664,
+    "/nix/store/yd8rryikygb5yr1656lrvw4rxzcfv852-cargo-package-cfg-if-1.0.4": 29528,
+    "/nix/store/ylrjd0wsm94w1c86zxp4556y6ml0klz4-selfci-crane-use-zstd-dev-0.5.0.drv": 6120,
+    "/nix/store/ysahrwqmaa3x5lmrcm503vsnhb680920-cargo-package-redox_syscall-0.5.18.drv": 2192,
+    "/nix/store/yww3k170md73nvk6kq2p8c8618sd8srz-cargo-package-windows-link-0.2.1": 18328,
+    "/nix/store/ywx2qq2sp5vxa93hmpr5qn51hw1qvacb-selfci-crane-use-symlink-dev-0.5.0": 13657856,
+    "/nix/store/yzx9f3srli922w6x85imk9650i9hsary-cargo-package-syn-2.0.111": 2297544,
+    "/nix/store/z53yncx792c5ryffis3b1l7f78dwivwp-cargo-package-lazy_static-1.5.0.drv": 2168,
+    "/nix/store/z8xgwax80khqj55wbd7pr48bdqmrn646-selfci-crane-use-zstd-dev-0.5.0.drv": 6120,
+    "/nix/store/zb7dqsdwb1vhx93j5f5n518yfpw73a2m-selfci-crane-use-zstd-dev-0.5.0": 13657856,
+    "/nix/store/zc7q2kbp925vx5mjcahs1f42dfpi1d5a-cargo-package-log-0.4.29.drv": 2128,
+    "/nix/store/zczhbaldkfyfr198ppdj5lmr66cag4va-selfci-crane-use-zstd-dev-0.5.0.drv": 6056,
+    "/nix/store/zd85rl1ndznm7ghqh7skbchgxg7h2ix5-cargo-package-windows_x86_64_gnu-0.48.5": 12162096,
+    "/nix/store/zmzl2m1ny1bi7nwz9h44n7vkfjx964xg-cargo-package-serde_yaml-0.9.34+deprecated": 410232,
+    "/nix/store/znsgn4bm7kzamn9bf0hjchxjljybhdiy-cargo-package-shared_child-1.1.1": 57240,
+    "/nix/store/znzn9karc75mnv7ky3c27x9lab8fznk6-cargo-package-thiserror-impl-1.0.69.drv": 2192,
+    "/nix/store/zr9l976zy172xnmypr4szvnfcwm4r4gy-cargo-package-serde-1.0.228.drv": 2144
+  },
+  "schema": 1,
+  "units": {
+    "nar_bytes": "bytes"
+  }
+}

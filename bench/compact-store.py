@@ -8,7 +8,8 @@ from pathlib import Path
 
 
 RECORD = re.compile(
-    r"^(cargo-nix-plugin|crate2nix|crane)-(.+)-realize-([0-9]+)\.stdout$"
+    r"^(cargo-nix-plugin|crate2nix|crane(?:-use-(?:zstd|symlink))?)-"
+    r"(.+)-realize-([0-9]+)\.stdout$"
 )
 
 
@@ -85,7 +86,15 @@ def main() -> None:
         for set_name, members in path_sets.items():
             grouped = {}
             for category_name in ("project", "rust-dependencies"):
-                selected = sorted(path for path in members if category(path) == category_name)
+                # Added/removed identities establish invalidation. Repeating the
+                # large unchanged Cargo source set in every record adds no audit
+                # value; baseline records retain its identities once per lane.
+                retain = set_name != "shared" or item["workload"] == "baseline"
+                selected = (
+                    sorted(path for path in members if category(path) == category_name)
+                    if retain
+                    else []
+                )
                 grouped[category_name] = selected
                 relevant_paths.update(selected)
             item["relevant_path_identities"][set_name] = grouped

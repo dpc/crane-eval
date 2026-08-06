@@ -48,6 +48,12 @@ def main() -> None:
             seed_derivations.add("/nix/store/" + name)
             seed_outputs.update(outputs)
 
+    root_name = Path(args.drv).name
+    root_outputs = {
+        "/nix/store/" + output["path"]
+        for output in derivations[root_name]["outputs"].values()
+        if output.get("path")
+    }
     valid_paths_json = json.loads(run("nix", "path-info", "--json", "--all"))
     valid_paths = set(valid_paths_json)
     seed_outputs &= valid_paths
@@ -94,6 +100,7 @@ def main() -> None:
         "store_uri": store,
         "physical_root": str(args.root),
         "root_derivation": args.drv,
+        "root_outputs": sorted(root_outputs),
         "seed_semantics": (
             "All derivation recipes and fixed source inputs are copied. Realized "
             "outputs are copied only for derivations whose names are not project "
@@ -109,6 +116,8 @@ def main() -> None:
         "project_outputs_absent_before_build": sorted(project_outputs),
         "seed_outputs": sorted(seed_outputs),
         "seed_closure_paths": sorted(seed_closure),
+        "recipe_and_fixed_input_paths": sorted(graph_inputs),
+        "pre_build_paths": sorted(graph_inputs | seed_closure),
     }
     args.inventory.parent.mkdir(parents=True, exist_ok=True)
     args.inventory.write_text(json.dumps(inventory, indent=2, sort_keys=True) + "\n")

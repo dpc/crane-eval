@@ -1,298 +1,143 @@
-# SelfCI
+# Nix Rust build benchmark
 
-SelfCI is a minimalistic local-first Unix-philosophy-abiding CI.
+This repository compares minimal Nix wrappers for building the same Rust
+application with:
 
-This checkout also contains a controlled comparison of three Nix Rust build
-approaches. See [BENCHMARK.md](./BENCHMARK.md) for the wrappers, protocol, and
-interpretation rules.
+* [cargo-nix-plugin](https://github.com/anthropics/cargo-nix-plugin);
+* [crate2nix](https://github.com/nix-community/crate2nix);
+* [Crane](https://github.com/ipetkov/crane) with compressed incremental
+  artifacts (`use-zstd`);
+* Crane with symlink-deduplicated incremental artifacts (`use-symlink`).
 
-### Status
-
-It is fully working for my use cases of defining and running CI checks locally.
-It still fresh though, details might change.
-
-SelfCI supports Linux (kernel 5.3 or newer, for `pidfd_open`) and macOS on Apple
-Silicon. Both platforms run the native build and test suite in CI. Intel macOS
-packages are exposed by the Nix flake but are not currently covered by a native
-CI runner.
-
-My favourite part is being able to run `selfci mq start <id>` and have the
-merge-queue daemon run the CI and merge the change into trunk without
-me having to baby-sit anything.
-
-Feel free to join [`#support:dpc.pw` Matrix channel](https://matrix.to/#/#support:dpc.pw)
-and I'm happy to hear your feedback and thoughts on the matter.
-
-### Philosophy of the design
-
-SelfCI is a **Continuous Integration** system. It
-performs the same role platforms like GitHub Actions, Circle CI, etc. typically
-do: make sure you can make changes and integrate contributions to your codebase
-frequently and with confidence, However, it approaches the problem completely differently.
-
-The core observation behind the SelfCI's design is
-that small to medium sized projects could do just fine
-if the maintainers and developers just ran the CI locally
-themselves.
-
-Most developers are able to compile the source code their
-work on, run tests, etc. The reproducibility and isolation are
-more (Nix) or less (Docker) a solved problem too.
-
-Why do we then remain at the mercy of big corporations
-to be allowed to run CI on a fleet of super slower VMs and/or
-complicate everything setting up servers?
-
-Do you really so desperately need a cloud or a 24/7 available server
-to run something you and your contributors can just do yourself?
-
-SelfCI is **local-first**. It is meant to be used primarily locally,
-on developers machines, in a same way tools like `git` are used.
-The design can support "scaling out" and setting up dedicated
-servers, but notably does not _require_ it. Setting up CI with
-`selfci init` is no different than setting up Git repository
-with `git init` or package management with `cargo init`, etc.
-
-SelfCI is implemented as a single `selfci` command,
-and behaves like a typical Unix tool. It
-implements carefully thought through minimal set of features
-needed to compose with any other Unix software to allow defining
-CI rules however you want.
+The application happens to be SelfCI. It is a fixed benchmark specimen here,
+not the subject of this repository.
 
 
-### Notable features
+## Results
 
-* Any scripting or programming language can be used to implement the CI rules.
-* Built-in parallel "jobs" that can be started dynamically at any point,
-  using arbitrary conditions.
-* Built-in "steps" of a "job" with potentially non-blocking failures.
-* Local Merge Queue daemon.
-* Flexible security model.
-* Bring-your-own-isolation.
+All values below use Cargo's dev profile on the machine recorded in each result
+bundle. Five-sample warm-store medians are exploratory; project-cold values are
+single functional samples. They are not portable performance rankings.
 
-### Quick look
+Warm-store end-to-end median:
 
-Here is an example of how SelfCI works:
+| Builder | Clean project | Source edit | Dependency change |
+| --- | ---: | ---: | ---: |
+| cargo-nix-plugin | 5.29 s | 4.91 s | 5.40 s |
+| Crane `use-zstd` | 7.68 s | 7.13 s | 7.60 s |
+| Crane `use-symlink` | 7.37 s | 7.42 s | 7.51 s |
+| crate2nix, checked graph | 7.12 s | 7.23 s | 9.52 s |
 
-```
-> selfci check
-Starting check candidate=@ candidate-commit="387e34b7" base=@
-[0/1] 🚀 started: main
-[0/2] 🚀 started: lint
-[0/3] 🚀 started: cargo
-[0/3] ✅ passed: cargo / cargo.lock up to date (0.127s)
-[0/3] ✅ passed: lint / check leftover dbg! (0.002s)
-[0/3] ✅ passed: lint / nixfmt (0.002s)
-[0/3] ✅ passed: lint / cargo fmt (0.063s)
-[1/3] ✅ passed: lint (0.429s)
-[1/3] ✅ passed: cargo / build (1.193s)
-[1/3] ✅ passed: cargo / clippy (1.129s)
-[1/3] ✅ passed: cargo / nextest (0.095s)
-[2/3] ✅ passed: cargo (2.552s)
-[3/3] ✅ passed: main (2.613s)
+The two Crane rows are a contemporaneous randomized `n=5` run. The plugin and
+crate2nix rows come from earlier runs, so cross-builder differences remain
+indicative. The crate2nix dependency clock includes about 2.05 seconds of graph
+regeneration.
 
-> selfci mq check @
-Added to merge queue with job ID: 2 (no-merge mode)
+Project-cold realization and absolute artifact size:
 
-> selfci mq
-ID     Status     Change       Commit     Candidate            Queued
-----------------------------------------------------------------------------------
-2      Passed     looloxup     b281094a   @                    2026-01-11T23:15:16Z
-1      Passed     ptkypzxy     37decc62   @-                   2026-01-11T22:54:17Z
-> selfci mq 2
-Run ID: 2
-Candidate: @ (commit: b281094a15e6d73e210f07009cda74f6c2b35a61)
-Status: Passed
-Queued at: 2026-01-11T23:15:16Z
-Started at: 2026-01-11T23:15:16Z
-Completed at: 2026-01-11T23:15:16Z
+| Builder | Build time | Final output | Compiled dependencies | Compiled total | All paths added |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Crane `use-zstd` | 21.49 s | 13.02 MiB | 109.63 MiB | 122.65 MiB | 122.65 MiB |
+| Crane `use-symlink` | 25.48 s | 13.02 MiB | 474.65 MiB | 487.67 MiB | 487.67 MiB |
+| cargo-nix-plugin | 26.60 s | 84.12 MiB | 613.46 MiB | 697.58 MiB | 711.79 MiB |
+| crate2nix, checked graph | 31.80 s | 70.71 MiB | 491.96 MiB | 562.67 MiB | 576.87 MiB |
 
-Output:
-[0/1] 🚀 started: main
-[0/2] 🚀 started: lint
-[0/3] 🚀 started: cargo
-[0/3] ✅ passed: cargo / cargo.lock up to date (0.126s)
-[0/3] ✅ passed: cargo / build (0.104s)
-[0/3] ✅ passed: cargo / clippy (0.102s)
-[0/3] ✅ passed: lint / check leftover dbg! (0.001s)
-[0/3] ✅ passed: lint / nixfmt (0.002s)
-[0/3] ✅ passed: lint / cargo fmt (0.065s)
-[1/3] ✅ passed: lint (0.423s)
---- output: lint ---
-💡 Run 'just' for a list of available 'just ...' helper recipes
---- end output ---
-[1/3] ✅ passed: cargo / nextest (0.108s)
-[2/3] ✅ passed: cargo (0.446s)
-[3/3] ✅ passed: main (0.512s)
+Sizes are additive NAR sizes of distinct store paths, **not physical disk use
+and not sums of overlapping closure sizes**. “Compiled total” is the disjoint
+sum of final project outputs and compiled dependency outputs. “All paths added”
+is the primary absolute total: every post-build path absent from the explicit
+pre-build seed. Columns are nested sets and must not be added together.
+
+Project-cold means a fresh rooted local Nix store seeded with toolchains, native
+tools, builders, derivation recipes, and fixed/fetched source inputs. Project
+and compiled Rust dependency outputs are asserted absent, and substitution is
+disabled during realization. It does not mean OS- or machine-cold: kernel page
+cache, filesystem cache, scheduling, and thermal state remain uncontrolled.
+
+
+## Crane artifact modes
+
+The original wrapper measured **`use-zstd`**. It did not set
+`installCargoArtifactsMode`; pinned Crane therefore used its `use-zstd`
+default. The original pinned flakebox revision also explicitly defaulted its
+enhanced Crane arguments to `use-zstd`.
+
+The current wrappers set the mode on both `buildDepsOnly` and `buildPackage`.
+`use-zstd` stores a compressed `target.tar.zst`; `use-symlink` stores a target
+tree and symlink-deduplicates unchanged files against previous artifacts.
+
+In this project, both modes had similar warm incremental time. `use-zstd` was
+about four seconds faster in the single project-cold sample and used 122.65 MiB
+instead of 487.67 MiB for newly compiled artifacts. Prefer `use-zstd` here.
+`use-symlink` may still trade store space for less compression work on other,
+larger workloads; measure the actual project rather than generalizing this
+sample.
+
+
+## Recommendation
+
+Use Crane `use-zstd` as the conservative default for this project. It has a
+simple wrapper, avoids cargo-nix-plugin's exact Nix plugin-ABI requirement, and
+produced the smallest project-cold artifact set. cargo-nix-plugin's lower
+observed warm medians justify a larger randomized follow-up if its ABI and
+registry-prefetch operational costs are acceptable. Checked crate2nix makes the
+dependency graph explicit but adds a regeneration step when dependencies
+change.
+
+Do not select from the timing table alone. Runs used a developer machine with
+an uncontrolled global store for warm lanes, separate historical runs for some
+rows, and fewer than the 20 randomized samples required for p95.
+
+
+## Reproduce
+
+Install Nix with flakes enabled, clone this repository, then run:
+
+```console
+git clone https://github.com/dpc/crane-eval
+cd crane-eval
+
+# Five warm incremental samples for every lane.
+nix run .#benchmark -- \
+  --suite warm --repetitions 5 \
+  --output "$PWD/benchmark-results/warm"
+
+# One isolated project-cold sample for every lane. This copies several stores
+# and takes substantially longer.
+nix run .#benchmark -- \
+  --suite project-cold --repetitions 1 \
+  --output "$PWD/benchmark-results/project-cold"
 ```
 
-### SelfCI CI rules
+To compare only the two Crane modes:
 
-The core concepts in SelfCI are the "base" and the "candidate".
+```console
+nix run .#benchmark -- \
+  --solution crane-modes --suite warm --repetitions 5 \
+  --output "$PWD/benchmark-results/crane-warm"
 
-The "base" is a source code version that is known to work.
-Think `main`/`master` branch. The candidate is the code version with
-proposed changes that need to be verified. Think GitHub PR.
+nix run .#benchmark -- \
+  --solution crane-modes --suite project-cold --repetitions 1 \
+  --output "$PWD/benchmark-results/crane-project-cold"
+```
 
-The CI run is validating "candidate" against the "base". It is
-a subtle but important security aspect of the design:
-the "base" (which is considered vetted and trusted) defines the root
-of "rules" that need to met before the "candidate" "passes the CI".
-More on it later.
+Accepted `--solution` values are `all`, `crane-modes`, `crane-use-zstd`,
+`crane-use-symlink`, `crate2nix`, and `cargo-nix-plugin`. `crane` remains a
+compatibility alias for `crane-use-zstd`. Run `nix run .#benchmark -- --help`
+for the complete option summary.
 
-To initialize the CI run `selfci init` in the root directory of
-your project's source code. This will create a `.config/selfci/ci.yaml` file
-with a template to customize. Yes, I know it's yaml, and yaml ... is meh.
-But it is a tiny yaml file which allows you to quickly delegate all the actual
-logic to something better and more flexible.
+Each output contains raw events, exact flake/environment metadata, summaries,
+and store evidence. Keep the complete output when reporting new numbers.
 
-All CI rules are implemented through the execution
-of a single script/command - later called "candidate check".
+Build an individual package with:
 
-You can view the [ci.yaml](./.config/selfci/ci.yaml) and
-[ci.sh](./.config/selfci/ci.sh) which SelfCI itself
-uses for a quick example.
+```console
+nix build .#crane-use-zstd
+nix build .#crane-use-symlink
+nix build .#crate2nix
+./bench/nix-with-plugin build \
+  .#legacyPackages.x86_64-linux.benchmark.dev.cargo-nix-plugin
+```
 
-When the CI run starts the CI check command _from the base source_,
-is executed as the "main" job. The `SELFCI_JOB_NAME` environment variable is set to `main`,
-`SELFCI_CANDIDATE_DIR` will point at and the current working will be set to
-a directory which contains a temporary copy of the candidate
-and `SELFCI_BASE_DIR` will point at a temporary copy of the base.
-
-In SelfCI the parallel units of execution
-are called "jobs" and can be started dynamically
-from within existing jobs using `selfci job start <name>` at
-any time. Each job will start the same single command, but with a different
-`SELFCI_JOB_NAME` each time. Any job can wait for another job to finish
-using `selfci job wait <name>`.
-
-This way you are in a full control of what jobs do or do
-not run, and you don't need to define them upfront
-using clumsy YAML DSLs.
-
-The `selfci` command is used as the API to control the execution
-of the CI rules. You don't need to call it from a bash
-script. If your CI rules are complex enough, consider
-building and executing a binary that calls `selfci` internally.
-Although the built-in parallel execution of jobs should make
-implementing most CI rules very manageable as a single bash script.
-
-`selfci step start <name>` informs the runner that
-a new step of the current job begins, allowing it to track
-execution times and outcomes of individual parts
-of each job. Each step is considered successful,
-unless `selfci step fail [--ignore]` is called.
-`--ignore` flag makes the job as a whole not
-be considered as failed, while still giving user
-the failure feedback.
-
-A CI run has passed if all the jobs it started
-were successful. Each job is successful if
-it returned a zero exit code, and no step
-was marked as failed (without the `--ignore` flag).
-
-### `selfci check` & `selfci mq`
-
-You can easily start a CI run with an
-arbitrary base and candidate using `selfci check`.
-This is an easy way to run the CI locally to verify change,
-and is mostly meant for developers/contributors to self-validate
-their changes, just like a typical CI would.
-
-For maintainers a suite of `selfci mq` commands is
-implemented to act more like GitHub Action's Merge Queue system.
-
-Project maintainer can start a local CI daemon,
-and after reviewing submitted contributors, add
-them to the SelfCI's Merge Queue.
-
-The mq daemon will run the candidate check against the base branch
-and atomically publish the exact checked integration only if the base has not
-moved. A concurrent base update is preserved and makes that run fail safely.
-If publication may have applied but its landed identity cannot be verified,
-the run fails as `publication-unverified`: inspect the repository before taking
-action, and do not blindly retry the candidate.
-This allows conveniently merging changes
-without the need to babysit and wait for things to finish.
-
-`selfci mq wait [run_id]` blocks until the given run completes, exiting 0
-on success and non-zero on failure. When no run ID is given it defaults to
-the latest run.
-
-
-### "Bring your own isolation" and security
-
-GitHub Actions executes every job as a separate
-virtual machine that typically makes a full copy of the source code
-over the network. This ensures that multiple parallel jobs
-don't interfere with each other, malicious code does not affect
-host system and that each job can potentially run on a different server
-in the cloud.
-
-This is the most conservative choice, necessary for public consumption.
-The downside of it is that it is extremely wasteful.
-
-Most (all?) alternative CI systems tend to copy this model and
-contain a built-in isolation systems with separate servers, sandboxes,
-virtual machines, etc.
-
-Baking in virtual machines or containers, etc. does not
-make sense for a local-first CI. It makes things more complicated,
-harder to set up, less composable, heavier and slower.
-
-`selfci` leaves it to the user and developer implementing the CI to take care
-of job isolation in both senses: protecting host system from malicious code and protecting
-CI jobs running in parallel from interfering.
-
-I don't know about you, but I typically
-collaborate with people that I know and trust, running
-code they wrote on a daily basis. I do not even think
-about merging code that I did not review, especially
-from strangers.
-
-Using SelfCI in combination with e.g. Nix any developer is able to run
-the exact same reproducible CI on their own machine.
-
-Why would I need a server running 24h to do it for them,
-that I need to worry about maintaining and protecting from risk
-of running unreviewed malicious code?
-
-As you implement your CI you need to consider your specific
-needs. Maybe you're going to run bunch of
-`docker build` commands only anyway. Maybe you use Nix.
-Maybe you'll use some sandbox or a VM. `SelfCI` leaves it to you.
-
-An important part of the isolation/security story
-is that SelfCI starts with the command defined by the base
-(which is considered vetted and trusted) and
-not the candidate change. This makes it possible
-to implement rules and checks that can't be changed
-by the submitted code. It's a subtle but important
-aspect of the design. One could e.g. have checks in the base
-forbidding changes to certain files, or cryptographic
-signatures, etc. allowing building more automated, yet
-secure CI policies with full flexibility.
-
-### Installing
-
-You can install it via cargo (`cargo install selfci`) or using Nix Flakes
-(e.g. `nix run git+https://radicle.dpc.pw/z2tDzYbAXxTQEKTGFVwiJPajkbeDU.git`)
-.
-
-### Future: "scaling-out"
-
-After the local-first approach is validated, the feature-set
-can be expanded.
-
-For a project that is very active, with many contributors,
-and potentially a heavy CI, it makes sense to easily run a server-side
-instance of `selfci` that would automatically check, merge and publish
-updated trunk branch. It would also make sense to pool the resources
-of multiple maintainers to help utilize their hardware better
-and save time waiting.
-
-To facilitate that I'm planning to use [Iroh](https://iroh.network/) P2P
-networking and some cryptography.
-
-All of this should be possible while preserving the simple yet flexible core local-first
-model.
+See [BENCHMARK.md](./BENCHMARK.md) for the full protocol and
+[results](./results/) for retained evidence.

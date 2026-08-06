@@ -1,0 +1,55 @@
+{
+  "artifact_sizes": {
+    "all_post_build_paths_added_beyond_seed": {
+      "nar_bytes": 511362456,
+      "path_count": 2
+    },
+    "compiled_dependency_outputs": {
+      "nar_bytes": 497705848,
+      "path_count": 1,
+      "paths": [
+        "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0"
+      ]
+    },
+    "compiled_project_and_dependency_outputs": {
+      "nar_bytes": 511362456,
+      "path_count": 2,
+      "paths": [
+        "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+        "/nix/store/k7wkjb7fdvbp6w1vxwr1v58gjglilbph-selfci-crane-use-symlink-dev-0.5.0"
+      ]
+    },
+    "final_project_outputs": {
+      "nar_bytes": 13656608,
+      "path_count": 1,
+      "paths": [
+        "/nix/store/k7wkjb7fdvbp6w1vxwr1v58gjglilbph-selfci-crane-use-symlink-dev-0.5.0"
+      ]
+    },
+    "unit": "additive NAR bytes; these are not physical disk usage"
+  },
+  "category_nar_bytes": {
+    "builder-tools": 1879776,
+    "derivation-recipes": 2955064,
+    "other-inputs": 535073928,
+    "project": 511372448,
+    "toolchain": 2362256528
+  },
+  "category_path_counts": {
+    "builder-tools": 2,
+    "derivation-recipes": 1051,
+    "other-inputs": 439,
+    "project": 4,
+    "toolchain": 587
+  },
+  "expected_but_unrealized_project_outputs": [],
+  "realized_project_output_count": 2,
+  "realized_project_outputs": [
+    "/nix/store/h534a69m90403fk6lzf0hdk0m03ix404-selfci-deps-0.5.0",
+    "/nix/store/k7wkjb7fdvbp6w1vxwr1v58gjglilbph-selfci-crane-use-symlink-dev-0.5.0"
+  ],
+  "requisite_nar_bytes": 3413537744,
+  "requisite_path_count": 2083,
+  "root_derivation": "/nix/store/ql7x7h2n2kmzf4aigq5430q2fdzdyg7q-selfci-crane-use-symlink-dev-0.5.0.drv",
+  "store_uri": "local?root=/tmp/nix-rust-benchmark.fY5afj79/store-crane-use-symlink-1"
+}

@@ -19,6 +19,19 @@ evidence.
 All three isolated builds and all 46 events in the encompassing benchmark run
 passed.
 
+Absolute post-build artifact sizes:
+
+| Approach | Final output | Dependencies | Compiled total | All added |
+| --- | ---: | ---: | ---: | ---: |
+| Crane `use-zstd` | 13.02 MiB | 109.63 MiB | 122.65 MiB | 122.65 MiB |
+| cargo-nix-plugin | 84.12 MiB | 613.46 MiB | 697.58 MiB | 711.79 MiB |
+| crate2nix | 70.71 MiB | 491.96 MiB | 562.67 MiB | 576.87 MiB |
+
+These are additive NAR sizes of distinct paths, not physical disk usage or
+overlapping closure-size sums. Final outputs and dependency outputs are
+disjoint; “compiled total” combines them. “All added” includes every post-build
+path absent from the explicit pre-build seed.
+
 
 ## Store protocol
 

@@ -1,4 +1,33 @@
 {
+  "artifact_sizes": {
+    "all_post_build_paths_added_beyond_seed": {
+      "nar_bytes": 128607432,
+      "path_count": 2
+    },
+    "compiled_dependency_outputs": {
+      "nar_bytes": 114950824,
+      "path_count": 1,
+      "paths": [
+        "/nix/store/g7w7cvyyryyxhqb85fpbpclgkd1ajml6-selfci-deps-0.5.0"
+      ]
+    },
+    "compiled_project_and_dependency_outputs": {
+      "nar_bytes": 128607432,
+      "path_count": 2,
+      "paths": [
+        "/nix/store/ai17y4wm7ks88zrivxa255cbkzxzps5v-selfci-crane-dev-0.5.0",
+        "/nix/store/g7w7cvyyryyxhqb85fpbpclgkd1ajml6-selfci-deps-0.5.0"
+      ]
+    },
+    "final_project_outputs": {
+      "nar_bytes": 13656608,
+      "path_count": 1,
+      "paths": [
+        "/nix/store/ai17y4wm7ks88zrivxa255cbkzxzps5v-selfci-crane-dev-0.5.0"
+      ]
+    },
+    "unit": "additive NAR bytes; these are not physical disk usage"
+  },
   "category_nar_bytes": {
     "builder-tools": 1879776,
     "derivation-recipes": 2955064,

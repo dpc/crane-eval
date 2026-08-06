@@ -1,0 +1,122 @@
+[
+  {
+    "solution": "crane-use-symlink",
+    "workload": "baseline",
+    "phase": "eval",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 0.594753296,
+    "median_seconds": 0.594753296,
+    "p95_seconds": null,
+    "maximum_seconds": 0.594753296
+  },
+  {
+    "solution": "crane-use-symlink",
+    "workload": "baseline",
+    "phase": "realize",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 0.069362634,
+    "median_seconds": 0.069362634,
+    "p95_seconds": null,
+    "maximum_seconds": 0.069362634
+  },
+  {
+    "solution": "crane-use-symlink",
+    "workload": "project-cold",
+    "phase": "eval",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 1.066618354,
+    "median_seconds": 1.066618354,
+    "p95_seconds": null,
+    "maximum_seconds": 1.066618354
+  },
+  {
+    "solution": "crane-use-symlink",
+    "workload": "project-cold",
+    "phase": "realize",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 25.48483779,
+    "median_seconds": 25.48483779,
+    "p95_seconds": null,
+    "maximum_seconds": 25.48483779
+  },
+  {
+    "solution": "crane-use-symlink",
+    "workload": "project-cold",
+    "phase": "setup",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 74.294298487,
+    "median_seconds": 74.294298487,
+    "p95_seconds": null,
+    "maximum_seconds": 74.294298487
+  },
+  {
+    "solution": "crane-use-zstd",
+    "workload": "baseline",
+    "phase": "eval",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 0.707652161,
+    "median_seconds": 0.707652161,
+    "p95_seconds": null,
+    "maximum_seconds": 0.707652161
+  },
+  {
+    "solution": "crane-use-zstd",
+    "workload": "baseline",
+    "phase": "realize",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 0.079260893,
+    "median_seconds": 0.079260893,
+    "p95_seconds": null,
+    "maximum_seconds": 0.079260893
+  },
+  {
+    "solution": "crane-use-zstd",
+    "workload": "project-cold",
+    "phase": "eval",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 0.744963492,
+    "median_seconds": 0.744963492,
+    "p95_seconds": null,
+    "maximum_seconds": 0.744963492
+  },
+  {
+    "solution": "crane-use-zstd",
+    "workload": "project-cold",
+    "phase": "realize",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 21.487678744,
+    "median_seconds": 21.487678744,
+    "p95_seconds": null,
+    "maximum_seconds": 21.487678744
+  },
+  {
+    "solution": "crane-use-zstd",
+    "workload": "project-cold",
+    "phase": "setup",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "minimum_seconds": 82.916395398,
+    "median_seconds": 82.916395398,
+    "p95_seconds": null,
+    "maximum_seconds": 82.916395398
+  }
+]
